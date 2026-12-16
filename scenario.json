@@ -3,14 +3,40 @@
     "charName": "???"
   },
   "spots": {
-    "chalkboard": { "x": 0.0, "z": -3.1 },
-    "window": { "x": 3.07, "z": 2.39 },
-    "bookshelf": { "x": 1.95, "z": 3.85 }
+    "chalkboard":   { "x": 0.0,   "z": -3.10 },
+    "window":       { "x": 3.07,  "z": 2.39  },
+    "bookshelf":    { "x": 1.95,  "z": 3.85  },
+
+    "door":         { "x": -3.05, "z": -2.85 },
+    "frame":        { "x": -1.45, "z": 4.15  },
+    "window_front": { "x": 3.07,  "z": -2.20 },
+    "window_mid":   { "x": 3.07,  "z": 0.30  },
+    "desk_fl":      { "x": -2.90, "z": -1.45 },
+    "desk_mc":      { "x": -0.05, "z": 0.35  },
+    "desk_bl":      { "x": -2.90, "z": 2.25  }
+  },
+  "anchors": {
+    "classroom_door": { "x": -3.72, "y": 1.24, "z": -2.46 },
+    "lectern":        { "x": 0.0,   "y": 1.38, "z": -3.85 },
+    "chalkboard":     { "x": 0.0,   "y": 1.45, "z": -4.75 },
+    "bookshelf":      { "x": 1.95,  "y": 1.35, "z": 4.35  },
+    "frame":          { "x": -1.45, "y": 1.75, "z": 4.78  },
+
+    "window_front":   { "x": 3.78,  "y": 1.55, "z": -2.20 },
+    "window_mid":     { "x": 3.78,  "y": 1.55, "z": 0.30  },
+    "window_back":    { "x": 3.78,  "y": 1.55, "z": 2.80  },
+
+    "desk_fl":        { "x": -1.55, "y": 0.98, "z": -1.65 },
+    "desk_fr":        { "x": 1.45,  "y": 0.98, "z": -1.65 },
+    "desk_ml":        { "x": -1.55, "y": 0.98, "z": 0.25  },
+    "desk_mr":        { "x": 1.45,  "y": 0.98, "z": 0.25  },
+    "desk_bl":        { "x": -1.55, "y": 0.98, "z": 2.15  },
+    "desk_br":        { "x": 1.45,  "y": 0.98, "z": 2.15  }
   },
   "objects": [
     {
       "id": "classroom_door",
-      "pos": { "x": -3.85, "z": -2.8 },
+      "anchor": "classroom_door",
       "label": "[F] 교실 문 확인",
       "requires": ["QUEST_CHECK_DOOR"],
       "excludes": ["DOOR_CHECKED"],
@@ -422,7 +448,7 @@
       "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": false,
-      "bookTitle": "처음으로 되돌아가는 밤",
+      "bookTitle": "NEW GAME",
       "bookSummary": "준비된 모든 대화를 끝까지 들어준 너에게, 그녀는 감사를 전하며 시간을 처음으로 되감았다.",
       "lines": [
         { "speaker": "char", "text": "...잠깐 멈춰 봐. 지금 공기 느낌이 살짝 달라진 거 눈치챘어?" },
