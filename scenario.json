@@ -438,6 +438,67 @@
         { "speaker": "char", "text": "우리 이야기도 나중에 어떤 결말을 맞게 될지 슬슬 기대되네!" }
       ]
     },
+    
+    {
+  "objects": [
+    {
+      "id": "lectern_journal",
+      "anchor": "lectern",
+      "label": "[F] 교탁 안쪽 확인",
+      "requires": ["QUEST_CLUE_LECTERN"],
+      "excludes": ["CLUE_LECTERN_CHECKED"],
+      "showBeacon": true,
+      "lines": [
+        { "speaker": "narration", "text": "교탁 안쪽 선반을 살펴보았지만, 낡은 분필 지우개와 빈 출석부만 놓여 있다." },
+        { "speaker": "narration", "text": "예비 열쇠는 물론이고, 오늘 날짜가 적힌 일지나 메모조차 보이지 않는다." }
+      ],
+      "grants": ["CLUE_LECTERN_CHECKED"]
+    }
+  ],
+  "events": [
+    {
+      "id": "casual_clue_lectern_start",
+      "type": "casual",
+      "spot": "any",
+      "requires": ["STORY_PROLOGUE_DONE"],
+      "excludes": ["CLUE_LECTERN_DONE"],
+      "repeatable": true,
+      "lines": [
+        { "speaker": "char", "text": "잠깐, 방금 문득 엄청난 게 생각났어!" },
+        { "speaker": "char", "text": "보통 교탁 안쪽 선반에 당직 선생님 일지나 예비 열쇠를 두곤 하잖아?" },
+        { "speaker": "char", "text": "거기 보면 오늘 누가 마지막으로 문을 잠갔는지 적혀 있을지도 몰라." },
+        { "speaker": "char", "text": "내가 여기서 망볼 테니까, 교탁 안쪽 한 번만 뒤져봐 줄래?" }
+      ],
+      "choices": [
+        {
+          "text": "알겠어, 교탁을 확인해 볼게.",
+          "grants": ["QUEST_CLUE_LECTERN"],
+          "reply": [
+            { "speaker": "char", "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "casual_clue_lectern_end",
+      "type": "casual",
+      "spot": "desk_mc",
+      "requires": ["CLUE_LECTERN_CHECKED"],
+      "excludes": ["CLUE_LECTERN_DONE"],
+      "repeatable": true,
+      "bookTitle": "빈 출석부의 단서",
+      "bookSummary": "혹시나 싶어 교탁 안쪽을 뒤져보았지만 예비 열쇠도 당직 일지도 찾을 수 없었다.",
+      "lines": [
+        { "speaker": "char", "text": "어땠어? 교탁 안에 열쇠나 일지 같은 거 있었어?" },
+        { "speaker": "char", "text": "빈 출석부랑 분필 지우개뿐이었다고? 에이, 헛다리 짚었네." },
+        { "speaker": "char", "text": "아쉽긴 하지만 뭐 어때! 덕분에 교실 구경 한 번 더 했잖아." },
+        { "speaker": "char", "text": "다음엔 또 어디가 수상해 보이나 천천히 둘러보자고." }
+      ],
+      "grants": ["CLUE_LECTERN_DONE"]
+    }
+  ]
+},
+
 
     {
       "id": "special_99_complete_loop",
