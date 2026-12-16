@@ -77,7 +77,8 @@
     { "speaker": "narration", "text": "조사 시 출력할 나레이션." }
   ],
   "grants": ["조사_완료시_획득_플래그"]
-}```
+}
+```
 
 - showBeacon: true일 때, requires/excludes 조건을 만족하면 해당 anchor 위치에 부유하는 청록색 광원이 자동으로 켜지고, grants로 제외 조건을 채우면 즉시 꺼진다.
 - objects 항목은 유저가 사물을 바라보고 있으므로 speaker는 "narration"만 사용한다.
@@ -111,7 +112,8 @@
     { "speaker": "char", "text": "선택지 결과와 무관하게 공통으로 이어지는 마무리 대사 (선택지 있을 때만 사용)" }
   ],
   "grants": ["이벤트_종료시_공통_획득_플래그 (생략 가능)"]
-}```
+}
+```
 
 ---
 
