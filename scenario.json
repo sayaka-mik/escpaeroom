@@ -46,6 +46,19 @@
         { "speaker": "narration", "text": "안쪽 잠금장치는 풀려 있다. 누군가 바깥에서 단단히 막아둔 모양이다." }
       ],
       "grants": ["DOOR_CHECKED"]
+    },
+    {
+      "id": "lectern_journal",
+      "anchor": "lectern",
+      "label": "[F] 교탁 안쪽 확인",
+      "requires": ["QUEST_CLUE_LECTERN"],
+      "excludes": ["CLUE_LECTERN_CHECKED"],
+      "showBeacon": true,
+      "lines": [
+        { "speaker": "narration", "text": "교탁 안쪽 선반을 살펴보았지만, 낡은 분필 지우개와 빈 출석부만 놓여 있다." },
+        { "speaker": "narration", "text": "예비 열쇠는 물론이고, 오늘 날짜가 적힌 일지나 메모조차 보이지 않는다." }
+      ],
+      "grants": ["CLUE_LECTERN_CHECKED"]
     }
   ],
   "events": [
@@ -438,24 +451,6 @@
         { "speaker": "char", "text": "우리 이야기도 나중에 어떤 결말을 맞게 될지 슬슬 기대되네!" }
       ]
     },
-    
-    {
-  "objects": [
-    {
-      "id": "lectern_journal",
-      "anchor": "lectern",
-      "label": "[F] 교탁 안쪽 확인",
-      "requires": ["QUEST_CLUE_LECTERN"],
-      "excludes": ["CLUE_LECTERN_CHECKED"],
-      "showBeacon": true,
-      "lines": [
-        { "speaker": "narration", "text": "교탁 안쪽 선반을 살펴보았지만, 낡은 분필 지우개와 빈 출석부만 놓여 있다." },
-        { "speaker": "narration", "text": "예비 열쇠는 물론이고, 오늘 날짜가 적힌 일지나 메모조차 보이지 않는다." }
-      ],
-      "grants": ["CLUE_LECTERN_CHECKED"]
-    }
-  ],
-  "events": [
     {
       "id": "casual_clue_lectern_start",
       "type": "casual",
@@ -495,11 +490,8 @@
         { "speaker": "char", "text": "다음엔 또 어디가 수상해 보이나 천천히 둘러보자고." }
       ],
       "grants": ["CLUE_LECTERN_DONE"]
-    }
-  ]
-},
-
-
+    },
+    
     {
       "id": "special_99_complete_loop",
       "type": "special",
