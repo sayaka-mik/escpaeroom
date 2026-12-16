@@ -456,7 +456,7 @@
       "type": "casual",
       "spot": "any",
       "requires": ["STORY_PROLOGUE_DONE"],
-      "excludes": ["CLUE_LECTERN_DONE"],
+      "excludes": ["QUEST_CLUE_LECTERN"],
       "repeatable": true,
       "lines": [
         { "speaker": "char", "text": "잠깐, 방금 문득 엄청난 게 생각났어!" },
@@ -467,7 +467,7 @@
       "choices": [
         {
           "text": "알겠어, 교탁을 확인해 볼게.",
-          "grants": ["QUEST_CLUE_LECTERN, CLUE_LECTERN_DONE"],
+          "grants": ["QUEST_CLUE_LECTERN"],
           "reply": [
             { "speaker": "char", "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!" }
           ]
