@@ -2,26 +2,32 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Classroom Prototype — Scenario Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Escaperoom</title>
 <style>
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
-  body {
+  html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: #060911;
     font-family: 'JetBrains Mono', 'Consolas', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
     color: #f0f4f8;
+    touch-action: none;
   }
 
   canvas {
     display: block;
     cursor: crosshair;
+    touch-action: none;
   }
 
   /* 중앙 조준점 */
@@ -39,17 +45,55 @@
     z-index: 10;
   }
 
+  /* 좌상단 ESC(가이드/설정) 단일 버튼 */
+  #hud-esc-btn {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    background: rgba(8, 12, 20, 0.82);
+    border: 1px solid rgba(140, 210, 255, 0.35);
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #d8ecff;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    z-index: 22;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+
+  #hud-esc-btn:hover,
+  #hud-esc-btn:active {
+    background: rgba(24, 42, 68, 0.92);
+    border-color: #8ce9ff;
+    color: #ffffff;
+  }
+
+  #hud-esc-btn .key-badge {
+    background: rgba(140, 233, 255, 0.16);
+    border: 1px solid rgba(140, 233, 255, 0.45);
+    color: #8ce9ff;
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+
   /* 시작 안내 오버레이 */
   #overlay {
     position: fixed;
     inset: 0;
-    background: rgba(6, 10, 18, 0.7);
+    background: rgba(6, 10, 18, 0.72);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 40;
+    z-index: 45;
     cursor: pointer;
     backdrop-filter: blur(3px);
+    padding: 20px;
   }
 
   #overlay.hidden {
@@ -57,24 +101,25 @@
   }
 
   .panel {
-    background: rgba(12, 18, 28, 0.94);
-    border: 1px solid rgba(130, 190, 255, 0.32);
-    padding: 26px 34px;
+    background: rgba(12, 18, 28, 0.95);
+    border: 1px solid rgba(130, 190, 255, 0.35);
+    padding: 26px 32px;
     text-align: center;
-    max-width: 500px;
+    max-width: 480px;
+    width: 100%;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.75);
   }
 
   .panel h2 {
-    font-size: 18px;
+    font-size: 20px;
     margin-bottom: 12px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     color: #a8d4ff;
   }
 
   .panel p {
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.85;
     color: #c7d4df;
   }
 
@@ -84,89 +129,106 @@
     font-size: 12px;
   }
 
-  /* 좌측 하단 조작 안내 */
-  #hud-controls {
-    position: fixed;
-    left: 16px;
-    bottom: 16px;
-    background: rgba(8, 12, 20, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 8px 12px;
-    font-size: 12px;
-    color: #d8e2ea;
-    pointer-events: none;
-    z-index: 15;
-    line-height: 1.5;
-  }
-
-  /* 우측 상단 상태 표시 */
-  #hud-status {
-    position: fixed;
-    right: 16px;
-    top: 16px;
-    background: rgba(8, 12, 20, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    padding: 8px 12px;
-    font-size: 12px;
-    color: #8ce9ff;
-    pointer-events: none;
-    z-index: 15;
-    text-align: right;
-    line-height: 1.6;
-  }
-
-  /* 근접 상호작용 프롬프트 */
+  /* 근접 상호작용 프롬프트 (모바일 터치 지원) */
   #interact-prompt {
     position: fixed;
-    bottom: 76px;
+    bottom: 84px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(8, 14, 24, 0.88);
-    border: 1px solid rgba(140, 210, 255, 0.55);
-    padding: 8px 18px;
+    background: rgba(8, 14, 24, 0.9);
+    border: 1px solid rgba(140, 210, 255, 0.6);
+    padding: 10px 20px;
     font-size: 14px;
     font-weight: bold;
     color: #ffffff;
     letter-spacing: 0.04em;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.15s ease;
-    z-index: 16;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+    z-index: 18;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
   }
 
   #interact-prompt.visible {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  #interact-prompt:active {
+    transform: translateX(-50%) scale(0.96);
+    background: rgba(28, 52, 82, 0.95);
   }
 
   /* =========================================================
-     나레이션 창 / 선택지 패널 / 대화 진행 힌트
+     가상 조이스틱 (모바일 / ESC 토글)
+     ========================================================= */
+  #virtual-joystick {
+    position: fixed;
+    left: 26px;
+    bottom: 26px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: rgba(10, 16, 26, 0.55);
+    border: 2px solid rgba(140, 210, 255, 0.35);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), inset 0 0 16px rgba(140, 210, 255, 0.08);
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  #virtual-joystick.visible {
+    display: flex;
+  }
+
+  #joystick-knob {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(140, 215, 255, 0.45);
+    border: 1.5px solid rgba(200, 240, 255, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    transform: translate(0px, 0px);
+    transition: background 0.1s ease;
+  }
+
+  #virtual-joystick.active #joystick-knob {
+    background: rgba(140, 233, 255, 0.78);
+  }
+
+  /* =========================================================
+     나레이션 창 / 선택지 패널 / 대화 진행 버튼
      ========================================================= */
   #dialogue-hud {
     position: fixed;
     left: 50%;
-    bottom: 64px;
+    bottom: 36px;
     transform: translateX(-50%);
-    width: min(720px, calc(100vw - 48px));
+    width: min(700px, calc(100vw - 40px));
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     z-index: 25;
     pointer-events: none;
   }
 
-  /* 나레이션 전용 박스 (캐릭터 말풍선과 시각적으로 완전 분리) */
   #narration-box {
     width: 100%;
-    background: rgba(8, 12, 20, 0.9);
-    border: 1px solid rgba(180, 205, 235, 0.35);
+    background: rgba(8, 12, 20, 0.92);
+    border: 1px solid rgba(180, 205, 235, 0.38);
     border-left: 3px solid #8ce9ff;
-    padding: 18px 24px;
-    font-size: 15px;
+    padding: 16px 22px;
+    font-size: 14.5px;
     line-height: 1.7;
     color: #e6eef7;
     font-style: italic;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
     display: none;
     pointer-events: auto;
     cursor: pointer;
@@ -176,7 +238,6 @@
     display: block;
   }
 
-  /* 선택지 버튼 목록 */
   #choices-box {
     width: 100%;
     display: none;
@@ -192,8 +253,8 @@
   .choice-btn {
     width: 100%;
     text-align: left;
-    background: rgba(12, 20, 32, 0.92);
-    border: 1px solid rgba(130, 195, 255, 0.5);
+    background: rgba(12, 20, 32, 0.94);
+    border: 1px solid rgba(130, 195, 255, 0.55);
     color: #f3f8ff;
     padding: 13px 18px;
     font-family: inherit;
@@ -203,8 +264,9 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
   }
 
-  .choice-btn:hover {
-    background: rgba(34, 62, 96, 0.95);
+  .choice-btn:hover,
+  .choice-btn:active {
+    background: rgba(34, 62, 96, 0.96);
     border-color: #8ce9ff;
     transform: translateX(4px);
   }
@@ -216,14 +278,26 @@
     margin-right: 10px;
   }
 
-  /* 대화 진행 안내 바 */
+  /* 대화 진행 버튼 (오직 이 버튼이나 F/Space로만 대사 넘김) */
   #dialogue-hint {
-    background: rgba(8, 12, 20, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 5px 14px;
-    font-size: 12px;
-    color: #b7ccdf;
+    background: rgba(10, 18, 30, 0.92);
+    border: 1px solid rgba(140, 220, 255, 0.55);
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #d6f3ff;
     display: none;
+    pointer-events: auto;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    transition: background 0.12s ease, transform 0.1s ease;
+  }
+
+  #dialogue-hint:hover,
+  #dialogue-hint:active {
+    background: rgba(28, 54, 84, 0.96);
+    border-color: #8ce9ff;
+    color: #ffffff;
   }
 
   #dialogue-hint.visible {
@@ -231,18 +305,175 @@
   }
 
   /* =========================================================
-     컴플리트북 모달 (I 키)
+     ESC 가이드 / 설정 모달
      ========================================================= */
-  #book-modal {
+  #esc-modal {
     position: fixed;
     inset: 0;
     background: rgba(4, 8, 15, 0.78);
     backdrop-filter: blur(4px);
-    z-index: 35;
+    z-index: 38;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 18px;
+  }
+
+  #esc-modal.visible {
+    display: flex;
+  }
+
+  .esc-window {
+    position: relative;
+    width: min(620px, 100%);
+    max-height: 90vh;
+    background: rgba(12, 18, 28, 0.97);
+    border: 1px solid rgba(140, 210, 255, 0.38);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.88);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .esc-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(18, 28, 44, 0.92);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .esc-header h3 {
+    font-size: 16px;
+    color: #a8d4ff;
+    letter-spacing: 0.05em;
+  }
+
+  /* 버전 표기 (구석 고정) */
+  .version-badge {
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #8ce9ff;
+    background: rgba(140, 233, 255, 0.12);
+    border: 1px solid rgba(140, 233, 255, 0.35);
+    padding: 2px 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .esc-body {
+    padding: 18px 22px;
+    overflow-y: auto;
+    touch-action: pan-y;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .status-card {
+    background: rgba(20, 30, 46, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 12px;
+  }
+
+  .status-label {
+    font-size: 11px;
+    color: #8ca0b5;
+    margin-bottom: 4px;
+  }
+
+  .status-value {
+    font-size: 13px;
+    font-weight: bold;
+    color: #e6f3ff;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .esc-action-btn {
+    background: rgba(18, 28, 44, 0.9);
+    border: 1px solid rgba(140, 210, 255, 0.4);
+    color: #e8f4ff;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .esc-action-btn:hover,
+  .esc-action-btn:active {
+    background: rgba(34, 58, 90, 0.95);
+    border-color: #8ce9ff;
+    color: #ffffff;
+  }
+
+  .esc-action-btn.on {
+    border-color: #6bff8b;
+    color: #b8ffd0;
+  }
+
+  .guide-box {
+    background: rgba(16, 23, 35, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #c5d4e3;
+  }
+
+  .guide-box strong {
+    color: #8ce9ff;
+  }
+
+  .esc-footer {
+    padding: 12px 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(14, 21, 33, 0.95);
+  }
+
+  .esc-resume-btn {
+    background: rgba(140, 233, 255, 0.16);
+    border: 1px solid #8ce9ff;
+    color: #ffffff;
+    padding: 9px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .esc-resume-btn:hover {
+    background: rgba(140, 233, 255, 0.3);
+  }
+
+  /* =========================================================
+     컴플리트북 모달 (I 키 / ESC 메뉴에서 열기)
+     ========================================================= */
+  #book-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 15, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
   }
 
   #book-modal.visible {
@@ -251,7 +482,7 @@
 
   .book-window {
     width: min(760px, 100%);
-    max-height: 84vh;
+    max-height: 86vh;
     background: rgba(12, 18, 28, 0.97);
     border: 1px solid rgba(140, 210, 255, 0.35);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
@@ -261,7 +492,7 @@
   }
 
   .book-header {
-    padding: 18px 24px;
+    padding: 16px 22px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     display: flex;
     justify-content: space-between;
@@ -283,9 +514,9 @@
 
   .book-close-btn {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     color: #d8e2ea;
-    padding: 6px 12px;
+    padding: 7px 14px;
     font-family: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -297,8 +528,10 @@
   }
 
   #book-list {
-    padding: 16px 24px;
+    padding: 16px 22px;
     overflow-y: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -324,6 +557,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 5px;
+    gap: 8px;
   }
 
   .book-entry-title {
@@ -338,6 +572,7 @@
     background: rgba(140, 233, 255, 0.14);
     color: #8ce9ff;
     border-radius: 2px;
+    white-space: nowrap;
   }
 
   .book-entry.locked .book-entry-tag {
@@ -352,7 +587,7 @@
   }
 
   .book-footer {
-    padding: 10px 24px;
+    padding: 10px 22px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 11.5px;
     color: #8d9eb0;
@@ -375,34 +610,110 @@
     opacity: 1;
     pointer-events: auto;
   }
+
+  @media (max-width: 560px) {
+    .status-grid, .action-grid {
+      grid-template-columns: 1fr;
+    }
+    #virtual-joystick {
+      width: 106px;
+      height: 106px;
+      left: 18px;
+      bottom: 18px;
+    }
+  }
 </style>
 </head>
 <body>
 
   <div id="crosshair"></div>
 
+  <!-- 좌상단 ESC 가이드/설정 단일 박스 -->
+  <button id="hud-esc-btn" type="button">
+    <span class="key-badge">ESC</span>
+    <span>가이드 / 설정</span>
+  </button>
+
+  <!-- 시작 오버레이 -->
   <div id="overlay">
     <div class="panel">
-      <h2>CLASSROOM 3D — NIGHT EDITION</h2>
+      <h2>ESCAPEROOM</h2>
       <p id="overlay-desc">
-        화면을 클릭하거나 키를 누르면 시작합니다.<br>
-        <strong>W / A / S / D</strong>: 이동 &nbsp;|&nbsp; <strong>Shift</strong>: 빠르게<br>
-        <strong>마우스</strong> 또는 <strong>H / J / K / L</strong>: 시점 회전<br>
-        <strong>F</strong>: 대화 / 사물 조사 / 조명 스위치<br>
-        <strong>I</strong>: 컴플리트북 &nbsp;|&nbsp; <strong>1 / 2</strong>: 앞·뒤 조명 &nbsp;|&nbsp; <strong>P</strong>: BGM &nbsp;|&nbsp; <strong>O</strong>: 전체화면
+        화면을 터치하거나 클릭하면 시작합니다.<br>
+        세부 조작법과 설정은 좌상단 <strong>[ESC]</strong> 메뉴에서 확인할 수 있습니다.
       </p>
       <div id="overlay-error" class="error-text"></div>
     </div>
   </div>
 
-  <div id="interact-prompt">[F] 상호작용</div>
+  <!-- 근접 상호작용 버튼 -->
+  <button id="interact-prompt" type="button">[F] 상호작용</button>
 
+  <!-- 모바일 가상 조이스틱 -->
+  <div id="virtual-joystick">
+    <div id="joystick-knob"></div>
+  </div>
+
+  <!-- 대화 / 나레이션 / 선택지 HUD -->
   <div id="dialogue-hud">
     <div id="narration-box"></div>
     <div id="choices-box"></div>
-    <div id="dialogue-hint">[F / Space / 클릭] 다음 대사</div>
+    <button id="dialogue-hint" type="button">[F / Space / 터치] 다음 대사</button>
   </div>
 
+  <!-- ESC 가이드 / 설정 모달 -->
+  <div id="esc-modal">
+    <div class="esc-window">
+      <div class="esc-header">
+        <h3>가이드 및 환경 설정</h3>
+        <span class="version-badge">v0.5</span>
+      </div>
+      <div class="esc-body">
+        <div class="status-grid">
+          <div class="status-card">
+            <div class="status-label">현재 좌표 (POS)</div>
+            <div class="status-value" id="esc-coords">x 0.00, y 1.60, z 3.60</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">교실 조명 상태</div>
+            <div class="status-value" id="esc-light-status">앞 ON / 뒤 ON</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">배경음 (BGM)</div>
+            <div class="status-value" id="esc-bgm-status">OFF</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">대화 수집률</div>
+            <div class="status-value" id="esc-book-status">0 / 0</div>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button class="esc-action-btn" id="btn-open-book" type="button">컴플리트북 열기 [I]</button>
+          <button class="esc-action-btn" id="btn-toggle-bgm" type="button">BGM: OFF [P]</button>
+          <button class="esc-action-btn" id="btn-toggle-joy" type="button">가상 조이스틱: OFF</button>
+          <button class="esc-action-btn" id="btn-toggle-fs" type="button">전체화면 전환 [O]</button>
+        </div>
+
+        <div class="guide-box">
+          <div><strong>[PC 조작]</strong></div>
+          <div>· 이동: <strong>W / A / S / D</strong> (달리기: <strong>Shift</strong>)</div>
+          <div>· 시점 회전: <strong>마우스</strong> 또는 <strong>H / J / K / L</strong></div>
+          <div>· 상호작용 및 대사 넘김: <strong>F</strong> / <strong>Space</strong> / 하단 버튼 클릭</div>
+          <div>· 조명 제어: 교실 문 옆 스위치에 다가가 <strong>F</strong> 키 사용</div>
+          <div style="margin-top: 8px;"><strong>[모바일 / 터치 조작]</strong></div>
+          <div>· 이동: 좌하단 <strong>가상 조이스틱</strong> 드래그</div>
+          <div>· 시점 회전: 조이스틱 외 빈 화면 드래그 (대화 중에도 시점 조절 가능)</div>
+          <div>· 상호작용 및 대사 넘김: 화면 하단 버튼 직접 터치</div>
+        </div>
+      </div>
+      <div class="esc-footer">
+        <button class="esc-resume-btn" id="btn-close-esc" type="button">돌아가기 [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 컴플리트북 모달 -->
   <div id="book-modal">
     <div class="book-window">
       <div class="book-header">
@@ -410,26 +721,17 @@
           <h3>COMPLETE BOOK — 대화 수집 기록</h3>
           <div class="book-progress" id="book-progress">수집률: 0 / 0 (0%)</div>
         </div>
-        <button class="book-close-btn" id="book-close-btn">닫기 [I / ESC]</button>
+        <button class="book-close-btn" id="book-close-btn" type="button">닫기 [I / ESC]</button>
       </div>
       <div id="book-list"></div>
       <div class="book-footer">
-        <span>J / K 또는 마우스 휠로 스크롤</span>
+        <span>J / K 또는 터치·휠로 스크롤</span>
         <span id="book-flags-info"></span>
       </div>
     </div>
   </div>
 
   <div id="loop-fade"></div>
-
-  <div id="hud-controls">
-    WASD: 이동 | 마우스·HJKL: 시점 | F: 상호작용 | I: 컴플리트북 | 1·2: 조명 | P: BGM | O: 전체화면
-  </div>
-  <div id="hud-status">
-    <div id="hud-coords">POS: x 0.00, y 1.60, z 3.60</div>
-    <div id="hud-meta">LIGHT: 앞 ON / 뒤 ON | BGM: OFF</div>
-    <div id="hud-book">BOOK: 0 / 0</div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script>
@@ -454,6 +756,13 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.body.appendChild(renderer.domElement);
+
+    // 전역 키 입력 상태 및 키 고착 방지 초기화 헬퍼
+    const keys = {};
+    function clearKeys() {
+      for (const k in keys) keys[k] = false;
+    }
+    window.addEventListener('blur', clearKeys);
 
     // =========================================================
     // 2. 툰 셰이딩 그라데이션 & 프로시저럴 텍스처
@@ -558,7 +867,6 @@
     const backLight  = createFluorescentLight(1.8);
     const lightState = { front: true, back: true };
 
-    // 정적 충돌 박스 목록 (캐릭터는 동적으로 이동하므로 별도 판정)
     const colliders = [];
     function addCollider(cx, cz, w, d) {
       colliders.push({
@@ -600,7 +908,7 @@
     }
 
     // =========================================================
-    // 4. 교실 뼈대 & 창밖 파노라마 (./bg.png)
+    // 4. 교실 뼈대 & 창밖 파노라마 (./assets/bg.png)
     // =========================================================
     const ROOM_W = 8.0;
     const ROOM_D = 10.0;
@@ -790,7 +1098,7 @@
     const INTERACT_DIST = 2.15;
 
     const charGroup = new THREE.Group();
-    charGroup.position.set(0, 0, -3.1); // scenario.json 로드 후 초기 spot으로 정렬
+    charGroup.position.set(0, 0, -3.1);
     scene.add(charGroup);
 
     const charTex = texLoader.load('./assets/testchar.png');
@@ -805,7 +1113,6 @@
     charMesh.position.y = CHAR_HEIGHT / 2;
     charGroup.add(charMesh);
 
-    // 말풍선 캔버스 & 벽 파고듦 방지(depthTest: false, renderOrder: 999)
     const bubCanvas = document.createElement('canvas');
     bubCanvas.width = 1024;
     bubCanvas.height = 1024;
@@ -816,7 +1123,7 @@
       map: bubTexture,
       transparent: true,
       depthWrite: false,
-      depthTest: false, // 창문·벽·책장 옆에서도 말풍선이 절대 잘리지 않음
+      depthTest: false,
       side: THREE.DoubleSide,
       fog: false
     });
@@ -831,7 +1138,6 @@
     bubImg.src = './assets/bub.png';
     let lastBubbleText = '';
 
-    // 한글 어절 및 장문 강제 줄바꿈 헬퍼
     function wrapTextForBubble(ctx, text, maxWidth) {
       const words = text.split(' ');
       const lines = [];
@@ -848,7 +1154,6 @@
             lines.push(currentLine);
             currentLine = '';
           }
-          // 단일 어절이 박스 폭을 넘으면 글자 단위로 분할
           if (ctx.measureText(word).width > maxWidth) {
             let chunk = '';
             for (const ch of word) {
@@ -869,7 +1174,6 @@
       return lines;
     }
 
-    // 말풍선 안전 영역(510x265px)에 맞춰 폰트 크기 자동 축소 및 중앙 정렬 렌더링
     function renderSpeechBubble(text) {
       lastBubbleText = text;
       bubCtx.clearRect(0, 0, 1024, 1024);
@@ -909,7 +1213,6 @@
         bubCtx.fillText(line, 0, startY + idx * lineHeight);
       });
 
-      // 우측 하단 진행 화살표 표시
       bubCtx.font = `bold 24px ${FONT_FAMILY}`;
       bubCtx.fillStyle = '#e04f7b';
       bubCtx.fillText('▼', 238, 128);
@@ -923,14 +1226,17 @@
     };
 
     // =========================================================
-    // 7. 조명 상태 & 캐릭터 야간 색감 동기화
+    // 7. 조명 상태 & ESC 모달 상태 표시 동기화
     // =========================================================
     const targetCharColor = new THREE.Color(0xffffff);
-    const metaEl = document.getElementById('hud-meta');
-    const bookHudEl = document.getElementById('hud-book');
+    const escCoordsEl = document.getElementById('esc-coords');
+    const escLightEl = document.getElementById('esc-light-status');
+    const escBgmEl = document.getElementById('esc-bgm-status');
+    const escBookEl = document.getElementById('esc-book-status');
+    const btnToggleBgm = document.getElementById('btn-toggle-bgm');
+    const btnToggleJoy = document.getElementById('btn-toggle-joy');
 
     function updateCharacterLighting() {
-      // 캐릭터가 현재 서 있는 구역(앞쪽 z<0 vs 뒤쪽 z>=0) 기준 광원 반영
       const isFrontArea = charGroup.position.z < 0;
       const localOn = isFrontArea ? lightState.front : lightState.back;
       const farOn   = isFrontArea ? lightState.back  : lightState.front;
@@ -946,7 +1252,7 @@
       }
     }
 
-    function updateLightsUI() {
+    function updateStatusUI() {
       frontLight.visible = lightState.front;
       backLight.visible = lightState.back;
 
@@ -962,9 +1268,20 @@
 
       updateCharacterLighting();
 
-      const bgmLabel = (!bgm.paused && bgmStarted) ? 'ON' : 'OFF';
-      metaEl.textContent =
-        `LIGHT: 앞 ${lightState.front ? 'ON' : 'OFF'} / 뒤 ${lightState.back ? 'ON' : 'OFF'} | BGM: ${bgmLabel}`;
+      const lightStr = `앞 ${lightState.front ? 'ON' : 'OFF'} / 뒤 ${lightState.back ? 'ON' : 'OFF'}`;
+      escLightEl.textContent = lightStr;
+
+      const bgmOn = (!bgm.paused && bgmStarted);
+      escBgmEl.textContent = bgmOn ? 'ON' : 'OFF';
+      btnToggleBgm.textContent = `BGM: ${bgmOn ? 'ON' : 'OFF'} [P]`;
+      btnToggleBgm.classList.toggle('on', bgmOn);
+
+      const allBook = getCollectibleEvents();
+      const count = allBook.filter((ev) => seenEvents.has(ev.id)).length;
+      escBookEl.textContent = `${count} / ${allBook.length}`;
+
+      escCoordsEl.textContent =
+        `x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
     }
 
     function cycleLightsAtDoor() {
@@ -977,16 +1294,16 @@
       } else {
         lightState.front = true; lightState.back = true;
       }
-      updateLightsUI();
+      updateStatusUI();
     }
 
     // =========================================================
-    // 8. 시나리오 엔진 (scenario.json, 플래그, 사물 광원, 시야 밖 이동, 컴플리트북)
+    // 8. 시나리오 엔진 (scenario.json, anchors, 플래그, 시야 밖 이동)
     // =========================================================
     let scenario = null;
     const flags = new Set();
     const seenEvents = new Set();
-    const objectBeacons = new Map(); // object.id -> { mesh, light, baseY }
+    const objectBeacons = new Map();
 
     let currentSpot = 'chalkboard';
     let pendingEvent = null;
@@ -998,15 +1315,22 @@
 
     const SPOT_LABELS = {
       chalkboard: '칠판 앞',
-      window: '창가',
+      window: '뒤쪽 창가',
+      window_mid: '중앙 창가',
+      window_front: '앞쪽 창가',
       bookshelf: '책장 앞',
+      frame: '액자 앞',
+      door: '교실 문 앞',
+      desk_fl: '앞줄 책상 옆',
+      desk_mc: '중앙 통로',
+      desk_bl: '뒷줄 책상 옆',
       any: '어디서나'
     };
 
     const dialogueState = {
       active: false,
-      mode: 'idle', // 'line' | 'choice'
-      sourceType: null, // 'event' | 'object'
+      mode: 'idle',
+      sourceType: null,
       data: null,
       queue: [],
       choicesPending: null
@@ -1015,6 +1339,7 @@
     const narrationBox = document.getElementById('narration-box');
     const choicesBox = document.getElementById('choices-box');
     const dialogueHint = document.getElementById('dialogue-hint');
+    const escModal = document.getElementById('esc-modal');
     const bookModal = document.getElementById('book-modal');
     const bookListEl = document.getElementById('book-list');
     const bookProgressEl = document.getElementById('book-progress');
@@ -1044,17 +1369,28 @@
       return normalBookEvents.length > 0 && normalBookEvents.every((ev) => seenEvents.has(ev.id));
     }
 
-    function updateBookCounterHUD() {
-      const allBook = getCollectibleEvents();
-      const count = allBook.filter((ev) => seenEvents.has(ev.id)).length;
-      bookHudEl.textContent = `BOOK: ${count} / ${allBook.length}`;
+    function getObjectPos(obj) {
+      if (obj.anchor && scenario && scenario.anchors && scenario.anchors[obj.anchor]) {
+        return scenario.anchors[obj.anchor];
+      }
+      if (obj.pos && typeof obj.pos.x === 'number' && typeof obj.pos.z === 'number') {
+        return {
+          x: obj.pos.x + 0.14,
+          y: obj.pos.y !== undefined ? obj.pos.y : 1.24,
+          z: obj.pos.z + 0.34
+        };
+      }
+      console.warn(`[Escaperoom] 좌표를 찾을 수 없는 오브젝트: ${obj.id} (anchor: ${obj.anchor})`);
+      return null;
     }
 
-    // 사물 상호작용용 작은 광원(Beacon) 생성 및 조건별 토글
     function setupObjectBeacons() {
       if (!scenario || !scenario.objects) return;
       scenario.objects.forEach((obj) => {
         if (!obj.showBeacon) return;
+        const p = getObjectPos(obj);
+        if (!p) return;
+
         const geo = new THREE.OctahedronGeometry(0.08, 0);
         const mat = new THREE.MeshBasicMaterial({
           color: 0x7df9ff,
@@ -1062,19 +1398,16 @@
           opacity: 0.9
         });
         const mesh = new THREE.Mesh(geo, mat);
-        const bx = obj.pos.x + 0.14;
-        const by = 1.24;
-        const bz = obj.pos.z + 0.34;
-        mesh.position.set(bx, by, bz);
+        mesh.position.set(p.x, p.y, p.z);
         mesh.visible = false;
         scene.add(mesh);
 
         const light = new THREE.PointLight(0x7df9ff, 0.75, 2.4, 2.0);
-        light.position.set(bx + 0.08, by, bz);
+        light.position.set(p.x, p.y, p.z);
         light.visible = false;
         scene.add(light);
 
-        objectBeacons.set(obj.id, { mesh, light, baseY: by });
+        objectBeacons.set(obj.id, { mesh, light, baseY: p.y });
       });
     }
 
@@ -1098,12 +1431,10 @@
       updateCharacterLighting();
     }
 
-    // Director: 다음 예약 이벤트와 목표 위치 결정
     function scheduleNextEvent(allowStayOnAny = false) {
       if (!scenario) return;
       const spotKeys = Object.keys(scenario.spots);
 
-      // 1순위: 전체 수집 완료 시 제4의 벽 특별 이벤트 (어디에 있든 즉시 활성화)
       if (isAllNormalCollected()) {
         const specialEv = scenario.events.find(
           (ev) => ev.trigger === 'all_collected' && meetsConditions(ev)
@@ -1116,7 +1447,6 @@
         }
       }
 
-      // 2순위: 조건을 만족하는 미완료 스토리 이벤트
       const storyEv = scenario.events.find(
         (ev) =>
           ev.type === 'story' &&
@@ -1131,7 +1461,6 @@
         return;
       }
 
-      // 3순위: 통상 이벤트 (미출력 이력 우선, 모두 봤으면 루프)
       const eligibleCasual = scenario.events.filter(
         (ev) => ev.type === 'casual' && meetsConditions(ev)
       );
@@ -1144,7 +1473,6 @@
       const unseenCasual = eligibleCasual.filter((ev) => !seenEvents.has(ev.id));
       let pool = unseenCasual.length > 0 ? unseenCasual : eligibleCasual;
 
-      // 아직 PREF_SEA를 못 얻었는데 현재 볼 수 있는 대사를 다 본 경우, 취향 질문 재등장 가중치 부여
       if (unseenCasual.length === 0 && !flags.has('PREF_SEA')) {
         const prefEv = eligibleCasual.find((ev) => ev.id === 'casual_any_01_sea_mountain');
         if (prefEv && prefEv.id !== lastPlayedEventId) {
@@ -1152,7 +1480,6 @@
         }
       }
 
-      // 방금 본 대사 연속 반복 방지
       if (pool.length > 1 && lastPlayedEventId) {
         const filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
         if (filtered.length > 0) pool = filtered;
@@ -1174,12 +1501,10 @@
       relocateReadyAt = performance.now() + 700;
     }
 
-    // 플레이어가 시야를 돌리지 않은 채 캐릭터에게 다시 말을 걸었을 때의 자연스러운 폴백
     function resolveEventForTalk() {
       if (!pendingEvent) scheduleNextEvent(true);
       if (!pendingEvent) return null;
 
-      // 특별 이벤트, 스토리 이벤트, 현재 위치와 일치하거나 장소 무관 이벤트는 즉시 실행
       if (
         pendingEvent.type === 'special' ||
         pendingEvent.type === 'story' ||
@@ -1189,7 +1514,6 @@
         return pendingEvent;
       }
 
-      // 예약된 통상 이벤트가 다른 장소 전용인데 아직 이동 전이라면, 현재 위치/any 대사를 우선 찾아 실행
       const eligibleHere = scenario.events.filter(
         (ev) =>
           ev.type === 'casual' &&
@@ -1207,7 +1531,6 @@
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
-    // 시야 밖 판정: 현재 캐릭터 좌표와 목표 좌표 모두 카메라 전방에서 충분히 벗어나야 이동
     const _camDir = new THREE.Vector3();
     const _toTarget = new THREE.Vector3();
     function isSpotOutOfView(spotName) {
@@ -1215,7 +1538,7 @@
       if (!sp) return false;
 
       const distXZ = Math.hypot(sp.x - camera.position.x, sp.z - camera.position.z);
-      if (distXZ < 1.15) return false; // 플레이어 바로 옆/겹침 방지
+      if (distXZ < 1.15) return false;
 
       camera.getWorldDirection(_camDir);
       _toTarget.set(sp.x - camera.position.x, 1.0 - camera.position.y, sp.z - camera.position.z).normalize();
@@ -1227,6 +1550,7 @@
     // =========================================================
     function startEventDialogue(ev) {
       if (!ev) return;
+      clearKeys();
       dialogueState.active = true;
       dialogueState.mode = 'line';
       dialogueState.sourceType = 'event';
@@ -1237,6 +1561,7 @@
     }
 
     function startObjectDialogue(obj) {
+      clearKeys();
       dialogueState.active = true;
       dialogueState.mode = 'line';
       dialogueState.sourceType = 'object';
@@ -1247,17 +1572,19 @@
     }
 
     function showChoices(choices) {
+      if (document.pointerLockElement) document.exitPointerLock();
       dialogueState.mode = 'choice';
       narrationBox.classList.remove('visible');
-      dialogueHint.textContent = '[1~9 키 또는 클릭] 선택지 고르기';
-      dialogueHint.classList.add('visible');
+      dialogueHint.style.display = 'none';
 
       choicesBox.innerHTML = '';
       choices.forEach((choice, idx) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'choice-btn';
         btn.innerHTML = `<span class="choice-key">[${idx + 1}]</span>${choice.text}`;
         btn.addEventListener('click', (e) => {
+          e.currentTarget.blur();
           e.stopPropagation();
           selectChoice(idx);
         });
@@ -1307,18 +1634,17 @@
           bubMesh.visible = true;
         }
 
-        dialogueHint.textContent = '[F / Space / 클릭] 다음 대사';
+        dialogueHint.style.display = '';
+        dialogueHint.textContent = '[F / Space / 터치] 다음 대사';
         dialogueHint.classList.add('visible');
         return;
       }
 
-      // 대사가 끝나고 선택지가 남아 있으면 선택지 표시
       if (dialogueState.choicesPending) {
         showChoices(dialogueState.choicesPending);
         return;
       }
 
-      // 대화 완료 처리
       finishDialogue();
     }
 
@@ -1337,6 +1663,7 @@
       narrationBox.classList.remove('visible');
       choicesBox.classList.remove('visible');
       dialogueHint.classList.remove('visible');
+      dialogueHint.style.display = '';
 
       if (!finishedData) return;
 
@@ -1349,10 +1676,9 @@
         lastPlayedEventId = finishedData.id;
       }
 
-      updateBookCounterHUD();
+      updateStatusUI();
       refreshObjectBeacons();
 
-      // 제4의 벽 전체 수집 완료 시 진행 초기화 루프 발동
       if (finishedType === 'event' && finishedData.resetProgress) {
         triggerGameLoopReset();
         return;
@@ -1364,8 +1690,8 @@
     function triggerGameLoopReset() {
       if (isResetting) return;
       isResetting = true;
+      clearKeys();
 
-      // 형광등 깜빡임 연출 후 암전 초기화
       const flickerSeq = [0, 120, 220, 340];
       flickerSeq.forEach((ms, i) => {
         setTimeout(() => {
@@ -1386,7 +1712,7 @@
 
         lightState.front = true;
         lightState.back = true;
-        updateLightsUI();
+        updateStatusUI();
 
         camera.position.set(0, EYE_HEIGHT, 3.6);
         yaw = 0;
@@ -1394,7 +1720,7 @@
 
         moveCharacterToSpot('chalkboard');
         refreshObjectBeacons();
-        updateBookCounterHUD();
+        updateStatusUI();
         scheduleNextEvent(true);
 
         setTimeout(() => {
@@ -1405,9 +1731,23 @@
     }
 
     // =========================================================
-    // 10. 컴플리트북 모달 (I 키)
+    // 10. ESC 모달 & 컴플리트북 모달 제어
     // =========================================================
+    let escOpen = false;
     let bookOpen = false;
+
+    function setEscOpen(open) {
+      escOpen = open;
+      if (escOpen) {
+        clearKeys();
+        if (bookOpen) setBookOpen(false);
+        if (document.pointerLockElement) document.exitPointerLock();
+        updateStatusUI();
+        escModal.classList.add('visible');
+      } else {
+        escModal.classList.remove('visible');
+      }
+    }
 
     function renderCompleteBook() {
       const entries = getCollectibleEvents();
@@ -1444,6 +1784,11 @@
     function setBookOpen(open) {
       bookOpen = open;
       if (bookOpen) {
+        clearKeys();
+        if (escOpen) {
+          escOpen = false;
+          escModal.classList.remove('visible');
+        }
         if (document.pointerLockElement) document.exitPointerLock();
         renderCompleteBook();
         bookModal.classList.add('visible');
@@ -1452,9 +1797,37 @@
       }
     }
 
+    document.getElementById('hud-esc-btn').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      setEscOpen(!escOpen);
+    });
+
+    document.getElementById('btn-close-esc').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      setEscOpen(false);
+    });
+
+    document.getElementById('btn-open-book').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      setBookOpen(true);
+    });
+
     document.getElementById('book-close-btn').addEventListener('click', (e) => {
+      e.currentTarget.blur();
       e.stopPropagation();
       setBookOpen(false);
+    });
+
+    // 대사 진행은 하단 버튼(dialogue-hint) 또는 나레이션 박스를 직접 누를 때만 작동
+    dialogueHint.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      if (dialogueState.active && dialogueState.mode === 'line') {
+        advanceDialogue();
+      }
     });
 
     narrationBox.addEventListener('click', (e) => {
@@ -1465,7 +1838,7 @@
     });
 
     // =========================================================
-    // 11. BGM 루프 (./bgm.mp3) & 전체화면 토글
+    // 11. BGM 루프 (./assets/bgm.mp3) & 전체화면 토글
     // =========================================================
     const bgm = new Audio('./assets/bgm.mp3');
     bgm.loop = true;
@@ -1477,7 +1850,7 @@
       if (bgmStarted || bgmMutedByUser) return;
       bgm.play().then(() => {
         bgmStarted = true;
-        updateLightsUI();
+        updateStatusUI();
       }).catch(() => {});
     }
 
@@ -1486,25 +1859,187 @@
         bgmMutedByUser = false;
         bgm.play().then(() => {
           bgmStarted = true;
-          updateLightsUI();
+          updateStatusUI();
         }).catch(() => {});
       } else {
         bgmMutedByUser = true;
         bgm.pause();
-        updateLightsUI();
+        updateStatusUI();
       }
     }
 
     function toggleFullscreen() {
+      const el = document.documentElement;
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
     }
 
+    document.getElementById('btn-toggle-bgm').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      toggleBgm();
+    });
+
+    document.getElementById('btn-toggle-fs').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      toggleFullscreen();
+    });
+
     // =========================================================
-    // 12. 1인칭 이동 + 마우스 시점 + HJKL + 상호작용 입력
+    // 12. 모바일 가상 조이스틱 & 터치 시점 회전
+    // =========================================================
+    const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const joystickEl = document.getElementById('virtual-joystick');
+    const knobEl = document.getElementById('joystick-knob');
+
+    let joystickEnabled = isTouchDevice;
+    let joyTouchId = null;
+    let joyForward = 0;
+    let joyRight = 0;
+
+    function syncJoystickUI() {
+      joystickEl.classList.toggle('visible', joystickEnabled);
+      btnToggleJoy.textContent = `가상 조이스틱: ${joystickEnabled ? 'ON' : 'OFF'}`;
+      btnToggleJoy.classList.toggle('on', joystickEnabled);
+      if (!joystickEnabled) {
+        joyTouchId = null;
+        joyForward = 0;
+        joyRight = 0;
+        knobEl.style.transform = 'translate(0px, 0px)';
+        joystickEl.classList.remove('active');
+      }
+    }
+
+    btnToggleJoy.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      joystickEnabled = !joystickEnabled;
+      syncJoystickUI();
+    });
+
+    syncJoystickUI();
+
+    function updateJoystickFromTouch(touch) {
+      const rect = joystickEl.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const maxRadius = rect.width * 0.36;
+
+      let dx = touch.clientX - centerX;
+      let dy = touch.clientY - centerY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > maxRadius) {
+        dx = (dx / dist) * maxRadius;
+        dy = (dy / dist) * maxRadius;
+      }
+
+      knobEl.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+
+      const normX = dx / maxRadius;
+      const normY = -dy / maxRadius;
+      const deadzone = 0.14;
+
+      joyRight = Math.abs(normX) < deadzone ? 0 : normX;
+      joyForward = Math.abs(normY) < deadzone ? 0 : normY;
+    }
+
+    joystickEl.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      tryStartBgm();
+      if (joyTouchId !== null) return;
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      joystickEl.classList.add('active');
+      updateJoystickFromTouch(t);
+    }, { passive: false });
+
+    joystickEl.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      for (const t of e.changedTouches) {
+        if (t.identifier === joyTouchId) {
+          updateJoystickFromTouch(t);
+          break;
+        }
+      }
+    }, { passive: false });
+
+    function resetJoystickTouch(e) {
+      for (const t of e.changedTouches) {
+        if (t.identifier === joyTouchId) {
+          joyTouchId = null;
+          joyForward = 0;
+          joyRight = 0;
+          knobEl.style.transform = 'translate(0px, 0px)';
+          joystickEl.classList.remove('active');
+          break;
+        }
+      }
+    }
+    joystickEl.addEventListener('touchend', resetJoystickTouch);
+    joystickEl.addEventListener('touchcancel', resetJoystickTouch);
+
+    // 화면 터치 드래그 시점 회전 (조이스틱 외 모든 영역, 대화 중에도 시점 조작 가능)
+    let lookTouchId = null;
+    let lastLookX = 0;
+    let lastLookY = 0;
+
+    renderer.domElement.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (!overlay.classList.contains('hidden')) {
+        overlay.classList.add('hidden');
+      }
+      tryStartBgm();
+
+      if (escOpen || bookOpen || isResetting) return;
+      if (lookTouchId !== null) return;
+
+      const t = e.changedTouches[0];
+      lookTouchId = t.identifier;
+      lastLookX = t.clientX;
+      lastLookY = t.clientY;
+    }, { passive: false });
+
+    renderer.domElement.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (escOpen || bookOpen || isResetting) return;
+
+      for (const t of e.changedTouches) {
+        if (t.identifier === lookTouchId) {
+          const dx = t.clientX - lastLookX;
+          const dy = t.clientY - lastLookY;
+          lastLookX = t.clientX;
+          lastLookY = t.clientY;
+
+          const touchSensitivity = 0.0042;
+          yaw -= dx * touchSensitivity;
+          pitch -= dy * touchSensitivity;
+          const maxPitch = Math.PI / 2 - 0.08;
+          pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch));
+          break;
+        }
+      }
+    }, { passive: false });
+
+    function endLookTouch(e) {
+      for (const t of e.changedTouches) {
+        if (t.identifier === lookTouchId) {
+          lookTouchId = null;
+          break;
+        }
+      }
+    }
+    renderer.domElement.addEventListener('touchend', endLookTouch);
+    renderer.domElement.addEventListener('touchcancel', endLookTouch);
+
+    // =========================================================
+    // 13. 1인칭 이동 + 마우스 시점 + HJKL + 상호작용 실행
     // =========================================================
     const EYE_HEIGHT = 1.6;
     const PLAYER_RADIUS = 0.32;
@@ -1515,28 +2050,41 @@
 
     const overlay = document.getElementById('overlay');
     const overlayError = document.getElementById('overlay-error');
-    const coordsEl = document.getElementById('hud-coords');
     const promptEl = document.getElementById('interact-prompt');
 
     let isLocked = false;
-    let activeInteraction = null; // { type: 'object'|'switch'|'char', target, label }
+    let activeInteraction = null;
+
+    function executeActiveInteraction() {
+      if (!activeInteraction || dialogueState.active || escOpen || bookOpen || isResetting) return;
+      if (activeInteraction.type === 'object') {
+        startObjectDialogue(activeInteraction.target);
+      } else if (activeInteraction.type === 'switch') {
+        cycleLightsAtDoor();
+      } else if (activeInteraction.type === 'char') {
+        const ev = resolveEventForTalk();
+        if (ev) startEventDialogue(ev);
+      }
+    }
+
+    promptEl.addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      e.stopPropagation();
+      executeActiveInteraction();
+    });
 
     function requestLookLock() {
-      if (bookOpen || isResetting) return;
+      if (escOpen || bookOpen || isResetting) return;
       overlay.classList.add('hidden');
       tryStartBgm();
-      if (document.pointerLockElement !== renderer.domElement) {
+      if (!isTouchDevice && renderer.domElement.requestPointerLock && document.pointerLockElement !== renderer.domElement) {
         renderer.domElement.requestPointerLock();
       }
     }
 
     overlay.addEventListener('click', requestLookLock);
     renderer.domElement.addEventListener('click', () => {
-      if (bookOpen || isResetting) return;
-      if (dialogueState.active) {
-        if (dialogueState.mode === 'line') advanceDialogue();
-        return;
-      }
+      if (escOpen || bookOpen || isResetting) return;
       requestLookLock();
     });
 
@@ -1545,7 +2093,7 @@
     });
 
     document.addEventListener('mousemove', (e) => {
-      if (!isLocked || bookOpen || isResetting) return;
+      if (!isLocked || escOpen || bookOpen || isResetting) return;
       const sensitivity = 0.0022;
       yaw -= e.movementX * sensitivity;
       pitch -= e.movementY * sensitivity;
@@ -1553,7 +2101,6 @@
       pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch));
     });
 
-    const keys = {};
     window.addEventListener('keydown', (e) => {
       keys[e.code] = true;
 
@@ -1562,7 +2109,7 @@
       }
       tryStartBgm();
 
-      // 컴플리트북 열려 있을 때 조작
+      // 컴플리트북 열려 있을 때
       if (bookOpen) {
         if (e.code === 'KeyI' || e.code === 'Escape') {
           if (!e.repeat) setBookOpen(false);
@@ -1574,7 +2121,24 @@
         return;
       }
 
+      // ESC 모달 열려 있을 때
+      if (escOpen) {
+        if (!e.repeat) {
+          if (e.code === 'Escape') setEscOpen(false);
+          else if (e.code === 'KeyI') setBookOpen(true);
+          else if (e.code === 'KeyP') toggleBgm();
+          else if (e.code === 'KeyO') toggleFullscreen();
+        }
+        return;
+      }
+
       if (e.repeat || isResetting) return;
+
+      // ESC 키로 가이드/설정 창 열기
+      if (e.code === 'Escape') {
+        setEscOpen(true);
+        return;
+      }
 
       // 대화 중 키 처리
       if (dialogueState.active) {
@@ -1599,27 +2163,11 @@
       }
 
       // F: 근접 대상 상호작용
-      if (e.code === 'KeyF' && activeInteraction) {
-        if (activeInteraction.type === 'object') {
-          startObjectDialogue(activeInteraction.target);
-        } else if (activeInteraction.type === 'switch') {
-          cycleLightsAtDoor();
-        } else if (activeInteraction.type === 'char') {
-          const ev = resolveEventForTalk();
-          if (ev) startEventDialogue(ev);
-        }
+      if (e.code === 'KeyF') {
+        executeActiveInteraction();
         return;
       }
 
-      // 1 / 2: 앞·뒤 형광등 개별 토글
-      if (e.code === 'Digit1') {
-        lightState.front = !lightState.front;
-        updateLightsUI();
-      }
-      if (e.code === 'Digit2') {
-        lightState.back = !lightState.back;
-        updateLightsUI();
-      }
       // P: 배경음 토글
       if (e.code === 'KeyP') {
         toggleBgm();
@@ -1650,7 +2198,6 @@
         }
       }
 
-      // 동적 캐릭터 위치 충돌 판정
       const cx = charGroup.position.x;
       const cz = charGroup.position.z;
       if (Math.hypot(nx - cx, nz - cz) < PLAYER_RADIUS + CHAR_RADIUS) {
@@ -1660,27 +2207,31 @@
     }
 
     // =========================================================
-    // 13. scenario.json 비동기 로드 및 메인 루프
+    // 14. scenario.json 비동기 로드 및 메인 루프
     // =========================================================
-    fetch('./scenario.json')
+    fetch('./scenario.json', { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
+      })
+      .catch((err) => {
+        overlayError.textContent =
+          `scenario.json을 불러오지 못했습니다 (${err.message}). 로컬 웹 서버 환경에서 실행해 주세요.`;
+        throw err;
       })
       .then((data) => {
         scenario = data;
         setupObjectBeacons();
         moveCharacterToSpot('chalkboard');
         refreshObjectBeacons();
-        updateBookCounterHUD();
+        updateStatusUI();
         scheduleNextEvent(true);
       })
       .catch((err) => {
-        overlayError.textContent =
-          `scenario.json을 불러오지 못했습니다 (${err.message}). 로컬 웹 서버 환경에서 실행해 주세요.`;
+        console.error('[Escaperoom 초기화 오류]', err);
       });
 
-    updateLightsUI();
+    updateStatusUI();
 
     const clock = new THREE.Clock();
 
@@ -1689,7 +2240,6 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      // 사물 광원(Beacon) 부유 & 회전 애니메이션
       objectBeacons.forEach((b) => {
         if (!b.mesh.visible) return;
         b.mesh.rotation.y = elapsed * 1.8;
@@ -1697,8 +2247,8 @@
         b.light.intensity = 0.65 + Math.sin(elapsed * 4.0) * 0.2;
       });
 
-      if (!bookOpen && !isResetting) {
-        // HJKL 시점 회전 (대화 중에도 시야 미세 조정 허용)
+      if (!escOpen && !bookOpen && !isResetting) {
+        // HJKL 시점 회전
         const lookSpeed = 1.9;
         if (keys['KeyH']) yaw += lookSpeed * dt;
         if (keys['KeyL']) yaw -= lookSpeed * dt;
@@ -1711,17 +2261,23 @@
         camera.rotation.y = yaw;
         camera.rotation.x = pitch;
 
-        // 이동은 대화 중에는 일시 정지
+        // 이동 (대화 중에는 정지, 키보드 + 가상 조이스틱 합성 입력)
         if (!dialogueState.active) {
-          let forward = 0, right = 0;
-          if (keys['KeyW'] || keys['ArrowUp']) forward += 1;
-          if (keys['KeyS'] || keys['ArrowDown']) forward -= 1;
-          if (keys['KeyD'] || keys['ArrowRight']) right += 1;
-          if (keys['KeyA'] || keys['ArrowLeft']) right -= 1;
+          let kbForward = 0, kbRight = 0;
+          if (keys['KeyW'] || keys['ArrowUp']) kbForward += 1;
+          if (keys['KeyS'] || keys['ArrowDown']) kbForward -= 1;
+          if (keys['KeyD'] || keys['ArrowRight']) kbRight += 1;
+          if (keys['KeyA'] || keys['ArrowLeft']) kbRight -= 1;
 
-          if (forward !== 0 || right !== 0) {
-            const len = Math.hypot(forward, right);
-            forward /= len; right /= len;
+          let forward = kbForward + joyForward;
+          let right = kbRight + joyRight;
+          const mag = Math.hypot(forward, right);
+
+          if (mag > 0.01) {
+            if (mag > 1) {
+              forward /= mag;
+              right /= mag;
+            }
             const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 4.4 : 2.6;
             const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
             const dx = (-sinY * forward + cosY * right) * speed * dt;
@@ -1743,6 +2299,7 @@
         scenario &&
         relocationPending &&
         !dialogueState.active &&
+        !escOpen &&
         !bookOpen &&
         !isResetting &&
         performance.now() >= relocateReadyAt
@@ -1752,23 +2309,23 @@
         }
       }
 
-      // 캐릭터 Y축 빌보드 회전 & 조명 색감 보간
       charGroup.rotation.y = Math.atan2(
         camera.position.x - charGroup.position.x,
         camera.position.z - charGroup.position.z
       );
       charMat.color.lerp(targetCharColor, 0.1);
 
-      // 근접 상호작용 판정 (활성 사물 > 문 스위치 > 캐릭터)
+      // 근접 상호작용 판정
       activeInteraction = null;
-      if (!dialogueState.active && !bookOpen && !isResetting) {
+      if (!dialogueState.active && !escOpen && !bookOpen && !isResetting) {
         let bestDist = Infinity;
 
-        // 1) JSON 사물 상호작용
         if (scenario && scenario.objects) {
           for (const obj of scenario.objects) {
             if (!meetsConditions(obj)) continue;
-            const d = Math.hypot(camera.position.x - obj.pos.x, camera.position.z - obj.pos.z);
+            const p = getObjectPos(obj);
+            if (!p) continue;
+            const d = Math.hypot(camera.position.x - p.x, camera.position.z - p.z);
             if (d <= 2.1 && d < bestDist) {
               bestDist = d;
               activeInteraction = { type: 'object', target: obj, label: obj.label };
@@ -1776,19 +2333,17 @@
           }
         }
 
-        // 2) 조명 스위치 (활성 퀘스트 사물이 바로 앞에 없을 때)
         if (!activeInteraction) {
           const dSwitch = Math.hypot(camera.position.x - SWITCH_POS.x, camera.position.z - SWITCH_POS.z);
           if (dSwitch <= 1.85) {
             activeInteraction = {
               type: 'switch',
               target: null,
-              label: '[F] 조명 스위치 전환 (1·2 개별 조작)'
+              label: '[F] 조명 스위치 전환'
             };
           }
         }
 
-        // 3) 캐릭터 대화
         if (!activeInteraction && scenario) {
           const dChar = Math.hypot(
             camera.position.x - charGroup.position.x,
@@ -1807,8 +2362,10 @@
         promptEl.classList.remove('visible');
       }
 
-      coordsEl.textContent =
-        `POS: x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
+      if (escOpen) {
+        escCoordsEl.textContent =
+          `x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
+      }
 
       renderer.render(scene, camera);
     }
