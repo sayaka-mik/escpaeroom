@@ -467,7 +467,7 @@
       "choices": [
         {
           "text": "알겠어, 교탁을 확인해 볼게.",
-          "grants": ["QUEST_CLUE_LECTERN"],
+          "grants": ["QUEST_CLUE_LECTERN, CLUE_LECTERN_DONE"],
           "reply": [
             { "speaker": "char", "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!" }
           ]
@@ -477,9 +477,9 @@
     {
       "id": "casual_clue_lectern_end",
       "type": "casual",
-      "spot": "desk_mc",
+      "spot": "any",
       "requires": ["CLUE_LECTERN_CHECKED"],
-      "excludes": ["CLUE_LECTERN_DONE"],
+      "excludes": ["CLUE_LECTERN_FAIL"],
       "repeatable": true,
       "bookTitle": "빈 출석부의 단서",
       "bookSummary": "혹시나 싶어 교탁 안쪽을 뒤져보았지만 예비 열쇠도 당직 일지도 찾을 수 없었다.",
@@ -489,7 +489,7 @@
         { "speaker": "char", "text": "아쉽긴 하지만 뭐 어때! 덕분에 교실 구경 한 번 더 했잖아." },
         { "speaker": "char", "text": "다음엔 또 어디가 수상해 보이나 천천히 둘러보자고." }
       ],
-      "grants": ["CLUE_LECTERN_DONE"]
+      "grants": ["CLUE_LECTERN_FAIL"]
     },
     
     {
