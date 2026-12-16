@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Classroom Prototype — Scenario Engine</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    overflow: hidden;
+    background: #060911;
+    font-family: 'JetBrains Mono', 'Consolas', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    color: #f0f4f8;
+  }
+
+  canvas {
+    display: block;
+    cursor: crosshair;
+  }
+
+  /* 중앙 조준점 */
+  #crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(0, 0, 0, 0.65);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* 시작 안내 오버레이 */
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 10, 18, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+  }
+
+  #overlay.hidden {
+    display: none;
+  }
+
+  .panel {
+    background: rgba(12, 18, 28, 0.94);
+    border: 1px solid rgba(130, 190, 255, 0.32);
+    padding: 26px 34px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.75);
+  }
+
+  .panel h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    color: #a8d4ff;
+  }
+
+  .panel p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #c7d4df;
+  }
+
+  .panel .error-text {
+    color: #ff8b94;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  /* 좌측 하단 조작 안내 */
+  #hud-controls {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    background: rgba(8, 12, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #d8e2ea;
+    pointer-events: none;
+    z-index: 15;
+    line-height: 1.5;
+  }
+
+  /* 우측 상단 상태 표시 */
+  #hud-status {
+    position: fixed;
+    right: 16px;
+    top: 16px;
+    background: rgba(8, 12, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #8ce9ff;
+    pointer-events: none;
+    z-index: 15;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* 근접 상호작용 프롬프트 */
+  #interact-prompt {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 14, 24, 0.88);
+    border: 1px solid rgba(140, 210, 255, 0.55);
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 16;
+  }
+
+  #interact-prompt.visible {
+    opacity: 1;
+  }
+
+  /* =========================================================
+     나레이션 창 / 선택지 패널 / 대화 진행 힌트
+     ========================================================= */
+  #dialogue-hud {
+    position: fixed;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    width: min(720px, calc(100vw - 48px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 25;
+    pointer-events: none;
+  }
+
+  /* 나레이션 전용 박스 (캐릭터 말풍선과 시각적으로 완전 분리) */
+  #narration-box {
+    width: 100%;
+    background: rgba(8, 12, 20, 0.9);
+    border: 1px solid rgba(180, 205, 235, 0.35);
+    border-left: 3px solid #8ce9ff;
+    padding: 18px 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #e6eef7;
+    font-style: italic;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    display: none;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  #narration-box.visible {
+    display: block;
+  }
+
+  /* 선택지 버튼 목록 */
+  #choices-box {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  #choices-box.visible {
+    display: flex;
+  }
+
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(12, 20, 32, 0.92);
+    border: 1px solid rgba(130, 195, 255, 0.5);
+    color: #f3f8ff;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  }
+
+  .choice-btn:hover {
+    background: rgba(34, 62, 96, 0.95);
+    border-color: #8ce9ff;
+    transform: translateX(4px);
+  }
+
+  .choice-key {
+    display: inline-block;
+    color: #8ce9ff;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  /* 대화 진행 안내 바 */
+  #dialogue-hint {
+    background: rgba(8, 12, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 5px 14px;
+    font-size: 12px;
+    color: #b7ccdf;
+    display: none;
+  }
+
+  #dialogue-hint.visible {
+    display: inline-block;
+  }
+
+  /* =========================================================
+     컴플리트북 모달 (I 키)
+     ========================================================= */
+  #book-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 15, 0.78);
+    backdrop-filter: blur(4px);
+    z-index: 35;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  #book-modal.visible {
+    display: flex;
+  }
+
+  .book-window {
+    width: min(760px, 100%);
+    max-height: 84vh;
+    background: rgba(12, 18, 28, 0.97);
+    border: 1px solid rgba(140, 210, 255, 0.35);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .book-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(18, 28, 44, 0.9);
+  }
+
+  .book-header h3 {
+    font-size: 16px;
+    color: #a8d4ff;
+    letter-spacing: 0.04em;
+  }
+
+  .book-progress {
+    font-size: 13px;
+    color: #8ce9ff;
+    margin-top: 4px;
+  }
+
+  .book-close-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #d8e2ea;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .book-close-btn:hover {
+    border-color: #8ce9ff;
+    color: #ffffff;
+  }
+
+  #book-list {
+    padding: 16px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .book-entry {
+    background: rgba(20, 28, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+  }
+
+  .book-entry.unlocked {
+    border-left: 3px solid #8ce9ff;
+  }
+
+  .book-entry.locked {
+    opacity: 0.55;
+    border-left: 3px solid #485466;
+  }
+
+  .book-entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .book-entry-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #f3f7fb;
+  }
+
+  .book-entry-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: rgba(140, 233, 255, 0.14);
+    color: #8ce9ff;
+    border-radius: 2px;
+  }
+
+  .book-entry.locked .book-entry-tag {
+    background: rgba(255, 255, 255, 0.08);
+    color: #8e9baa;
+  }
+
+  .book-entry-summary {
+    font-size: 12.5px;
+    color: #b7c6d6;
+    line-height: 1.55;
+  }
+
+  .book-footer {
+    padding: 10px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11.5px;
+    color: #8d9eb0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* 루프 초기화 페이드 오버레이 */
+  #loop-fade {
+    position: fixed;
+    inset: 0;
+    background: #020408;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity 0.85s ease;
+  }
+
+  #loop-fade.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+</head>
+<body>
+
+  <div id="crosshair"></div>
+
+  <div id="overlay">
+    <div class="panel">
+      <h2>CLASSROOM 3D — NIGHT EDITION</h2>
+      <p id="overlay-desc">
+        화면을 클릭하거나 키를 누르면 시작합니다.<br>
+        <strong>W / A / S / D</strong>: 이동 &nbsp;|&nbsp; <strong>Shift</strong>: 빠르게<br>
+        <strong>마우스</strong> 또는 <strong>H / J / K / L</strong>: 시점 회전<br>
+        <strong>F</strong>: 대화 / 사물 조사 / 조명 스위치<br>
+        <strong>I</strong>: 컴플리트북 &nbsp;|&nbsp; <strong>1 / 2</strong>: 앞·뒤 조명 &nbsp;|&nbsp; <strong>P</strong>: BGM &nbsp;|&nbsp; <strong>O</strong>: 전체화면
+      </p>
+      <div id="overlay-error" class="error-text"></div>
+    </div>
+  </div>
+
+  <div id="interact-prompt">[F] 상호작용</div>
+
+  <div id="dialogue-hud">
+    <div id="narration-box"></div>
+    <div id="choices-box"></div>
+    <div id="dialogue-hint">[F / Space / 클릭] 다음 대사</div>
+  </div>
+
+  <div id="book-modal">
+    <div class="book-window">
+      <div class="book-header">
+        <div>
+          <h3>COMPLETE BOOK — 대화 수집 기록</h3>
+          <div class="book-progress" id="book-progress">수집률: 0 / 0 (0%)</div>
+        </div>
+        <button class="book-close-btn" id="book-close-btn">닫기 [I / ESC]</button>
+      </div>
+      <div id="book-list"></div>
+      <div class="book-footer">
+        <span>J / K 또는 마우스 휠로 스크롤</span>
+        <span id="book-flags-info"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="loop-fade"></div>
+
+  <div id="hud-controls">
+    WASD: 이동 | 마우스·HJKL: 시점 | F: 상호작용 | I: 컴플리트북 | 1·2: 조명 | P: BGM | O: 전체화면
+  </div>
+  <div id="hud-status">
+    <div id="hud-coords">POS: x 0.00, y 1.60, z 3.60</div>
+    <div id="hud-meta">LIGHT: 앞 ON / 뒤 ON | BGM: OFF</div>
+    <div id="hud-book">BOOK: 0 / 0</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+    // =========================================================
+    // 1. 씬, 안개(FogExp2), 카메라, 그림자 렌더러 설정
+    // =========================================================
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b14);
+    scene.fog = new THREE.FogExp2(0x0a101d, 0.028);
+
+    const camera = new THREE.PerspectiveCamera(
+      65,
+      window.innerWidth / window.innerHeight,
+      0.08,
+      100
+    );
+    camera.rotation.order = 'YXZ';
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    // =========================================================
+    // 2. 툰 셰이딩 그라데이션 & 프로시저럴 텍스처
+    // =========================================================
+    function createToonGradient() {
+      const colors = new Uint8Array([
+        45, 45, 45, 255,
+        110, 110, 110, 255,
+        185, 185, 185, 255,
+        255, 255, 255, 255
+      ]);
+      const tex = new THREE.DataTexture(colors, 4, 1, THREE.RGBAFormat);
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const toonGradient = createToonGradient();
+
+    function createWallNoiseTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#dcdad2';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 6500; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        const v = 200 + Math.floor(Math.random() * 35);
+        ctx.fillStyle = `rgba(${v},${v},${v - 5},0.35)`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 2);
+      return tex;
+    }
+
+    function createFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#c8bfb0';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = 'rgba(80, 72, 60, 0.22)';
+      ctx.lineWidth = 2;
+      for (let p = 0; p <= 256; p += 64) {
+        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 256); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(256, p); ctx.stroke();
+      }
+      for (let i = 0; i < 5000; i++) {
+        const x = Math.random() * 256;
+        const y = Math.random() * 256;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(40,35,30,0.08)';
+        ctx.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(5, 6);
+      return tex;
+    }
+
+    const wallTex = createWallNoiseTexture();
+    const floorTex = createFloorTexture();
+
+    // =========================================================
+    // 3. 밤 조명 시스템
+    // =========================================================
+    const ambientLight = new THREE.AmbientLight(0x1b2944, 0.42);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0x2c436e, 0x0d121c, 0.3);
+    scene.add(hemiLight);
+
+    const moonLight = new THREE.DirectionalLight(0x6d98db, 0.45);
+    moonLight.position.set(14, 7.5, 1.5);
+    moonLight.castShadow = true;
+    moonLight.shadow.mapSize.set(1024, 1024);
+    moonLight.shadow.camera.near = 2;
+    moonLight.shadow.camera.far = 30;
+    moonLight.shadow.camera.left = -8;
+    moonLight.shadow.camera.right = 8;
+    moonLight.shadow.camera.top = 8;
+    moonLight.shadow.camera.bottom = -8;
+    moonLight.shadow.bias = -0.002;
+    scene.add(moonLight);
+
+    function createFluorescentLight(zPos) {
+      const pl = new THREE.PointLight(0xf3f7ff, 1.05, 11.5, 1.6);
+      pl.position.set(0, 3.12, zPos);
+      pl.castShadow = true;
+      pl.shadow.mapSize.set(1024, 1024);
+      pl.shadow.bias = -0.0025;
+      scene.add(pl);
+      return pl;
+    }
+
+    const frontLight = createFluorescentLight(-1.6);
+    const backLight  = createFluorescentLight(1.8);
+    const lightState = { front: true, back: true };
+
+    // 정적 충돌 박스 목록 (캐릭터는 동적으로 이동하므로 별도 판정)
+    const colliders = [];
+    function addCollider(cx, cz, w, d) {
+      colliders.push({
+        minX: cx - w / 2, maxX: cx + w / 2,
+        minZ: cz - d / 2, maxZ: cz + d / 2
+      });
+    }
+
+    function makeBox(w, h, d, color, x, y, z, options = {}) {
+      let mat;
+      if (options.type === 'glass') {
+        mat = new THREE.MeshStandardMaterial({
+          color,
+          transparent: true,
+          opacity: options.opacity !== undefined ? options.opacity : 0.16,
+          roughness: 0.12,
+          metalness: 0.15,
+          depthWrite: false
+        });
+      } else {
+        mat = new THREE.MeshToonMaterial({
+          color,
+          gradientMap: toonGradient,
+          map: options.map || null,
+          emissive: options.emissive || 0x000000,
+          emissiveIntensity: options.emissiveIntensity || 0
+        });
+      }
+
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, y, z);
+      if (options.rotY) mesh.rotation.y = options.rotY;
+      if (options.rotZ) mesh.rotation.z = options.rotZ;
+
+      mesh.castShadow = options.castShadow !== undefined ? options.castShadow : true;
+      mesh.receiveShadow = options.receiveShadow !== undefined ? options.receiveShadow : true;
+      scene.add(mesh);
+      return mesh;
+    }
+
+    // =========================================================
+    // 4. 교실 뼈대 & 창밖 파노라마 (./bg.png)
+    // =========================================================
+    const ROOM_W = 8.0;
+    const ROOM_D = 10.0;
+    const ROOM_H = 3.4;
+
+    makeBox(ROOM_W + 0.4, 0.2, ROOM_D + 0.4, 0xd4cbbd, 0, -0.1, 0, { map: floorTex, castShadow: false });
+    makeBox(ROOM_W + 0.4, 0.2, ROOM_D + 0.4, 0xe8e9ec, 0, ROOM_H + 0.1, 0, { castShadow: false });
+
+    makeBox(ROOM_W + 0.4, ROOM_H, 0.2, 0xe2e0d8, 0, ROOM_H / 2, -ROOM_D / 2 - 0.1, { map: wallTex, castShadow: false });
+    makeBox(ROOM_W + 0.4, ROOM_H, 0.2, 0xe2e0d8, 0, ROOM_H / 2,  ROOM_D / 2 + 0.1, { map: wallTex, castShadow: false });
+    makeBox(0.2, ROOM_H, ROOM_D + 0.4, 0xdcdad2, -ROOM_W / 2 - 0.1, ROOM_H / 2, 0, { map: wallTex, castShadow: false });
+
+    const winCenters = [-2.2, 0.3, 2.8];
+    const winW = 1.9, winH = 1.55, winY = 1.88;
+    const winBottom = winY - winH / 2;
+    const winTop = winY + winH / 2;
+
+    makeBox(0.2, winBottom, ROOM_D + 0.4, 0xdcdad2, ROOM_W / 2 + 0.1, winBottom / 2, 0, { map: wallTex });
+    const topWallH = ROOM_H - winTop;
+    makeBox(0.2, topWallH, ROOM_D + 0.4, 0xdcdad2, ROOM_W / 2 + 0.1, winTop + topWallH / 2, 0, { map: wallTex });
+
+    [[-5.2, -3.15], [-1.25, -0.65], [1.25, 1.85], [3.75, 5.2]].forEach(([z1, z2]) => {
+      makeBox(0.2, winH, z2 - z1, 0xdcdad2, ROOM_W / 2 + 0.1, winY, (z1 + z2) / 2, { map: wallTex });
+    });
+
+    makeBox(ROOM_W, 0.14, 0.04, 0xa8a092, 0, 0.07, -4.98, { castShadow: false });
+    makeBox(ROOM_W, 0.14, 0.04, 0xa8a092, 0, 0.07,  4.98, { castShadow: false });
+    makeBox(0.04, 0.14, ROOM_D, 0xa8a092, -3.98, 0.07, 0, { castShadow: false });
+    makeBox(0.04, 0.14, ROOM_D, 0xa8a092,  3.98, 0.07, 0, { castShadow: false });
+
+    const texLoader = new THREE.TextureLoader();
+    const skyTex = texLoader.load('./assets/bg.png');
+    skyTex.wrapS = THREE.RepeatWrapping;
+    skyTex.repeat.x = -1;
+
+    const SKY_RADIUS = 30;
+    const SKY_ARC = Math.PI * 0.92;
+    const SKY_HEIGHT = (SKY_RADIUS * SKY_ARC) / (3061 / 1312);
+    const skyMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(SKY_RADIUS, SKY_RADIUS, SKY_HEIGHT, 48, 1, true, Math.PI / 2 - SKY_ARC / 2, SKY_ARC),
+      new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+    );
+    skyMesh.position.set(0, 3.2, 0);
+    scene.add(skyMesh);
+
+    const outsideGround = new THREE.Mesh(
+      new THREE.PlaneGeometry(80, 80),
+      new THREE.MeshBasicMaterial({ color: 0x090d16 })
+    );
+    outsideGround.rotation.x = -Math.PI / 2;
+    outsideGround.position.set(20, -11, 0);
+    scene.add(outsideGround);
+
+    // =========================================================
+    // 5. 교실 내부 가구
+    // =========================================================
+    const platformH = 0.16;
+    makeBox(5.6, platformH, 1.5, 0x9c7650, 0, platformH / 2, -4.25);
+
+    makeBox(4.6, 1.4, 0.05, 0x1c4231, 0, 1.88, -4.96, { castShadow: false });
+    makeBox(4.72, 0.06, 0.08, 0x805e3e, 0, 2.59, -4.95);
+    makeBox(4.72, 0.06, 0.08, 0x805e3e, 0, 1.17, -4.95);
+    makeBox(0.06, 1.46, 0.08, 0x805e3e, -2.33, 1.88, -4.95);
+    makeBox(0.06, 1.46, 0.08, 0x805e3e,  2.33, 1.88, -4.95);
+    makeBox(4.6, 0.04, 0.14, 0xb6bcc2, 0, 1.13, -4.90);
+    makeBox(0.16, 0.05, 0.07, 0x333333, -0.8, 1.175, -4.89);
+    makeBox(0.08, 0.02, 0.02, 0xffffff, -0.5, 1.16, -4.89);
+    makeBox(0.08, 0.02, 0.02, 0xffe066, -0.35, 1.16, -4.89);
+
+    const lecternX = 0, lecternZ = -3.85, baseY = platformH;
+    makeBox(0.68, 0.94, 0.46, 0x825a37, lecternX, baseY + 0.47, lecternZ);
+    makeBox(0.62, 0.80, 0.03, 0x694629, lecternX, baseY + 0.48, lecternZ + 0.23);
+    makeBox(0.78, 0.05, 0.56, 0x9c7148, lecternX, baseY + 0.96, lecternZ);
+    makeBox(0.78, 0.06, 0.04, 0x704c2c, lecternX, baseY + 1.01, lecternZ + 0.26);
+    addCollider(lecternX, lecternZ, 0.85, 0.65);
+
+    function createDeskAndChair(cx, cz) {
+      const deskColor = 0x65b8ca, frameColor = 0xc6cdd4, chairColor = 0x52a6ba;
+      makeBox(1.12, 0.05, 0.66, deskColor, cx, 0.74, cz);
+      makeBox(0.98, 0.03, 0.52, 0xb5bfc7, cx, 0.60, cz);
+      [[-0.50, -0.27], [0.50, -0.27], [-0.50, 0.27], [0.50, 0.27]].forEach(([ox, oz]) => {
+        makeBox(0.04, 0.72, 0.04, frameColor, cx + ox, 0.36, cz + oz);
+      });
+      const chairZ = cz + 0.46;
+      makeBox(0.44, 0.04, 0.42, chairColor, cx, 0.44, chairZ);
+      makeBox(0.44, 0.32, 0.04, chairColor, cx, 0.74, chairZ + 0.19);
+      [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]].forEach(([ox, oz]) => {
+        makeBox(0.035, 0.43, 0.035, frameColor, cx + ox, 0.215, chairZ + oz);
+      });
+      makeBox(0.03, 0.36, 0.03, frameColor, cx - 0.16, 0.60, chairZ + 0.18);
+      makeBox(0.03, 0.36, 0.03, frameColor, cx + 0.16, 0.60, chairZ + 0.18);
+      addCollider(cx, cz + 0.18, 1.15, 1.12);
+    }
+
+    [-1.65, 0.25, 2.15].forEach((z) => {
+      [-1.55, 1.45].forEach((x) => createDeskAndChair(x, z));
+    });
+
+    // 닫힌 문 & 조명 스위치
+    const doorZ = -2.8;
+    makeBox(0.10, 2.24, 1.16, 0x52341f, -3.96, 1.12, doorZ);
+    makeBox(0.07, 2.14, 1.02, 0x70492e, -3.95, 1.07, doorZ);
+    makeBox(0.08, 0.64, 0.44, 0x26384d, -3.94, 1.56, doorZ, { castShadow: false });
+    makeBox(0.12, 0.04, 0.14, 0xc8cdd2, -3.89, 1.02, doorZ + 0.36);
+
+    const SWITCH_POS = { x: -3.97, y: 1.28, z: -1.85 };
+    makeBox(0.04, 0.20, 0.14, 0xd8dce0, SWITCH_POS.x, SWITCH_POS.y, SWITCH_POS.z, { castShadow: false });
+    const swFrontInd = makeBox(0.05, 0.05, 0.035, 0x6bff8b, SWITCH_POS.x + 0.01, SWITCH_POS.y + 0.035, SWITCH_POS.z - 0.025, {
+      emissive: 0x35d45b, emissiveIntensity: 0.9, castShadow: false
+    });
+    const swBackInd = makeBox(0.05, 0.05, 0.035, 0x6bff8b, SWITCH_POS.x + 0.01, SWITCH_POS.y + 0.035, SWITCH_POS.z + 0.025, {
+      emissive: 0x35d45b, emissiveIntensity: 0.9, castShadow: false
+    });
+
+    // 뒤편 책장 + 책 + 액자
+    const shelfX = 1.95, shelfZ = 4.72, shelfW = 2.1, shelfH = 1.85, shelfD = 0.46;
+    makeBox(shelfW, shelfH, 0.04, 0x634127, shelfX, shelfH / 2, shelfZ + shelfD / 2 - 0.02);
+    makeBox(0.06, shelfH, shelfD, 0x734d30, shelfX - shelfW / 2 + 0.03, shelfH / 2, shelfZ);
+    makeBox(0.06, shelfH, shelfD, 0x734d30, shelfX + shelfW / 2 - 0.03, shelfH / 2, shelfZ);
+    makeBox(shelfW, 0.06, shelfD, 0x734d30, shelfX, shelfH - 0.03, shelfZ);
+    makeBox(shelfW, 0.06, shelfD, 0x734d30, shelfX, 0.03, shelfZ);
+    [0.48, 0.94, 1.40].forEach((sy) => {
+      makeBox(shelfW - 0.10, 0.04, shelfD - 0.04, 0x805838, shelfX, sy, shelfZ);
+    });
+    addCollider(shelfX, shelfZ, shelfW + 0.08, shelfD + 0.1);
+
+    const bookColors = [0xc94c4c, 0x3b6998, 0xe0a938, 0x4b8b5b, 0x8e5ea2, 0xd97d54, 0xefe9d5, 0x52657a];
+    const bookLevels = [0.06, 0.50, 0.96, 1.42];
+    const bookGroups = [[0, -0.82, 7], [0, 0.15, 5], [1, -0.75, 6], [1, 0.22, 6], [2, -0.80, 8], [2, 0.30, 4], [3, -0.60, 6]];
+    let colorIdx = 0;
+    bookGroups.forEach(([lvl, startOffset, count]) => {
+      let curX = shelfX + startOffset;
+      const baseH = bookLevels[lvl];
+      for (let i = 0; i < count; i++) {
+        const bw = 0.045 + ((i * 17) % 4) * 0.012;
+        const bh = 0.24 + ((i * 23 + lvl * 11) % 5) * 0.025;
+        const bd = 0.26 + ((i * 7) % 3) * 0.03;
+        const tilt = (i === count - 1 && count < 7) ? -0.14 : 0;
+        makeBox(bw, bh, bd, bookColors[colorIdx % bookColors.length], curX + bw / 2, baseH + bh / 2, shelfZ + 0.02, { rotZ: tilt });
+        curX += bw + 0.008;
+        colorIdx++;
+      }
+    });
+
+    const frameX = -1.45, frameY = 1.98, frameZ = 4.96;
+    makeBox(1.30, 0.92, 0.05, 0x614025, frameX, frameY, frameZ);
+    makeBox(1.14, 0.76, 0.02, 0x8ecae6, frameX, frameY, frameZ - 0.025, { castShadow: false });
+    makeBox(1.14, 0.28, 0.02, 0x6ab04c, frameX, frameY - 0.24, frameZ - 0.032, { castShadow: false });
+    makeBox(0.18, 0.18, 0.02, 0xffd166, frameX + 0.32, frameY + 0.18, frameZ - 0.032, { castShadow: false });
+
+    // 창문 3개 + 커튼
+    winCenters.forEach((wz) => {
+      const frameCol = 0xbaa88d;
+      makeBox(0.02, winH, winW, 0xa8c8e8, 4.02, winY, wz, {
+        type: 'glass', opacity: 0.15, castShadow: false, receiveShadow: false
+      });
+      makeBox(0.14, 0.07, winW + 0.12, frameCol, 4.0, winY + winH / 2, wz);
+      makeBox(0.14, 0.07, winW + 0.12, frameCol, 4.0, winY - winH / 2, wz);
+      makeBox(0.14, winH, 0.07, frameCol, 4.0, winY, wz - winW / 2);
+      makeBox(0.14, winH, 0.07, frameCol, 4.0, winY, wz + winW / 2);
+      makeBox(0.06, winH, 0.05, frameCol, 4.0, winY, wz);
+      makeBox(0.06, 0.05, winW, frameCol, 4.0, winY + 0.15, wz);
+      makeBox(0.05, 0.05, winW + 0.45, 0x705e4d, 3.86, winY + winH / 2 + 0.14, wz);
+      [-1, 1].forEach((side) => {
+        for (let p = 0; p < 3; p++) {
+          makeBox(0.05, winH + 0.32, 0.12, 0xd8a85e, 3.84 - (p % 2) * 0.03, winY - 0.02, wz + side * (winW / 2 - 0.05 - p * 0.11));
+        }
+      });
+    });
+
+    // 천장 형광등 2개
+    makeBox(4.6, 0.07, 0.28, 0xc8ced4, 0, ROOM_H - 0.035, -1.6, { castShadow: false });
+    const frontBulb = makeBox(4.45, 0.03, 0.20, 0xffffff, 0, ROOM_H - 0.08, -1.6, {
+      emissive: 0xeef6ff, emissiveIntensity: 1.0, castShadow: false
+    });
+    makeBox(4.6, 0.07, 0.28, 0xc8ced4, 0, ROOM_H - 0.035, 1.8, { castShadow: false });
+    const backBulb = makeBox(4.45, 0.03, 0.20, 0xffffff, 0, ROOM_H - 0.08, 1.8, {
+      emissive: 0xeef6ff, emissiveIntensity: 1.0, castShadow: false
+    });
+
+    // =========================================================
+    // 6. 2D 빌보드 캐릭터 & 말풍선 (자동 줄바꿈 + 벽 잘림 방어)
+    // =========================================================
+    const CHAR_HEIGHT = 1.98;
+    const CHAR_WIDTH = CHAR_HEIGHT * (1664 / 2448);
+    const CHAR_RADIUS = 0.28;
+    const INTERACT_DIST = 2.15;
+
+    const charGroup = new THREE.Group();
+    charGroup.position.set(0, 0, -3.1); // scenario.json 로드 후 초기 spot으로 정렬
+    scene.add(charGroup);
+
+    const charTex = texLoader.load('./assets/testchar.png');
+    const charMat = new THREE.MeshBasicMaterial({
+      map: charTex,
+      color: new THREE.Color(0xffffff),
+      transparent: true,
+      alphaTest: 0.05,
+      side: THREE.DoubleSide
+    });
+    const charMesh = new THREE.Mesh(new THREE.PlaneGeometry(CHAR_WIDTH, CHAR_HEIGHT), charMat);
+    charMesh.position.y = CHAR_HEIGHT / 2;
+    charGroup.add(charMesh);
+
+    // 말풍선 캔버스 & 벽 파고듦 방지(depthTest: false, renderOrder: 999)
+    const bubCanvas = document.createElement('canvas');
+    bubCanvas.width = 1024;
+    bubCanvas.height = 1024;
+    const bubCtx = bubCanvas.getContext('2d');
+    const bubTexture = new THREE.CanvasTexture(bubCanvas);
+
+    const bubMat = new THREE.MeshBasicMaterial({
+      map: bubTexture,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false, // 창문·벽·책장 옆에서도 말풍선이 절대 잘리지 않음
+      side: THREE.DoubleSide,
+      fog: false
+    });
+
+    const bubMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.26), bubMat);
+    bubMesh.position.set(0.58, 1.80, 0.08);
+    bubMesh.renderOrder = 999;
+    bubMesh.visible = false;
+    charGroup.add(bubMesh);
+
+    const bubImg = new Image();
+    bubImg.src = './assets/bub.png';
+    let lastBubbleText = '';
+
+    // 한글 어절 및 장문 강제 줄바꿈 헬퍼
+    function wrapTextForBubble(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let currentLine = '';
+
+      for (let w = 0; w < words.length; w++) {
+        const word = words[w];
+        const testLine = currentLine ? `${currentLine} ${word}` : word;
+
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          if (currentLine) {
+            lines.push(currentLine);
+            currentLine = '';
+          }
+          // 단일 어절이 박스 폭을 넘으면 글자 단위로 분할
+          if (ctx.measureText(word).width > maxWidth) {
+            let chunk = '';
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+                lines.push(chunk);
+                chunk = ch;
+              } else {
+                chunk += ch;
+              }
+            }
+            currentLine = chunk;
+          } else {
+            currentLine = word;
+          }
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    // 말풍선 안전 영역(510x265px)에 맞춰 폰트 크기 자동 축소 및 중앙 정렬 렌더링
+    function renderSpeechBubble(text) {
+      lastBubbleText = text;
+      bubCtx.clearRect(0, 0, 1024, 1024);
+
+      if (bubImg.complete && bubImg.naturalWidth > 0) {
+        bubCtx.drawImage(bubImg, 0, 0, 1024, 1024);
+      }
+
+      const SAFE_W = 510;
+      const SAFE_H = 265;
+      const FONT_FAMILY = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+
+      let fontSize = 62;
+      let lines = [text];
+      let lineHeight = fontSize * 1.32;
+
+      while (fontSize >= 24) {
+        bubCtx.font = `bold ${fontSize}px ${FONT_FAMILY}`;
+        lines = wrapTextForBubble(bubCtx, text, SAFE_W);
+        lineHeight = fontSize * 1.32;
+        const totalH = lines.length * lineHeight;
+        const maxLineW = Math.max(...lines.map((l) => bubCtx.measureText(l).width));
+        if (totalH <= SAFE_H && maxLineW <= SAFE_W) break;
+        fontSize -= 2;
+      }
+
+      bubCtx.save();
+      bubCtx.translate(508, 488);
+      bubCtx.rotate(-0.045);
+      bubCtx.fillStyle = '#141414';
+      bubCtx.font = `bold ${fontSize}px ${FONT_FAMILY}`;
+      bubCtx.textAlign = 'center';
+      bubCtx.textBaseline = 'middle';
+
+      const startY = -((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, idx) => {
+        bubCtx.fillText(line, 0, startY + idx * lineHeight);
+      });
+
+      // 우측 하단 진행 화살표 표시
+      bubCtx.font = `bold 24px ${FONT_FAMILY}`;
+      bubCtx.fillStyle = '#e04f7b';
+      bubCtx.fillText('▼', 238, 128);
+      bubCtx.restore();
+
+      bubTexture.needsUpdate = true;
+    }
+
+    bubImg.onload = () => {
+      if (lastBubbleText && bubMesh.visible) renderSpeechBubble(lastBubbleText);
+    };
+
+    // =========================================================
+    // 7. 조명 상태 & 캐릭터 야간 색감 동기화
+    // =========================================================
+    const targetCharColor = new THREE.Color(0xffffff);
+    const metaEl = document.getElementById('hud-meta');
+    const bookHudEl = document.getElementById('hud-book');
+
+    function updateCharacterLighting() {
+      // 캐릭터가 현재 서 있는 구역(앞쪽 z<0 vs 뒤쪽 z>=0) 기준 광원 반영
+      const isFrontArea = charGroup.position.z < 0;
+      const localOn = isFrontArea ? lightState.front : lightState.back;
+      const farOn   = isFrontArea ? lightState.back  : lightState.front;
+
+      if (localOn && farOn) {
+        targetCharColor.setHex(0xffffff);
+      } else if (localOn) {
+        targetCharColor.setHex(0xf0f4ff);
+      } else if (farOn) {
+        targetCharColor.setHex(0x9fb2cf);
+      } else {
+        targetCharColor.setHex(0x60789e);
+      }
+    }
+
+    function updateLightsUI() {
+      frontLight.visible = lightState.front;
+      backLight.visible = lightState.back;
+
+      frontBulb.material.emissiveIntensity = lightState.front ? 1.0 : 0.0;
+      frontBulb.material.color.setHex(lightState.front ? 0xffffff : 0x555c66);
+      backBulb.material.emissiveIntensity = lightState.back ? 1.0 : 0.0;
+      backBulb.material.color.setHex(lightState.back ? 0xffffff : 0x555c66);
+
+      swFrontInd.material.color.setHex(lightState.front ? 0x6bff8b : 0x4a2024);
+      swFrontInd.material.emissive.setHex(lightState.front ? 0x35d45b : 0x22080a);
+      swBackInd.material.color.setHex(lightState.back ? 0x6bff8b : 0x4a2024);
+      swBackInd.material.emissive.setHex(lightState.back ? 0x35d45b : 0x22080a);
+
+      updateCharacterLighting();
+
+      const bgmLabel = (!bgm.paused && bgmStarted) ? 'ON' : 'OFF';
+      metaEl.textContent =
+        `LIGHT: 앞 ${lightState.front ? 'ON' : 'OFF'} / 뒤 ${lightState.back ? 'ON' : 'OFF'} | BGM: ${bgmLabel}`;
+    }
+
+    function cycleLightsAtDoor() {
+      if (lightState.front && lightState.back) {
+        lightState.front = true; lightState.back = false;
+      } else if (lightState.front && !lightState.back) {
+        lightState.front = false; lightState.back = true;
+      } else if (!lightState.front && lightState.back) {
+        lightState.front = false; lightState.back = false;
+      } else {
+        lightState.front = true; lightState.back = true;
+      }
+      updateLightsUI();
+    }
+
+    // =========================================================
+    // 8. 시나리오 엔진 (scenario.json, 플래그, 사물 광원, 시야 밖 이동, 컴플리트북)
+    // =========================================================
+    let scenario = null;
+    const flags = new Set();
+    const seenEvents = new Set();
+    const objectBeacons = new Map(); // object.id -> { mesh, light, baseY }
+
+    let currentSpot = 'chalkboard';
+    let pendingEvent = null;
+    let targetSpot = 'chalkboard';
+    let relocationPending = false;
+    let relocateReadyAt = 0;
+    let lastPlayedEventId = null;
+    let isResetting = false;
+
+    const SPOT_LABELS = {
+      chalkboard: '칠판 앞',
+      window: '창가',
+      bookshelf: '책장 앞',
+      any: '어디서나'
+    };
+
+    const dialogueState = {
+      active: false,
+      mode: 'idle', // 'line' | 'choice'
+      sourceType: null, // 'event' | 'object'
+      data: null,
+      queue: [],
+      choicesPending: null
+    };
+
+    const narrationBox = document.getElementById('narration-box');
+    const choicesBox = document.getElementById('choices-box');
+    const dialogueHint = document.getElementById('dialogue-hint');
+    const bookModal = document.getElementById('book-modal');
+    const bookListEl = document.getElementById('book-list');
+    const bookProgressEl = document.getElementById('book-progress');
+    const bookFlagsEl = document.getElementById('book-flags-info');
+    const loopFadeEl = document.getElementById('loop-fade');
+
+    function meetsConditions(item) {
+      const reqs = item.requires || [];
+      const excs = item.excludes || [];
+      for (const r of reqs) {
+        if (!flags.has(r)) return false;
+      }
+      for (const ex of excs) {
+        if (flags.has(ex)) return false;
+      }
+      return true;
+    }
+
+    function getCollectibleEvents() {
+      if (!scenario) return [];
+      return scenario.events.filter((ev) => Boolean(ev.bookTitle));
+    }
+
+    function isAllNormalCollected() {
+      if (!scenario) return false;
+      const normalBookEvents = scenario.events.filter((ev) => ev.bookTitle && ev.type !== 'special');
+      return normalBookEvents.length > 0 && normalBookEvents.every((ev) => seenEvents.has(ev.id));
+    }
+
+    function updateBookCounterHUD() {
+      const allBook = getCollectibleEvents();
+      const count = allBook.filter((ev) => seenEvents.has(ev.id)).length;
+      bookHudEl.textContent = `BOOK: ${count} / ${allBook.length}`;
+    }
+
+    // 사물 상호작용용 작은 광원(Beacon) 생성 및 조건별 토글
+    function setupObjectBeacons() {
+      if (!scenario || !scenario.objects) return;
+      scenario.objects.forEach((obj) => {
+        if (!obj.showBeacon) return;
+        const geo = new THREE.OctahedronGeometry(0.08, 0);
+        const mat = new THREE.MeshBasicMaterial({
+          color: 0x7df9ff,
+          transparent: true,
+          opacity: 0.9
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        const bx = obj.pos.x + 0.14;
+        const by = 1.24;
+        const bz = obj.pos.z + 0.34;
+        mesh.position.set(bx, by, bz);
+        mesh.visible = false;
+        scene.add(mesh);
+
+        const light = new THREE.PointLight(0x7df9ff, 0.75, 2.4, 2.0);
+        light.position.set(bx + 0.08, by, bz);
+        light.visible = false;
+        scene.add(light);
+
+        objectBeacons.set(obj.id, { mesh, light, baseY: by });
+      });
+    }
+
+    function refreshObjectBeacons() {
+      if (!scenario || !scenario.objects) return;
+      scenario.objects.forEach((obj) => {
+        const beacon = objectBeacons.get(obj.id);
+        if (!beacon) return;
+        const active = meetsConditions(obj);
+        beacon.mesh.visible = active;
+        beacon.light.visible = active;
+      });
+    }
+
+    function moveCharacterToSpot(spotName) {
+      if (!scenario || !scenario.spots[spotName]) return;
+      const sp = scenario.spots[spotName];
+      charGroup.position.set(sp.x, 0, sp.z);
+      currentSpot = spotName;
+      relocationPending = false;
+      updateCharacterLighting();
+    }
+
+    // Director: 다음 예약 이벤트와 목표 위치 결정
+    function scheduleNextEvent(allowStayOnAny = false) {
+      if (!scenario) return;
+      const spotKeys = Object.keys(scenario.spots);
+
+      // 1순위: 전체 수집 완료 시 제4의 벽 특별 이벤트 (어디에 있든 즉시 활성화)
+      if (isAllNormalCollected()) {
+        const specialEv = scenario.events.find(
+          (ev) => ev.trigger === 'all_collected' && meetsConditions(ev)
+        );
+        if (specialEv) {
+          pendingEvent = specialEv;
+          targetSpot = currentSpot;
+          relocationPending = false;
+          return;
+        }
+      }
+
+      // 2순위: 조건을 만족하는 미완료 스토리 이벤트
+      const storyEv = scenario.events.find(
+        (ev) =>
+          ev.type === 'story' &&
+          meetsConditions(ev) &&
+          (ev.repeatable || !seenEvents.has(ev.id))
+      );
+      if (storyEv) {
+        pendingEvent = storyEv;
+        targetSpot = (storyEv.spot && storyEv.spot !== 'any') ? storyEv.spot : currentSpot;
+        relocationPending = (targetSpot !== currentSpot);
+        relocateReadyAt = performance.now() + 400;
+        return;
+      }
+
+      // 3순위: 통상 이벤트 (미출력 이력 우선, 모두 봤으면 루프)
+      const eligibleCasual = scenario.events.filter(
+        (ev) => ev.type === 'casual' && meetsConditions(ev)
+      );
+      if (eligibleCasual.length === 0) {
+        pendingEvent = null;
+        relocationPending = false;
+        return;
+      }
+
+      const unseenCasual = eligibleCasual.filter((ev) => !seenEvents.has(ev.id));
+      let pool = unseenCasual.length > 0 ? unseenCasual : eligibleCasual;
+
+      // 아직 PREF_SEA를 못 얻었는데 현재 볼 수 있는 대사를 다 본 경우, 취향 질문 재등장 가중치 부여
+      if (unseenCasual.length === 0 && !flags.has('PREF_SEA')) {
+        const prefEv = eligibleCasual.find((ev) => ev.id === 'casual_any_01_sea_mountain');
+        if (prefEv && prefEv.id !== lastPlayedEventId) {
+          pool = [prefEv];
+        }
+      }
+
+      // 방금 본 대사 연속 반복 방지
+      if (pool.length > 1 && lastPlayedEventId) {
+        const filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
+        if (filtered.length > 0) pool = filtered;
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      pendingEvent = chosen;
+
+      if (chosen.spot && chosen.spot !== 'any') {
+        targetSpot = chosen.spot;
+      } else if (!allowStayOnAny && spotKeys.length > 1) {
+        const otherSpots = spotKeys.filter((k) => k !== currentSpot);
+        targetSpot = otherSpots[Math.floor(Math.random() * otherSpots.length)];
+      } else {
+        targetSpot = currentSpot;
+      }
+
+      relocationPending = (targetSpot !== currentSpot);
+      relocateReadyAt = performance.now() + 700;
+    }
+
+    // 플레이어가 시야를 돌리지 않은 채 캐릭터에게 다시 말을 걸었을 때의 자연스러운 폴백
+    function resolveEventForTalk() {
+      if (!pendingEvent) scheduleNextEvent(true);
+      if (!pendingEvent) return null;
+
+      // 특별 이벤트, 스토리 이벤트, 현재 위치와 일치하거나 장소 무관 이벤트는 즉시 실행
+      if (
+        pendingEvent.type === 'special' ||
+        pendingEvent.type === 'story' ||
+        pendingEvent.spot === 'any' ||
+        pendingEvent.spot === currentSpot
+      ) {
+        return pendingEvent;
+      }
+
+      // 예약된 통상 이벤트가 다른 장소 전용인데 아직 이동 전이라면, 현재 위치/any 대사를 우선 찾아 실행
+      const eligibleHere = scenario.events.filter(
+        (ev) =>
+          ev.type === 'casual' &&
+          meetsConditions(ev) &&
+          (ev.spot === 'any' || ev.spot === currentSpot)
+      );
+      if (eligibleHere.length === 0) return pendingEvent;
+
+      const unseenHere = eligibleHere.filter((ev) => !seenEvents.has(ev.id));
+      let pool = unseenHere.length > 0 ? unseenHere : eligibleHere;
+      if (pool.length > 1 && lastPlayedEventId) {
+        const filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
+        if (filtered.length > 0) pool = filtered;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // 시야 밖 판정: 현재 캐릭터 좌표와 목표 좌표 모두 카메라 전방에서 충분히 벗어나야 이동
+    const _camDir = new THREE.Vector3();
+    const _toTarget = new THREE.Vector3();
+    function isSpotOutOfView(spotName) {
+      const sp = scenario.spots[spotName];
+      if (!sp) return false;
+
+      const distXZ = Math.hypot(sp.x - camera.position.x, sp.z - camera.position.z);
+      if (distXZ < 1.15) return false; // 플레이어 바로 옆/겹침 방지
+
+      camera.getWorldDirection(_camDir);
+      _toTarget.set(sp.x - camera.position.x, 1.0 - camera.position.y, sp.z - camera.position.z).normalize();
+      return _camDir.dot(_toTarget) < 0.12;
+    }
+
+    // =========================================================
+    // 9. 대화 · 선택지 · 루프 초기화 컨트롤러
+    // =========================================================
+    function startEventDialogue(ev) {
+      if (!ev) return;
+      dialogueState.active = true;
+      dialogueState.mode = 'line';
+      dialogueState.sourceType = 'event';
+      dialogueState.data = ev;
+      dialogueState.queue = (ev.lines || []).slice();
+      dialogueState.choicesPending = (ev.choices && ev.choices.length > 0) ? ev.choices : null;
+      advanceDialogue();
+    }
+
+    function startObjectDialogue(obj) {
+      dialogueState.active = true;
+      dialogueState.mode = 'line';
+      dialogueState.sourceType = 'object';
+      dialogueState.data = obj;
+      dialogueState.queue = (obj.lines || []).slice();
+      dialogueState.choicesPending = null;
+      advanceDialogue();
+    }
+
+    function showChoices(choices) {
+      dialogueState.mode = 'choice';
+      narrationBox.classList.remove('visible');
+      dialogueHint.textContent = '[1~9 키 또는 클릭] 선택지 고르기';
+      dialogueHint.classList.add('visible');
+
+      choicesBox.innerHTML = '';
+      choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerHTML = `<span class="choice-key">[${idx + 1}]</span>${choice.text}`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectChoice(idx);
+        });
+        choicesBox.appendChild(btn);
+      });
+      choicesBox.classList.add('visible');
+    }
+
+    function selectChoice(idx) {
+      if (!dialogueState.active || dialogueState.mode !== 'choice') return;
+      const choices = dialogueState.choicesPending;
+      if (!choices || !choices[idx]) return;
+
+      const picked = choices[idx];
+      dialogueState.choicesPending = null;
+      choicesBox.classList.remove('visible');
+
+      if (picked.grants) {
+        picked.grants.forEach((f) => flags.add(f));
+      }
+
+      const nextLines = [];
+      if (picked.reply) nextLines.push(...picked.reply);
+      if (dialogueState.data && dialogueState.data.outro) {
+        nextLines.push(...dialogueState.data.outro);
+      }
+
+      dialogueState.queue = nextLines;
+      dialogueState.mode = 'line';
+      advanceDialogue();
+    }
+
+    function advanceDialogue() {
+      if (!dialogueState.active) return;
+
+      if (dialogueState.queue.length > 0) {
+        const entry = dialogueState.queue.shift();
+        choicesBox.classList.remove('visible');
+
+        if (entry.speaker === 'narration') {
+          bubMesh.visible = false;
+          narrationBox.textContent = entry.text;
+          narrationBox.classList.add('visible');
+        } else {
+          narrationBox.classList.remove('visible');
+          renderSpeechBubble(entry.text);
+          bubMesh.visible = true;
+        }
+
+        dialogueHint.textContent = '[F / Space / 클릭] 다음 대사';
+        dialogueHint.classList.add('visible');
+        return;
+      }
+
+      // 대사가 끝나고 선택지가 남아 있으면 선택지 표시
+      if (dialogueState.choicesPending) {
+        showChoices(dialogueState.choicesPending);
+        return;
+      }
+
+      // 대화 완료 처리
+      finishDialogue();
+    }
+
+    function finishDialogue() {
+      const finishedType = dialogueState.sourceType;
+      const finishedData = dialogueState.data;
+
+      dialogueState.active = false;
+      dialogueState.mode = 'idle';
+      dialogueState.sourceType = null;
+      dialogueState.data = null;
+      dialogueState.queue = [];
+      dialogueState.choicesPending = null;
+
+      bubMesh.visible = false;
+      narrationBox.classList.remove('visible');
+      choicesBox.classList.remove('visible');
+      dialogueHint.classList.remove('visible');
+
+      if (!finishedData) return;
+
+      if (finishedData.grants) {
+        finishedData.grants.forEach((f) => flags.add(f));
+      }
+
+      if (finishedType === 'event') {
+        seenEvents.add(finishedData.id);
+        lastPlayedEventId = finishedData.id;
+      }
+
+      updateBookCounterHUD();
+      refreshObjectBeacons();
+
+      // 제4의 벽 전체 수집 완료 시 진행 초기화 루프 발동
+      if (finishedType === 'event' && finishedData.resetProgress) {
+        triggerGameLoopReset();
+        return;
+      }
+
+      scheduleNextEvent(false);
+    }
+
+    function triggerGameLoopReset() {
+      if (isResetting) return;
+      isResetting = true;
+
+      // 형광등 깜빡임 연출 후 암전 초기화
+      const flickerSeq = [0, 120, 220, 340];
+      flickerSeq.forEach((ms, i) => {
+        setTimeout(() => {
+          const on = i % 2 === 1;
+          frontLight.visible = on;
+          backLight.visible = on;
+        }, ms);
+      });
+
+      setTimeout(() => {
+        loopFadeEl.classList.add('active');
+      }, 360);
+
+      setTimeout(() => {
+        flags.clear();
+        seenEvents.clear();
+        lastPlayedEventId = null;
+
+        lightState.front = true;
+        lightState.back = true;
+        updateLightsUI();
+
+        camera.position.set(0, EYE_HEIGHT, 3.6);
+        yaw = 0;
+        pitch = 0;
+
+        moveCharacterToSpot('chalkboard');
+        refreshObjectBeacons();
+        updateBookCounterHUD();
+        scheduleNextEvent(true);
+
+        setTimeout(() => {
+          loopFadeEl.classList.remove('active');
+          isResetting = false;
+        }, 450);
+      }, 1250);
+    }
+
+    // =========================================================
+    // 10. 컴플리트북 모달 (I 키)
+    // =========================================================
+    let bookOpen = false;
+
+    function renderCompleteBook() {
+      const entries = getCollectibleEvents();
+      const collectedCount = entries.filter((ev) => seenEvents.has(ev.id)).length;
+      const pct = entries.length > 0 ? Math.round((collectedCount / entries.length) * 100) : 0;
+
+      bookProgressEl.textContent = `수집률: ${collectedCount} / ${entries.length} (${pct}%)`;
+      bookFlagsEl.textContent = flags.has('PREF_SEA')
+        ? '취향 기록: 바다'
+        : (flags.has('PREF_MOUNTAIN') ? '취향 기록: 산' : '취향 기록: 미정');
+
+      bookListEl.innerHTML = '';
+      entries.forEach((ev, idx) => {
+        const unlocked = seenEvents.has(ev.id);
+        const num = String(idx + 1).padStart(2, '0');
+        const div = document.createElement('div');
+        div.className = `book-entry ${unlocked ? 'unlocked' : 'locked'}`;
+
+        const tagText = unlocked
+          ? (ev.type === 'special' ? '특별' : (SPOT_LABELS[ev.spot] || ev.spot))
+          : '???';
+
+        div.innerHTML = `
+          <div class="book-entry-top">
+            <div class="book-entry-title">[#${num}] ${unlocked ? ev.bookTitle : '???'}</div>
+            <div class="book-entry-tag">${tagText}</div>
+          </div>
+          <div class="book-entry-summary">${unlocked ? ev.bookSummary : '???'}</div>
+        `;
+        bookListEl.appendChild(div);
+      });
+    }
+
+    function setBookOpen(open) {
+      bookOpen = open;
+      if (bookOpen) {
+        if (document.pointerLockElement) document.exitPointerLock();
+        renderCompleteBook();
+        bookModal.classList.add('visible');
+      } else {
+        bookModal.classList.remove('visible');
+      }
+    }
+
+    document.getElementById('book-close-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setBookOpen(false);
+    });
+
+    narrationBox.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (dialogueState.active && dialogueState.mode === 'line') {
+        advanceDialogue();
+      }
+    });
+
+    // =========================================================
+    // 11. BGM 루프 (./bgm.mp3) & 전체화면 토글
+    // =========================================================
+    const bgm = new Audio('./assets/bgm.mp3');
+    bgm.loop = true;
+    bgm.volume = 0.45;
+    let bgmStarted = false;
+    let bgmMutedByUser = false;
+
+    function tryStartBgm() {
+      if (bgmStarted || bgmMutedByUser) return;
+      bgm.play().then(() => {
+        bgmStarted = true;
+        updateLightsUI();
+      }).catch(() => {});
+    }
+
+    function toggleBgm() {
+      if (bgm.paused) {
+        bgmMutedByUser = false;
+        bgm.play().then(() => {
+          bgmStarted = true;
+          updateLightsUI();
+        }).catch(() => {});
+      } else {
+        bgmMutedByUser = true;
+        bgm.pause();
+        updateLightsUI();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================
+    // 12. 1인칭 이동 + 마우스 시점 + HJKL + 상호작용 입력
+    // =========================================================
+    const EYE_HEIGHT = 1.6;
+    const PLAYER_RADIUS = 0.32;
+    let yaw = 0;
+    let pitch = 0;
+
+    camera.position.set(0, EYE_HEIGHT, 3.6);
+
+    const overlay = document.getElementById('overlay');
+    const overlayError = document.getElementById('overlay-error');
+    const coordsEl = document.getElementById('hud-coords');
+    const promptEl = document.getElementById('interact-prompt');
+
+    let isLocked = false;
+    let activeInteraction = null; // { type: 'object'|'switch'|'char', target, label }
+
+    function requestLookLock() {
+      if (bookOpen || isResetting) return;
+      overlay.classList.add('hidden');
+      tryStartBgm();
+      if (document.pointerLockElement !== renderer.domElement) {
+        renderer.domElement.requestPointerLock();
+      }
+    }
+
+    overlay.addEventListener('click', requestLookLock);
+    renderer.domElement.addEventListener('click', () => {
+      if (bookOpen || isResetting) return;
+      if (dialogueState.active) {
+        if (dialogueState.mode === 'line') advanceDialogue();
+        return;
+      }
+      requestLookLock();
+    });
+
+    document.addEventListener('pointerlockchange', () => {
+      isLocked = (document.pointerLockElement === renderer.domElement);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isLocked || bookOpen || isResetting) return;
+      const sensitivity = 0.0022;
+      yaw -= e.movementX * sensitivity;
+      pitch -= e.movementY * sensitivity;
+      const maxPitch = Math.PI / 2 - 0.08;
+      pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch));
+    });
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+
+      if (!overlay.classList.contains('hidden')) {
+        overlay.classList.add('hidden');
+      }
+      tryStartBgm();
+
+      // 컴플리트북 열려 있을 때 조작
+      if (bookOpen) {
+        if (e.code === 'KeyI' || e.code === 'Escape') {
+          if (!e.repeat) setBookOpen(false);
+        } else if (e.code === 'KeyJ' || e.code === 'ArrowDown') {
+          bookListEl.scrollBy({ top: 64, behavior: 'smooth' });
+        } else if (e.code === 'KeyK' || e.code === 'ArrowUp') {
+          bookListEl.scrollBy({ top: -64, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      if (e.repeat || isResetting) return;
+
+      // 대화 중 키 처리
+      if (dialogueState.active) {
+        if (dialogueState.mode === 'line') {
+          if (e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            advanceDialogue();
+          }
+        } else if (dialogueState.mode === 'choice') {
+          if (e.code.startsWith('Digit')) {
+            const num = parseInt(e.code.replace('Digit', ''), 10);
+            if (num >= 1 && num <= 9) selectChoice(num - 1);
+          }
+        }
+        return;
+      }
+
+      // I: 컴플리트북 열기
+      if (e.code === 'KeyI') {
+        setBookOpen(true);
+        return;
+      }
+
+      // F: 근접 대상 상호작용
+      if (e.code === 'KeyF' && activeInteraction) {
+        if (activeInteraction.type === 'object') {
+          startObjectDialogue(activeInteraction.target);
+        } else if (activeInteraction.type === 'switch') {
+          cycleLightsAtDoor();
+        } else if (activeInteraction.type === 'char') {
+          const ev = resolveEventForTalk();
+          if (ev) startEventDialogue(ev);
+        }
+        return;
+      }
+
+      // 1 / 2: 앞·뒤 형광등 개별 토글
+      if (e.code === 'Digit1') {
+        lightState.front = !lightState.front;
+        updateLightsUI();
+      }
+      if (e.code === 'Digit2') {
+        lightState.back = !lightState.back;
+        updateLightsUI();
+      }
+      // P: 배경음 토글
+      if (e.code === 'KeyP') {
+        toggleBgm();
+      }
+      // O: 전체화면 토글
+      if (e.code === 'KeyO') {
+        toggleFullscreen();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    function collidesAt(nx, nz) {
+      if (nx < -ROOM_W / 2 + PLAYER_RADIUS || nx > ROOM_W / 2 - PLAYER_RADIUS) return true;
+      if (nz < -ROOM_D / 2 + PLAYER_RADIUS || nz > ROOM_D / 2 - PLAYER_RADIUS) return true;
+
+      for (let i = 0; i < colliders.length; i++) {
+        const c = colliders[i];
+        if (
+          nx + PLAYER_RADIUS > c.minX &&
+          nx - PLAYER_RADIUS < c.maxX &&
+          nz + PLAYER_RADIUS > c.minZ &&
+          nz - PLAYER_RADIUS < c.maxZ
+        ) {
+          return true;
+        }
+      }
+
+      // 동적 캐릭터 위치 충돌 판정
+      const cx = charGroup.position.x;
+      const cz = charGroup.position.z;
+      if (Math.hypot(nx - cx, nz - cz) < PLAYER_RADIUS + CHAR_RADIUS) {
+        return true;
+      }
+      return false;
+    }
+
+    // =========================================================
+    // 13. scenario.json 비동기 로드 및 메인 루프
+    // =========================================================
+    fetch('./scenario.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        scenario = data;
+        setupObjectBeacons();
+        moveCharacterToSpot('chalkboard');
+        refreshObjectBeacons();
+        updateBookCounterHUD();
+        scheduleNextEvent(true);
+      })
+      .catch((err) => {
+        overlayError.textContent =
+          `scenario.json을 불러오지 못했습니다 (${err.message}). 로컬 웹 서버 환경에서 실행해 주세요.`;
+      });
+
+    updateLightsUI();
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // 사물 광원(Beacon) 부유 & 회전 애니메이션
+      objectBeacons.forEach((b) => {
+        if (!b.mesh.visible) return;
+        b.mesh.rotation.y = elapsed * 1.8;
+        b.mesh.position.y = b.baseY + Math.sin(elapsed * 3.0) * 0.04;
+        b.light.intensity = 0.65 + Math.sin(elapsed * 4.0) * 0.2;
+      });
+
+      if (!bookOpen && !isResetting) {
+        // HJKL 시점 회전 (대화 중에도 시야 미세 조정 허용)
+        const lookSpeed = 1.9;
+        if (keys['KeyH']) yaw += lookSpeed * dt;
+        if (keys['KeyL']) yaw -= lookSpeed * dt;
+        if (keys['KeyK']) pitch += lookSpeed * dt;
+        if (keys['KeyJ']) pitch -= lookSpeed * dt;
+
+        const maxPitch = Math.PI / 2 - 0.08;
+        pitch = Math.max(-maxPitch, Math.min(maxPitch, pitch));
+
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+
+        // 이동은 대화 중에는 일시 정지
+        if (!dialogueState.active) {
+          let forward = 0, right = 0;
+          if (keys['KeyW'] || keys['ArrowUp']) forward += 1;
+          if (keys['KeyS'] || keys['ArrowDown']) forward -= 1;
+          if (keys['KeyD'] || keys['ArrowRight']) right += 1;
+          if (keys['KeyA'] || keys['ArrowLeft']) right -= 1;
+
+          if (forward !== 0 || right !== 0) {
+            const len = Math.hypot(forward, right);
+            forward /= len; right /= len;
+            const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 4.4 : 2.6;
+            const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
+            const dx = (-sinY * forward + cosY * right) * speed * dt;
+            const dz = (-cosY * forward - sinY * right) * speed * dt;
+
+            if (!collidesAt(camera.position.x + dx, camera.position.z)) camera.position.x += dx;
+            if (!collidesAt(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
+          }
+        }
+      }
+
+      // 단상 눈높이 보정
+      const onPlatform = (camera.position.x > -2.8 && camera.position.x < 2.8 && camera.position.z < -3.5);
+      const targetEyeY = EYE_HEIGHT + (onPlatform ? platformH : 0);
+      camera.position.y += (targetEyeY - camera.position.y) * 0.15;
+
+      // 캐릭터 시야 밖 자동 재배치
+      if (
+        scenario &&
+        relocationPending &&
+        !dialogueState.active &&
+        !bookOpen &&
+        !isResetting &&
+        performance.now() >= relocateReadyAt
+      ) {
+        if (isSpotOutOfView(currentSpot) && isSpotOutOfView(targetSpot)) {
+          moveCharacterToSpot(targetSpot);
+        }
+      }
+
+      // 캐릭터 Y축 빌보드 회전 & 조명 색감 보간
+      charGroup.rotation.y = Math.atan2(
+        camera.position.x - charGroup.position.x,
+        camera.position.z - charGroup.position.z
+      );
+      charMat.color.lerp(targetCharColor, 0.1);
+
+      // 근접 상호작용 판정 (활성 사물 > 문 스위치 > 캐릭터)
+      activeInteraction = null;
+      if (!dialogueState.active && !bookOpen && !isResetting) {
+        let bestDist = Infinity;
+
+        // 1) JSON 사물 상호작용
+        if (scenario && scenario.objects) {
+          for (const obj of scenario.objects) {
+            if (!meetsConditions(obj)) continue;
+            const d = Math.hypot(camera.position.x - obj.pos.x, camera.position.z - obj.pos.z);
+            if (d <= 2.1 && d < bestDist) {
+              bestDist = d;
+              activeInteraction = { type: 'object', target: obj, label: obj.label };
+            }
+          }
+        }
+
+        // 2) 조명 스위치 (활성 퀘스트 사물이 바로 앞에 없을 때)
+        if (!activeInteraction) {
+          const dSwitch = Math.hypot(camera.position.x - SWITCH_POS.x, camera.position.z - SWITCH_POS.z);
+          if (dSwitch <= 1.85) {
+            activeInteraction = {
+              type: 'switch',
+              target: null,
+              label: '[F] 조명 스위치 전환 (1·2 개별 조작)'
+            };
+          }
+        }
+
+        // 3) 캐릭터 대화
+        if (!activeInteraction && scenario) {
+          const dChar = Math.hypot(
+            camera.position.x - charGroup.position.x,
+            camera.position.z - charGroup.position.z
+          );
+          if (dChar <= INTERACT_DIST) {
+            activeInteraction = { type: 'char', target: null, label: '[F] 말 걸기' };
+          }
+        }
+      }
+
+      if (activeInteraction) {
+        promptEl.textContent = activeInteraction.label;
+        promptEl.classList.add('visible');
+      } else {
+        promptEl.classList.remove('visible');
+      }
+
+      coordsEl.textContent =
+        `POS: x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
