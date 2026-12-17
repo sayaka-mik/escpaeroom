@@ -683,7 +683,7 @@
     <div class="esc-window">
       <div class="esc-header">
         <h3>가이드 및 환경 설정</h3>
-        <span class="version-badge">v0.6</span>
+        <span class="version-badge">v0.7</span>
       </div>
       <div class="esc-body">
         <div class="status-grid">
@@ -1487,10 +1487,18 @@
         return;
       }
 
+      // 1) priority: true인 활성 casual이 있으면 미열람 여부와 무관하게 최우선
+      const priorityCasual = eligibleCasual.filter((ev) => ev.priority === true);
       const unseenCasual = eligibleCasual.filter((ev) => !seenEvents.has(ev.id));
-      let pool = unseenCasual.length > 0 ? unseenCasual : eligibleCasual;
 
-      if (unseenCasual.length === 0 && !flags.has('PREF_SEA')) {
+      let pool;
+      if (priorityCasual.length > 0) {
+        pool = priorityCasual;
+      } else {
+        pool = unseenCasual.length > 0 ? unseenCasual : eligibleCasual;
+      }
+
+      if (priorityCasual.length === 0 && unseenCasual.length === 0 && !flags.has('PREF_SEA')) {
         const prefEv = eligibleCasual.find((ev) => ev.id === 'casual_any_01_sea_mountain');
         if (prefEv && prefEv.id !== lastPlayedEventId) {
           pool = [prefEv];
