@@ -480,6 +480,7 @@
       "spot": "any",
       "requires": ["CLUE_LECTERN_CHECKED"],
       "excludes": ["CLUE_LECTERN_FAIL"],
+      "priority": true,
       "repeatable": true,
       "bookTitle": "빈 출석부의 단서",
       "bookSummary": "혹시나 싶어 교탁 안쪽을 뒤져보았지만 예비 열쇠도 당직 일지도 찾을 수 없었다.",
@@ -491,7 +492,19 @@
       ],
       "grants": ["CLUE_LECTERN_FAIL"]
     },
-    
+    {
+      "id": "casual_clue_lectern_wait",
+      "type": "casual",
+      "spot": "any",
+      "requires": ["QUEST_CLUE_LECTERN"],
+      "excludes": ["CLUE_LECTERN_CHECKED"],
+      "priority": true,
+      "repeatable": true,
+      "lines": [
+        { "speaker": "char", "text": "빨리! 확인하고 와 줘!" },
+        { "speaker": "char", "text": "잘 하면 나갈 수 있을지도 모르잖아?" }
+      ]
+    },
     {
       "id": "special_99_complete_loop",
       "type": "special",
