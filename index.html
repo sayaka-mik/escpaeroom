@@ -690,7 +690,7 @@
     <div class="esc-window">
       <div class="esc-header">
         <h3>가이드 및 환경 설정</h3>
-        <span class="version-badge">v0.8</span>
+        <span class="version-badge">v0.9</span>
       </div>
       <div class="esc-body">
         <div class="status-grid">
@@ -1125,7 +1125,7 @@
     // 6. 2D 빌보드 캐릭터 & 말풍선 (자동 줄바꿈 + 벽 잘림 방어)
     // =========================================================
     const CHAR_HEIGHT = 1.98;
-    const CHAR_WIDTH = CHAR_HEIGHT * (1664 / 2448);
+    const CHAR_WIDTH = CHAR_HEIGHT * (1662 / 2432);
     const CHAR_RADIUS = 0.28;
     const INTERACT_DIST = 2.15;
 
@@ -1133,7 +1133,7 @@
     charGroup.position.set(0, 0, -3.1);
     scene.add(charGroup);
 
-    const charTex = texLoader.load('./assets/testchar.png');
+    const charTex = texLoader.load('./assets/char.png');
     const charMat = new THREE.MeshBasicMaterial({
       map: charTex,
       color: new THREE.Color(0xffffff),
@@ -1206,8 +1206,9 @@
       return lines;
     }
 
-    function renderSpeechBubble(text) {
+    function renderSpeechBubble(text, hasVoice = false) {
       lastBubbleText = text;
+      lastBubbleHasVoice = hasVoice;
       bubCtx.clearRect(0, 0, 1024, 1024);
 
       if (bubImg.complete && bubImg.naturalWidth > 0) {
@@ -1245,8 +1246,17 @@
         bubCtx.fillText(line, 0, startY + idx * lineHeight);
       });
 
+      // ← 추가: 더빙 있는 이벤트일 때 우측 상단에 보이스 배지 표시
+      if (hasVoice) {
+        bubCtx.font = `bold 24px ${FONT_FAMILY}`;
+        bubCtx.fillStyle = '#1d7fa3';
+        bubCtx.textAlign = 'right';
+        bubCtx.fillText('♪ VO', 248, -124);
+      }
+
       bubCtx.font = `bold 24px ${FONT_FAMILY}`;
       bubCtx.fillStyle = '#e04f7b';
+      bubCtx.textAlign = 'center';
       bubCtx.fillText('▼', 238, 128);
       bubCtx.restore();
 
@@ -1254,9 +1264,10 @@
     }
 
     bubImg.onload = () => {
-      if (lastBubbleText && bubMesh.visible) renderSpeechBubble(lastBubbleText);
+      if (lastBubbleText && bubMesh.visible) {
+        renderSpeechBubble(lastBubbleText, lastBubbleHasVoice);
+      }
     };
-
     // =========================================================
     // 7. 전역 상태(플래그, 통계, 카메라 강제 회전) & 조명 동기화
     // =========================================================
@@ -1536,8 +1547,26 @@
       sourceType: null,
       data: null,
       queue: [],
-      choicesPending: null
+      choicesPending: null,
+      charVoiceIdx: 0
     };
+
+    // 보이스 재생 전용 Audio 객체 & 설정
+    const voiceAudio = new Audio();
+    voiceAudio.volume = 0.9;
+    const VOICE_EXT = 'wav'; // 나중에 ogg(opus)로 변환하면 'ogg'로만 변경
+
+    function stopVoice() {
+      voiceAudio.pause();
+      voiceAudio.currentTime = 0;
+    }
+
+    function playVoiceForCurrentLine(ev, voiceKey) {
+      stopVoice();
+      if (!ev || !ev.hasVoice || !ev.id || !voiceKey) return;
+      voiceAudio.src = `./assets/voice/${ev.id}/${voiceKey}.${VOICE_EXT}`;
+      voiceAudio.play().catch(() => {});
+    }
 
     const narrationBox = document.getElementById('narration-box');
     const choicesBox = document.getElementById('choices-box');
@@ -1869,7 +1898,14 @@
       dialogueState.mode = 'line';
       dialogueState.sourceType = 'event';
       dialogueState.data = ev;
-      dialogueState.queue = (ev.lines || []).slice();
+
+      let lineIdx = 0;
+      dialogueState.queue = (ev.lines || []).map((line) => {
+        if (line.speaker === 'narration') return line;
+        lineIdx += 1;
+        return { ...line, _voiceKey: String(lineIdx).padStart(2, '0') };
+      });
+
       dialogueState.choicesPending = (ev.choices && ev.choices.length > 0) ? ev.choices : null;
       advanceDialogue();
     }
@@ -1921,9 +1957,33 @@
       }
 
       const nextLines = [];
-      if (picked.reply) nextLines.push(...picked.reply);
+      if (picked.reply) {
+        let rIdx = 0;
+        picked.reply.forEach((line) => {
+          if (line.speaker === 'narration') {
+            nextLines.push(line);
+          } else {
+            rIdx += 1;
+            nextLines.push({
+              ...line,
+              _voiceKey: `c${idx + 1}_${String(rIdx).padStart(2, '0')}`
+            });
+          }
+        });
+      }
       if (dialogueState.data && dialogueState.data.outro) {
-        nextLines.push(...dialogueState.data.outro);
+        let oIdx = 0;
+        dialogueState.data.outro.forEach((line) => {
+          if (line.speaker === 'narration') {
+            nextLines.push(line);
+          } else {
+            oIdx += 1;
+            nextLines.push({
+              ...line,
+              _voiceKey: `out_${String(oIdx).padStart(2, '0')}`
+            });
+          }
+        });
       }
 
       dialogueState.queue = nextLines;
@@ -1939,13 +1999,22 @@
         choicesBox.classList.remove('visible');
 
         if (entry.speaker === 'narration') {
+          stopVoice(); // ← 추가
           bubMesh.visible = false;
           narrationBox.textContent = entry.text;
           narrationBox.classList.add('visible');
         } else {
           narrationBox.classList.remove('visible');
-          renderSpeechBubble(entry.text);
+          const hasVoice = Boolean(
+            dialogueState.sourceType === 'event' &&
+            dialogueState.data &&
+            dialogueState.data.hasVoice
+          );
+          renderSpeechBubble(entry.text, hasVoice);
           bubMesh.visible = true;
+          if (dialogueState.sourceType === 'event') {
+            playVoiceForCurrentLine(dialogueState.data, entry._voiceKey);
+          }
         }
 
         dialogueHint.style.display = '';
@@ -1965,6 +2034,8 @@
     function finishDialogue() {
       const finishedType = dialogueState.sourceType;
       const finishedData = dialogueState.data;
+
+      stopVoice();
 
       dialogueState.active = false;
       dialogueState.mode = 'idle';
@@ -2019,6 +2090,7 @@
     }
 
     function triggerGameLoopReset() {
+      stopVoice();
       if (isResetting) return;
       isResetting = true;
       cameraForce.active = false;
