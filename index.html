@@ -1554,7 +1554,7 @@
     // 보이스 재생 전용 Audio 객체 & 설정
     const voiceAudio = new Audio();
     voiceAudio.volume = 0.9;
-    const VOICE_EXT = 'wav'; // 나중에 ogg(opus)로 변환하면 'ogg'로만 변경
+    const VOICE_EXT = 'ogg'; // 나중에 ogg(opus)로 변환하면 'ogg'로만 변경
 
     function stopVoice() {
       voiceAudio.pause();
