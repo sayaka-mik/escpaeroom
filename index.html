@@ -204,7 +204,6 @@
   /* =========================================================
      나레이션 창 / 선택지 패널 / 대화 진행 버튼
      ========================================================= */
-  /* 나레이션·선택지 컨테이너 (우측 하단 버튼과 겹치지 않게 bottom: 88px로 상향) */
   #dialogue-hud {
     position: fixed;
     left: 50%;
@@ -358,7 +357,6 @@
     letter-spacing: 0.05em;
   }
 
-  /* 버전 표기 (구석 고정) */
   .version-badge {
     font-size: 11.5px;
     font-weight: bold;
@@ -555,6 +553,10 @@
     border-left: 3px solid #8ce9ff;
   }
 
+  .book-entry.easter-entry {
+    border-left: 3px solid #ffd166;
+  }
+
   .book-entry.locked {
     opacity: 0.55;
     border-left: 3px solid #485466;
@@ -581,6 +583,11 @@
     color: #8ce9ff;
     border-radius: 2px;
     white-space: nowrap;
+  }
+
+  .book-entry.easter-entry .book-entry-tag {
+    background: rgba(255, 209, 102, 0.16);
+    color: #ffd166;
   }
 
   .book-entry.locked .book-entry-tag {
@@ -683,7 +690,7 @@
     <div class="esc-window">
       <div class="esc-header">
         <h3>가이드 및 환경 설정</h3>
-        <span class="version-badge">v0.7</span>
+        <span class="version-badge">v0.8</span>
       </div>
       <div class="esc-body">
         <div class="status-grid">
@@ -702,6 +709,14 @@
           <div class="status-card">
             <div class="status-label">대화 수집률</div>
             <div class="status-value" id="esc-book-status">0 / 0</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">활동 기록 (대화 / 이동)</div>
+            <div class="status-value" id="esc-activity-status">0회 / 0.0m</div>
+          </div>
+          <div class="status-card">
+            <div class="status-label">체류 시간</div>
+            <div class="status-value" id="esc-stay-status">00:00</div>
           </div>
         </div>
 
@@ -1243,15 +1258,109 @@
     };
 
     // =========================================================
-    // 7. 조명 상태 & ESC 모달 상태 표시 동기화
+    // 7. 전역 상태(플래그, 통계, 카메라 강제 회전) & 조명 동기화
     // =========================================================
+    let scenario = null;
+    const flags = new Set();
+    const seenEvents = new Set();
+    const objectBeacons = new Map();
+
+    // 플레이 통계 (v0.8 추가)
+    const stats = {
+      talkTotal: 0,
+      walkDistance: 0,
+      staySeconds: 0,
+      loopCount: 0,
+      eventCounts: {},
+      objectCounts: {},
+      recentEvents: []
+    };
+    const RECENT_AVOID_LIMIT = 5;
+
+    // 조명 연속 깜빡임 이스터에그 설정 (10초 내 20회 조작)
+    const FLICKER_THRESHOLD = 20;
+    const FLICKER_WINDOW_MS = 10000;
+    const lightToggleTimes = [];
+
+    // 카메라 강제 회전 상태 (v0.8 추가)
+    const cameraForce = {
+      active: false,
+      targetYaw: 0,
+      targetPitch: 0,
+      onComplete: null
+    };
+
+    let currentSpot = 'chalkboard';
+    let pendingEvent = null;
+    let targetSpot = 'chalkboard';
+    let relocationPending = false;
+    let relocateReadyAt = 0;
+    let charHidden = false;
+    let lastPlayedEventId = null;
+    let isResetting = false;
+
     const targetCharColor = new THREE.Color(0xffffff);
     const escCoordsEl = document.getElementById('esc-coords');
     const escLightEl = document.getElementById('esc-light-status');
     const escBgmEl = document.getElementById('esc-bgm-status');
     const escBookEl = document.getElementById('esc-book-status');
+    const escActivityEl = document.getElementById('esc-activity-status');
+    const escStayEl = document.getElementById('esc-stay-status');
     const btnToggleBgm = document.getElementById('btn-toggle-bgm');
     const btnToggleJoy = document.getElementById('btn-toggle-joy');
+
+    function formatStayTime(sec) {
+      const total = Math.floor(sec);
+      const m = String(Math.floor(total / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function syncLightingFlags() {
+      if (!lightState.front && !lightState.back) flags.add('SYS_LIGHTS_OFF');
+      else flags.delete('SYS_LIGHTS_OFF');
+
+      if (!lightState.front) flags.add('SYS_LIGHT_FRONT_OFF');
+      else flags.delete('SYS_LIGHT_FRONT_OFF');
+
+      if (!lightState.back) flags.add('SYS_LIGHT_BACK_OFF');
+      else flags.delete('SYS_LIGHT_BACK_OFF');
+
+      if (lightState.front && lightState.back) flags.add('SYS_LIGHTS_ALL_ON');
+      else flags.delete('SYS_LIGHTS_ALL_ON');
+    }
+
+    // 통계 기반 시스템 플래그 자동 부여
+    function syncStatFlags() {
+      if (stats.talkTotal >= 10)  flags.add('SYS_TALK_10');
+      if (stats.talkTotal >= 30)  flags.add('SYS_TALK_30');
+      if (stats.talkTotal >= 50)  flags.add('SYS_TALK_50');
+      if (stats.talkTotal >= 100) flags.add('SYS_TALK_100');
+
+      if (stats.walkDistance >= 50)  flags.add('SYS_WALK_50M');
+      if (stats.walkDistance >= 150) flags.add('SYS_WALK_150M');
+      if (stats.walkDistance >= 300) flags.add('SYS_WALK_300M');
+
+      if (stats.staySeconds >= 300)  flags.add('SYS_STAY_5M');
+      if (stats.staySeconds >= 600)  flags.add('SYS_STAY_10M');
+      if (stats.staySeconds >= 1800) flags.add('SYS_STAY_30M');
+
+      if (stats.loopCount >= 1) flags.add('SYS_LOOPED');
+
+      for (const objId in stats.objectCounts) {
+        const cnt = stats.objectCounts[objId];
+        const key = objId.toUpperCase();
+        if (cnt >= 3) flags.add(`SYS_OBJ_${key}_3`);
+        if (cnt >= 5) flags.add(`SYS_OBJ_${key}_5`);
+      }
+
+      for (const evId in stats.eventCounts) {
+        const cnt = stats.eventCounts[evId];
+        const key = evId.toUpperCase();
+        if (cnt >= 2) flags.add(`SYS_EVT_${key}_2`);
+        if (cnt >= 3) flags.add(`SYS_EVT_${key}_3`);
+      }
+    }
 
     function updateCharacterLighting() {
       const isFrontArea = charGroup.position.z < 0;
@@ -1283,6 +1392,7 @@
       swBackInd.material.color.setHex(lightState.back ? 0x6bff8b : 0x4a2024);
       swBackInd.material.emissive.setHex(lightState.back ? 0x35d45b : 0x22080a);
 
+      syncLightingFlags();
       updateCharacterLighting();
 
       const lightStr = `앞 ${lightState.front ? 'ON' : 'OFF'} / 뒤 ${lightState.back ? 'ON' : 'OFF'}`;
@@ -1293,12 +1403,82 @@
       btnToggleBgm.textContent = `BGM: ${bgmOn ? 'ON' : 'OFF'} [P]`;
       btnToggleBgm.classList.toggle('on', bgmOn);
 
-      const allBook = getCollectibleEvents();
-      const count = allBook.filter((ev) => seenEvents.has(ev.id)).length;
-      escBookEl.textContent = `${count} / ${allBook.length}`;
+      const normalBook = getNormalCollectibleEvents();
+      const count = normalBook.filter((ev) => seenEvents.has(ev.id)).length;
+      escBookEl.textContent = `${count} / ${normalBook.length}`;
+
+      escActivityEl.textContent = `${stats.talkTotal}회 / ${stats.walkDistance.toFixed(1)}m`;
+      escStayEl.textContent = formatStayTime(stats.staySeconds);
 
       escCoordsEl.textContent =
         `x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
+    }
+
+    function revealCharacterForForcedEvent() {
+      if (!charHidden && charGroup.visible) return;
+      if (!scenario || !scenario.spots) {
+        charGroup.visible = true;
+        charHidden = false;
+        return;
+      }
+      const spotKeys = Object.keys(scenario.spots);
+      let chosenSpot = null;
+      if (scenario.spots[targetSpot]) {
+        const sp = scenario.spots[targetSpot];
+        if (Math.hypot(sp.x - camera.position.x, sp.z - camera.position.z) >= 1.15) {
+          chosenSpot = targetSpot;
+        }
+      }
+      if (!chosenSpot) {
+        chosenSpot = spotKeys.find((k) => {
+          const sp = scenario.spots[k];
+          return Math.hypot(sp.x - camera.position.x, sp.z - camera.position.z) >= 1.15;
+        }) || currentSpot;
+      }
+      moveCharacterToSpot(chosenSpot);
+    }
+
+    // 카메라를 캐릭터 얼굴 방향으로 부드럽게 강제 회전
+    function forceLookAtCharacter(onComplete) {
+      revealCharacterForForcedEvent();
+      clearKeys();
+
+      const vx = charGroup.position.x - camera.position.x;
+      const vy = 1.48 - camera.position.y;
+      const vz = charGroup.position.z - camera.position.z;
+      const horiz = Math.hypot(vx, vz) || 0.001;
+      const maxPitch = Math.PI / 2 - 0.08;
+
+      cameraForce.targetYaw = Math.atan2(-vx, -vz);
+      cameraForce.targetPitch = Math.max(-maxPitch, Math.min(maxPitch, Math.atan2(vy, horiz)));
+      cameraForce.onComplete = onComplete || null;
+      cameraForce.active = true;
+    }
+
+    const FALLBACK_FLICKER_EVENT = {
+      id: '__builtin_easter_flicker',
+      type: 'easter',
+      spot: 'any',
+      lines: [
+        { speaker: 'char', text: '야!! 그만 좀 껐다 켰다 해! 눈 아프잖아!' },
+        { speaker: 'char', text: '스위치 장난도 적당히 해야지, 형광등 진짜로 고장 나면 어쩌려고 그래?' },
+        { speaker: 'narration', text: '그녀가 눈을 찡그린 채 이쪽을 향해 단단히 잔소리를 쏟아냈다.' }
+      ]
+    };
+
+    function triggerLightFlickerEaster() {
+      let ev = null;
+      if (scenario && scenario.events) {
+        ev = scenario.events.find(
+          (item) =>
+            (item.trigger === 'light_flicker' || item.id === 'easter_light_flicker') &&
+            meetsConditions(item)
+        );
+      }
+      const targetEv = ev || FALLBACK_FLICKER_EVENT;
+      forceLookAtCharacter(() => {
+        startEventDialogue(targetEv, true);
+      });
     }
 
     function cycleLightsAtDoor() {
@@ -1312,24 +1492,30 @@
         lightState.front = true; lightState.back = true;
       }
       updateStatusUI();
+
+      // 연속 깜빡임 이스터에그 체크
+      const now = performance.now();
+      lightToggleTimes.push(now);
+      while (lightToggleTimes.length > 0 && now - lightToggleTimes[0] > FLICKER_WINDOW_MS) {
+        lightToggleTimes.shift();
+      }
+      if (lightToggleTimes.length >= FLICKER_THRESHOLD) {
+        lightToggleTimes.length = 0;
+        triggerLightFlickerEaster();
+        return;
+      }
+
+      // 조명 상태 변화로 새로 열린 조건부 대사가 있으면 예약 갱신
+      if (!dialogueState.active && scenario) {
+        if (!pendingEvent || (pendingEvent.type === 'casual' && !pendingEvent.priority)) {
+          scheduleNextEvent(true);
+        }
+      }
     }
 
     // =========================================================
-    // 8. 시나리오 엔진 (scenario.json, anchors, 플래그, 시야 밖 이동)
+    // 8. 시나리오 엔진 (조건 판별자, 사물 우선순위, 2단계 시야 밖 이동)
     // =========================================================
-    let scenario = null;
-    const flags = new Set();
-    const seenEvents = new Set();
-    const objectBeacons = new Map();
-
-    let currentSpot = 'chalkboard';
-    let pendingEvent = null;
-    let targetSpot = 'chalkboard';
-    let relocationPending = false;
-    let relocateReadyAt = 0;
-    let lastPlayedEventId = null;
-    let isResetting = false;
-
     const SPOT_LABELS = {
       chalkboard: '칠판 앞',
       window: '뒤쪽 창가',
@@ -1372,17 +1558,56 @@
       for (const ex of excs) {
         if (flags.has(ex)) return false;
       }
+
+      // 통계 및 연속 대사 확장 조건 (선택적 사용)
+      if (item.minTalks !== undefined && stats.talkTotal < item.minTalks) return false;
+      if (item.minWalk !== undefined && stats.walkDistance < item.minWalk) return false;
+      if (item.minStay !== undefined && stats.staySeconds < item.minStay) return false;
+      if (item.prevEvent !== undefined && lastPlayedEventId !== item.prevEvent) return false;
+
+      if (item.minEventCount) {
+        for (const evId in item.minEventCount) {
+          if ((stats.eventCounts[evId] || 0) < item.minEventCount[evId]) return false;
+        }
+      }
+      if (item.minObjectCount) {
+        for (const objId in item.minObjectCount) {
+          if ((stats.objectCounts[objId] || 0) < item.minObjectCount[objId]) return false;
+        }
+      }
       return true;
     }
 
-    function getCollectibleEvents() {
+    function getConditionSpecificity(item) {
+      let score = (item.requires ? item.requires.length : 0);
+      if (item.minTalks !== undefined) score++;
+      if (item.minWalk !== undefined) score++;
+      if (item.minStay !== undefined) score++;
+      if (item.prevEvent !== undefined) score++;
+      if (item.minEventCount) score += Object.keys(item.minEventCount).length;
+      if (item.minObjectCount) score += Object.keys(item.minObjectCount).length;
+      return score;
+    }
+
+    // 일반 도감 수집률 계산 대상 (easter 제외)
+    function getNormalCollectibleEvents() {
       if (!scenario) return [];
-      return scenario.events.filter((ev) => Boolean(ev.bookTitle));
+      return scenario.events.filter((ev) => Boolean(ev.bookTitle) && ev.type !== 'easter');
+    }
+
+    // 컴플리트북 표시 목록 (일반 항목 + 해금된 이스터에그 보너스 항목)
+    function getVisibleBookEvents() {
+      if (!scenario) return [];
+      return scenario.events.filter(
+        (ev) => Boolean(ev.bookTitle) && (ev.type !== 'easter' || seenEvents.has(ev.id))
+      );
     }
 
     function isAllNormalCollected() {
       if (!scenario) return false;
-      const normalBookEvents = scenario.events.filter((ev) => ev.bookTitle && ev.type !== 'special');
+      const normalBookEvents = scenario.events.filter(
+        (ev) => ev.bookTitle && ev.type !== 'special' && ev.type !== 'easter'
+      );
       return normalBookEvents.length > 0 && normalBookEvents.every((ev) => seenEvents.has(ev.id));
     }
 
@@ -1443,9 +1668,23 @@
       if (!scenario || !scenario.spots[spotName]) return;
       const sp = scenario.spots[spotName];
       charGroup.position.set(sp.x, 0, sp.z);
+      charGroup.visible = true;
+      charHidden = false;
       currentSpot = spotName;
       relocationPending = false;
       updateCharacterLighting();
+    }
+
+    function filterRecentPool(pool) {
+      if (pool.length <= 1 || stats.recentEvents.length === 0) return pool;
+      const avoidSet = new Set(stats.recentEvents.slice(-RECENT_AVOID_LIMIT));
+      let filtered = pool.filter((ev) => !avoidSet.has(ev.id));
+      if (filtered.length > 0) return filtered;
+      if (lastPlayedEventId) {
+        filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
+        if (filtered.length > 0) return filtered;
+      }
+      return pool;
     }
 
     function scheduleNextEvent(allowStayOnAny = false) {
@@ -1487,15 +1726,20 @@
         return;
       }
 
-      // 1) priority: true인 활성 casual이 있으면 미열람 여부와 무관하게 최우선
       const priorityCasual = eligibleCasual.filter((ev) => ev.priority === true);
       const unseenCasual = eligibleCasual.filter((ev) => !seenEvents.has(ev.id));
 
       let pool;
       if (priorityCasual.length > 0) {
         pool = priorityCasual;
+      } else if (unseenCasual.length > 0) {
+        // 조건이 더 구체적인 미열람 대사(불 꺼짐, 취향 분기, 통계 해금 등)를 우선 픽업
+        const maxSpec = Math.max(...unseenCasual.map(getConditionSpecificity));
+        pool = maxSpec > 1
+          ? unseenCasual.filter((ev) => getConditionSpecificity(ev) === maxSpec)
+          : unseenCasual;
       } else {
-        pool = unseenCasual.length > 0 ? unseenCasual : eligibleCasual;
+        pool = eligibleCasual;
       }
 
       if (priorityCasual.length === 0 && unseenCasual.length === 0 && !flags.has('PREF_SEA')) {
@@ -1505,10 +1749,7 @@
         }
       }
 
-      if (pool.length > 1 && lastPlayedEventId) {
-        const filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
-        if (filtered.length > 0) pool = filtered;
-      }
+      pool = filterRecentPool(pool);
 
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       pendingEvent = chosen;
@@ -1527,12 +1768,16 @@
     }
 
     function resolveEventForTalk() {
+      if (pendingEvent && !meetsConditions(pendingEvent)) {
+        pendingEvent = null;
+      }
       if (!pendingEvent) scheduleNextEvent(true);
       if (!pendingEvent) return null;
 
       if (
         pendingEvent.type === 'special' ||
         pendingEvent.type === 'story' ||
+        pendingEvent.priority === true ||
         pendingEvent.spot === 'any' ||
         pendingEvent.spot === currentSpot
       ) {
@@ -1549,32 +1794,76 @@
 
       const unseenHere = eligibleHere.filter((ev) => !seenEvents.has(ev.id));
       let pool = unseenHere.length > 0 ? unseenHere : eligibleHere;
-      if (pool.length > 1 && lastPlayedEventId) {
-        const filtered = pool.filter((ev) => ev.id !== lastPlayedEventId);
-        if (filtered.length > 0) pool = filtered;
-      }
+      pool = filterRecentPool(pool);
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
+    // 시야 밖 판정 헬퍼 (소멸 시 minDist = 0, 재배치 시 minDist = 1.15)
     const _camDir = new THREE.Vector3();
     const _toTarget = new THREE.Vector3();
-    function isSpotOutOfView(spotName) {
-      const sp = scenario.spots[spotName];
-      if (!sp) return false;
-
-      const distXZ = Math.hypot(sp.x - camera.position.x, sp.z - camera.position.z);
-      if (distXZ < 1.15) return false;
+    function isCoordsOutOfView(x, z, minDist = 1.15) {
+      const distXZ = Math.hypot(x - camera.position.x, z - camera.position.z);
+      if (distXZ < minDist) return false;
 
       camera.getWorldDirection(_camDir);
-      _toTarget.set(sp.x - camera.position.x, 1.0 - camera.position.y, sp.z - camera.position.z).normalize();
+      _toTarget.set(x - camera.position.x, 1.0 - camera.position.y, z - camera.position.z).normalize();
       return _camDir.dot(_toTarget) < 0.12;
+    }
+
+    function isSpotOutOfView(spotName, minDist = 1.15) {
+      const sp = scenario && scenario.spots[spotName];
+      if (!sp) return false;
+      return isCoordsOutOfView(sp.x, sp.z, minDist);
+    }
+
+    // 2단계 시야 밖 이동: (1) 캐릭터가 시야 밖이면 소멸 -> (2) 시야 밖 목표 지점에 재배치
+    function tryTwoStageRelocation() {
+      if (!scenario || !relocationPending) return;
+      const spotKeys = Object.keys(scenario.spots);
+      const isAnyTarget = Boolean(pendingEvent && pendingEvent.spot === 'any');
+
+      function pickAvailableSpotNow() {
+        if (isAnyTarget) {
+          const candidates = spotKeys.filter(
+            (k) => k !== currentSpot && isSpotOutOfView(k, 1.15)
+          );
+          if (candidates.length > 0) {
+            return candidates[Math.floor(Math.random() * candidates.length)];
+          }
+          return null;
+        }
+        return isSpotOutOfView(targetSpot, 1.15) ? targetSpot : null;
+      }
+
+      if (!charHidden) {
+        // 1단계: 현재 캐릭터 위치가 시야 밖으로 벗어났는지 확인
+        if (isCoordsOutOfView(charGroup.position.x, charGroup.position.z, 0)) {
+          const immediateSpot = pickAvailableSpotNow();
+          if (immediateSpot) {
+            moveCharacterToSpot(immediateSpot);
+          } else {
+            charHidden = true;
+            charGroup.visible = false;
+          }
+        }
+      } else {
+        // 2단계: 소멸 상태에서 시야 밖 목표 지점이 열리면 즉시 재배치
+        const readySpot = pickAvailableSpotNow();
+        if (readySpot) {
+          moveCharacterToSpot(readySpot);
+        }
+      }
     }
 
     // =========================================================
     // 9. 대화 · 선택지 · 루프 초기화 컨트롤러
     // =========================================================
-    function startEventDialogue(ev) {
+    function startEventDialogue(ev, skipForceLook = false) {
       if (!ev) return;
+      if (ev.forceLook && !skipForceLook) {
+        forceLookAtCharacter(() => startEventDialogue(ev, true));
+        return;
+      }
       clearKeys();
       dialogueState.active = true;
       dialogueState.mode = 'line';
@@ -1697,10 +1986,19 @@
       }
 
       if (finishedType === 'event') {
-        seenEvents.add(finishedData.id);
-        lastPlayedEventId = finishedData.id;
+        if (finishedData.id && finishedData.id !== '__builtin_easter_flicker') {
+          seenEvents.add(finishedData.id);
+          lastPlayedEventId = finishedData.id;
+          stats.talkTotal += 1;
+          stats.eventCounts[finishedData.id] = (stats.eventCounts[finishedData.id] || 0) + 1;
+          stats.recentEvents.push(finishedData.id);
+          if (stats.recentEvents.length > 10) stats.recentEvents.shift();
+        }
+      } else if (finishedType === 'object' && finishedData.id) {
+        stats.objectCounts[finishedData.id] = (stats.objectCounts[finishedData.id] || 0) + 1;
       }
 
+      syncStatFlags();
       updateStatusUI();
       refreshObjectBeacons();
 
@@ -1709,12 +2007,21 @@
         return;
       }
 
-      scheduleNextEvent(false);
+      // 통상 사물 조사(광원 없음, grants 없음)는 캐릭터 이동 예약을 덮어쓰지 않음
+      const isPlainObjectInspect =
+        finishedType === 'object' &&
+        !finishedData.showBeacon &&
+        (!finishedData.grants || finishedData.grants.length === 0);
+
+      if (!isPlainObjectInspect) {
+        scheduleNextEvent(false);
+      }
     }
 
     function triggerGameLoopReset() {
       if (isResetting) return;
       isResetting = true;
+      cameraForce.active = false;
       clearKeys();
 
       const flickerSeq = [0, 120, 220, 340];
@@ -1734,9 +2041,19 @@
         flags.clear();
         seenEvents.clear();
         lastPlayedEventId = null;
+        lightToggleTimes.length = 0;
+
+        stats.talkTotal = 0;
+        stats.walkDistance = 0;
+        stats.staySeconds = 0;
+        stats.eventCounts = {};
+        stats.objectCounts = {};
+        stats.recentEvents = [];
+        stats.loopCount += 1;
 
         lightState.front = true;
         lightState.back = true;
+        syncStatFlags();
         updateStatusUI();
 
         camera.position.set(0, EYE_HEIGHT, 3.6);
@@ -1775,29 +2092,31 @@
     }
 
     function renderCompleteBook() {
-      const entries = getCollectibleEvents();
-      const collectedCount = entries.filter((ev) => seenEvents.has(ev.id)).length;
-      const pct = entries.length > 0 ? Math.round((collectedCount / entries.length) * 100) : 0;
+      const normalEntries = getNormalCollectibleEvents();
+      const visibleEntries = getVisibleBookEvents();
+      const collectedCount = normalEntries.filter((ev) => seenEvents.has(ev.id)).length;
+      const pct = normalEntries.length > 0 ? Math.round((collectedCount / normalEntries.length) * 100) : 0;
 
-      bookProgressEl.textContent = `수집률: ${collectedCount} / ${entries.length} (${pct}%)`;
+      bookProgressEl.textContent = `수집률: ${collectedCount} / ${normalEntries.length} (${pct}%)`;
       bookFlagsEl.textContent = flags.has('PREF_SEA')
         ? '취향 기록: 바다'
         : (flags.has('PREF_MOUNTAIN') ? '취향 기록: 산' : '취향 기록: 미정');
 
       bookListEl.innerHTML = '';
-      entries.forEach((ev, idx) => {
+      visibleEntries.forEach((ev, idx) => {
         const unlocked = seenEvents.has(ev.id);
-        const num = String(idx + 1).padStart(2, '0');
+        const isEaster = ev.type === 'easter';
+        const num = isEaster ? 'EX' : `#${String(idx + 1).padStart(2, '0')}`;
         const div = document.createElement('div');
-        div.className = `book-entry ${unlocked ? 'unlocked' : 'locked'}`;
+        div.className = `book-entry ${unlocked ? 'unlocked' : 'locked'}${isEaster ? ' easter-entry' : ''}`;
 
         const tagText = unlocked
-          ? (ev.type === 'special' ? '특별' : (SPOT_LABELS[ev.spot] || ev.spot))
+          ? (isEaster ? '이스터에그' : (ev.type === 'special' ? '특별' : (SPOT_LABELS[ev.spot] || ev.spot)))
           : '???';
 
         div.innerHTML = `
           <div class="book-entry-top">
-            <div class="book-entry-title">[#${num}] ${unlocked ? ev.bookTitle : '???'}</div>
+            <div class="book-entry-title">[${num}] ${unlocked ? ev.bookTitle : '???'}</div>
             <div class="book-entry-tag">${tagText}</div>
           </div>
           <div class="book-entry-summary">${unlocked ? ev.bookSummary : '???'}</div>
@@ -1846,7 +2165,6 @@
       setBookOpen(false);
     });
 
-    // 대사 진행은 하단 버튼(dialogue-hint) 또는 나레이션 박스를 직접 누를 때만 작동
     dialogueHint.addEventListener('click', (e) => {
       e.currentTarget.blur();
       e.stopPropagation();
@@ -2010,7 +2328,6 @@
     joystickEl.addEventListener('touchend', resetJoystickTouch);
     joystickEl.addEventListener('touchcancel', resetJoystickTouch);
 
-    // 화면 터치 드래그 시점 회전 (조이스틱 외 모든 영역, 대화 중에도 시점 조작 가능)
     let lookTouchId = null;
     let lastLookX = 0;
     let lastLookY = 0;
@@ -2022,7 +2339,7 @@
       }
       tryStartBgm();
 
-      if (escOpen || bookOpen || isResetting) return;
+      if (escOpen || bookOpen || isResetting || cameraForce.active) return;
       if (lookTouchId !== null) return;
 
       const t = e.changedTouches[0];
@@ -2033,7 +2350,7 @@
 
     renderer.domElement.addEventListener('touchmove', (e) => {
       e.preventDefault();
-      if (escOpen || bookOpen || isResetting) return;
+      if (escOpen || bookOpen || isResetting || cameraForce.active) return;
 
       for (const t of e.changedTouches) {
         if (t.identifier === lookTouchId) {
@@ -2081,7 +2398,7 @@
     let activeInteraction = null;
 
     function executeActiveInteraction() {
-      if (!activeInteraction || dialogueState.active || escOpen || bookOpen || isResetting) return;
+      if (!activeInteraction || dialogueState.active || escOpen || bookOpen || isResetting || cameraForce.active) return;
       if (activeInteraction.type === 'object') {
         startObjectDialogue(activeInteraction.target);
       } else if (activeInteraction.type === 'switch') {
@@ -2118,7 +2435,7 @@
     });
 
     document.addEventListener('mousemove', (e) => {
-      if (!isLocked || escOpen || bookOpen || isResetting) return;
+      if (!isLocked || escOpen || bookOpen || isResetting || cameraForce.active) return;
       const sensitivity = 0.0022;
       yaw -= e.movementX * sensitivity;
       pitch -= e.movementY * sensitivity;
@@ -2134,7 +2451,6 @@
       }
       tryStartBgm();
 
-      // 컴플리트북 열려 있을 때
       if (bookOpen) {
         if (e.code === 'KeyI' || e.code === 'Escape') {
           if (!e.repeat) setBookOpen(false);
@@ -2146,7 +2462,6 @@
         return;
       }
 
-      // ESC 모달 열려 있을 때
       if (escOpen) {
         if (!e.repeat) {
           if (e.code === 'Escape') setEscOpen(false);
@@ -2157,15 +2472,13 @@
         return;
       }
 
-      if (e.repeat || isResetting) return;
+      if (e.repeat || isResetting || cameraForce.active) return;
 
-      // ESC 키로 가이드/설정 창 열기
       if (e.code === 'Escape') {
         setEscOpen(true);
         return;
       }
 
-      // 대화 중 키 처리
       if (dialogueState.active) {
         if (dialogueState.mode === 'line') {
           if (e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter') {
@@ -2181,23 +2494,19 @@
         return;
       }
 
-      // I: 컴플리트북 열기
       if (e.code === 'KeyI') {
         setBookOpen(true);
         return;
       }
 
-      // F: 근접 대상 상호작용
       if (e.code === 'KeyF') {
         executeActiveInteraction();
         return;
       }
 
-      // P: 배경음 토글
       if (e.code === 'KeyP') {
         toggleBgm();
       }
-      // O: 전체화면 토글
       if (e.code === 'KeyO') {
         toggleFullscreen();
       }
@@ -2223,10 +2532,13 @@
         }
       }
 
-      const cx = charGroup.position.x;
-      const cz = charGroup.position.z;
-      if (Math.hypot(nx - cx, nz - cz) < PLAYER_RADIUS + CHAR_RADIUS) {
-        return true;
+      // 2단계 이동 중 캐릭터가 숨겨져 있을 때는 충돌 판정 임시 해제
+      if (!charHidden && charGroup.visible) {
+        const cx = charGroup.position.x;
+        const cz = charGroup.position.z;
+        if (Math.hypot(nx - cx, nz - cz) < PLAYER_RADIUS + CHAR_RADIUS) {
+          return true;
+        }
       }
       return false;
     }
@@ -2249,6 +2561,7 @@
         setupObjectBeacons();
         moveCharacterToSpot('chalkboard');
         refreshObjectBeacons();
+        syncStatFlags();
         updateStatusUI();
         scheduleNextEvent(true);
       })
@@ -2259,11 +2572,22 @@
     updateStatusUI();
 
     const clock = new THREE.Clock();
+    let lastStaySyncSec = 0;
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
+
+      // 체류 시간 집계 및 1초 단위 통계 플래그 동기화
+      if (overlay.classList.contains('hidden') && !isResetting) {
+        stats.staySeconds += dt;
+        const curSec = Math.floor(stats.staySeconds);
+        if (curSec !== lastStaySyncSec) {
+          lastStaySyncSec = curSec;
+          syncStatFlags();
+        }
+      }
 
       objectBeacons.forEach((b) => {
         if (!b.mesh.visible) return;
@@ -2272,7 +2596,29 @@
         b.light.intensity = 0.65 + Math.sin(elapsed * 4.0) * 0.2;
       });
 
-      if (!escOpen && !bookOpen && !isResetting) {
+      // 카메라 강제 회전 연출 처리 (최우선)
+      if (cameraForce.active) {
+        const TWO_PI = Math.PI * 2;
+        const dyaw = (((cameraForce.targetYaw - yaw + Math.PI) % TWO_PI) + TWO_PI) % TWO_PI - Math.PI;
+        const dpitch = cameraForce.targetPitch - pitch;
+        const smooth = 1 - Math.exp(-10 * dt);
+
+        yaw += dyaw * smooth;
+        pitch += dpitch * smooth;
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+
+        if (Math.abs(dyaw) < 0.015 && Math.abs(dpitch) < 0.015) {
+          yaw = cameraForce.targetYaw;
+          pitch = cameraForce.targetPitch;
+          camera.rotation.y = yaw;
+          camera.rotation.x = pitch;
+          cameraForce.active = false;
+          const cb = cameraForce.onComplete;
+          cameraForce.onComplete = null;
+          if (cb) cb();
+        }
+      } else if (!escOpen && !bookOpen && !isResetting) {
         // HJKL 시점 회전
         const lookSpeed = 1.9;
         if (keys['KeyH']) yaw += lookSpeed * dt;
@@ -2286,7 +2632,7 @@
         camera.rotation.y = yaw;
         camera.rotation.x = pitch;
 
-        // 이동 (대화 중에는 정지, 키보드 + 가상 조이스틱 합성 입력)
+        // 이동 (대화 중에는 정지, 이동 거리 통계 누적)
         if (!dialogueState.active) {
           let kbForward = 0, kbRight = 0;
           if (keys['KeyW'] || keys['ArrowUp']) kbForward += 1;
@@ -2308,8 +2654,13 @@
             const dx = (-sinY * forward + cosY * right) * speed * dt;
             const dz = (-cosY * forward - sinY * right) * speed * dt;
 
+            const prevX = camera.position.x;
+            const prevZ = camera.position.z;
             if (!collidesAt(camera.position.x + dx, camera.position.z)) camera.position.x += dx;
             if (!collidesAt(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
+
+            const moved = Math.hypot(camera.position.x - prevX, camera.position.z - prevZ);
+            if (moved > 0) stats.walkDistance += moved;
           }
         }
       }
@@ -2319,7 +2670,7 @@
       const targetEyeY = EYE_HEIGHT + (onPlatform ? platformH : 0);
       camera.position.y += (targetEyeY - camera.position.y) * 0.15;
 
-      // 캐릭터 시야 밖 자동 재배치
+      // 캐릭터 2단계 시야 밖 자동 재배치 (대화 중 워프 차단)
       if (
         scenario &&
         relocationPending &&
@@ -2327,23 +2678,27 @@
         !escOpen &&
         !bookOpen &&
         !isResetting &&
+        !cameraForce.active &&
         performance.now() >= relocateReadyAt
       ) {
-        if (isSpotOutOfView(currentSpot) && isSpotOutOfView(targetSpot)) {
-          moveCharacterToSpot(targetSpot);
-        }
+        tryTwoStageRelocation();
       }
 
-      charGroup.rotation.y = Math.atan2(
-        camera.position.x - charGroup.position.x,
-        camera.position.z - charGroup.position.z
-      );
-      charMat.color.lerp(targetCharColor, 0.1);
+      if (!charHidden && charGroup.visible) {
+        charGroup.rotation.y = Math.atan2(
+          camera.position.x - charGroup.position.x,
+          camera.position.z - charGroup.position.z
+        );
+        charMat.color.lerp(targetCharColor, 0.1);
+      }
 
-      // 근접 상호작용 판정
+      // 근접 상호작용 판정: 광원 퀘스트 사물 > 스위치 / 캐릭터 > 통상 조사 사물
       activeInteraction = null;
-      if (!dialogueState.active && !escOpen && !bookOpen && !isResetting) {
-        let bestDist = Infinity;
+      if (!dialogueState.active && !escOpen && !bookOpen && !isResetting && !cameraForce.active) {
+        let bestBeaconObj = null;
+        let bestBeaconDist = Infinity;
+        let bestNormalObj = null;
+        let bestNormalDist = Infinity;
 
         if (scenario && scenario.objects) {
           for (const obj of scenario.objects) {
@@ -2351,16 +2706,29 @@
             const p = getObjectPos(obj);
             if (!p) continue;
             const d = Math.hypot(camera.position.x - p.x, camera.position.z - p.z);
-            if (d <= 2.1 && d < bestDist) {
-              bestDist = d;
-              activeInteraction = { type: 'object', target: obj, label: obj.label };
+            if (obj.showBeacon) {
+              if (d <= 2.1 && d < bestBeaconDist) {
+                bestBeaconDist = d;
+                bestBeaconObj = obj;
+              }
+            } else {
+              if (d <= 1.95 && d < bestNormalDist) {
+                bestNormalDist = d;
+                bestNormalObj = obj;
+              }
             }
           }
         }
 
+        // 1순위: 광원이 켜진 퀘스트·심부름 오브젝트
+        if (bestBeaconObj) {
+          activeInteraction = { type: 'object', target: bestBeaconObj, label: bestBeaconObj.label };
+        }
+
+        // 2순위: 조명 스위치 (바로 앞의 통상 사물이 더 가깝지 않을 때 우선)
         if (!activeInteraction) {
           const dSwitch = Math.hypot(camera.position.x - SWITCH_POS.x, camera.position.z - SWITCH_POS.z);
-          if (dSwitch <= 1.85) {
+          if (dSwitch <= 1.85 && (!bestNormalObj || dSwitch <= bestNormalDist + 0.15)) {
             activeInteraction = {
               type: 'switch',
               target: null,
@@ -2369,7 +2737,8 @@
           }
         }
 
-        if (!activeInteraction && scenario) {
+        // 3순위: 캐릭터 대화 (숨어 있지 않을 때)
+        if (!activeInteraction && scenario && !charHidden && charGroup.visible) {
           const dChar = Math.hypot(
             camera.position.x - charGroup.position.x,
             camera.position.z - charGroup.position.z
@@ -2377,6 +2746,11 @@
           if (dChar <= INTERACT_DIST) {
             activeInteraction = { type: 'char', target: null, label: '[F] 말 걸기' };
           }
+        }
+
+        // 4순위: 광원 없는 통상 교실 사물 조사
+        if (!activeInteraction && bestNormalObj) {
+          activeInteraction = { type: 'object', target: bestNormalObj, label: bestNormalObj.label };
         }
       }
 
@@ -2390,6 +2764,8 @@
       if (escOpen) {
         escCoordsEl.textContent =
           `x ${camera.position.x.toFixed(2)}, y ${camera.position.y.toFixed(2)}, z ${camera.position.z.toFixed(2)}`;
+        escActivityEl.textContent = `${stats.talkTotal}회 / ${stats.walkDistance.toFixed(1)}m`;
+        escStayEl.textContent = formatStayTime(stats.staySeconds);
       }
 
       renderer.render(scene, camera);
