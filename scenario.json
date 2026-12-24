@@ -1,171 +1,59 @@
 {
-  "meta": {
-    "charName": "???"
-  },
+  "meta": { "charName": "???" },
   "spots": {
-    "chalkboard": {
-      "x": 0.0,
-      "z": -3.1
-    },
-    "window": {
-      "x": 3.07,
-      "z": 2.39
-    },
-    "bookshelf": {
-      "x": 1.95,
-      "z": 3.85
-    },
-    "door": {
-      "x": -3.05,
-      "z": -2.85
-    },
-    "frame": {
-      "x": -1.45,
-      "z": 4.15
-    },
-    "window_front": {
-      "x": 3.07,
-      "z": -2.2
-    },
-    "window_mid": {
-      "x": 3.07,
-      "z": 0.3
-    },
-    "desk_fl": {
-      "x": -2.9,
-      "z": -1.45
-    },
-    "desk_mc": {
-      "x": -0.05,
-      "z": 0.35
-    },
-    "desk_bl": {
-      "x": -2.9,
-      "z": 2.25
-    }
+    "chalkboard": { "x": 0.0, "z": -3.1 },
+    "window": { "x": 3.07, "z": 2.39 },
+    "bookshelf": { "x": 1.95, "z": 3.85 },
+    "door": { "x": -3.05, "z": -2.85 },
+    "frame": { "x": -1.45, "z": 4.15 },
+    "window_front": { "x": 3.07, "z": -2.2 },
+    "window_mid": { "x": 3.07, "z": 0.3 },
+    "desk_fl": { "x": -2.9, "z": -1.45 },
+    "desk_mc": { "x": -0.05, "z": 0.35 },
+    "desk_bl": { "x": -2.9, "z": 2.25 }
   },
   "anchors": {
-    "classroom_door": {
-      "x": -3.72,
-      "y": 1.24,
-      "z": -2.46
-    },
-    "lectern": {
-      "x": 0.0,
-      "y": 1.38,
-      "z": -3.85
-    },
-    "chalkboard": {
-      "x": 0.0,
-      "y": 1.45,
-      "z": -4.75
-    },
-    "bookshelf": {
-      "x": 1.95,
-      "y": 1.35,
-      "z": 4.35
-    },
-    "frame": {
-      "x": -1.45,
-      "y": 1.75,
-      "z": 4.78
-    },
-    "window_front": {
-      "x": 3.78,
-      "y": 1.55,
-      "z": -2.2
-    },
-    "window_mid": {
-      "x": 3.78,
-      "y": 1.55,
-      "z": 0.3
-    },
-    "window_back": {
-      "x": 3.78,
-      "y": 1.55,
-      "z": 2.8
-    },
-    "desk_fl": {
-      "x": -1.55,
-      "y": 0.98,
-      "z": -1.65
-    },
-    "desk_fr": {
-      "x": 1.45,
-      "y": 0.98,
-      "z": -1.65
-    },
-    "desk_ml": {
-      "x": -1.55,
-      "y": 0.98,
-      "z": 0.25
-    },
-    "desk_mr": {
-      "x": 1.45,
-      "y": 0.98,
-      "z": 0.25
-    },
-    "desk_bl": {
-      "x": -1.55,
-      "y": 0.98,
-      "z": 2.15
-    },
-    "desk_br": {
-      "x": 1.45,
-      "y": 0.98,
-      "z": 2.15
-    }
+    "classroom_door": { "x": -3.72, "y": 1.24, "z": -2.46 },
+    "lectern": { "x": 0.0, "y": 1.38, "z": -3.85 },
+    "chalkboard": { "x": 0.0, "y": 1.45, "z": -4.75 },
+    "bookshelf": { "x": 1.95, "y": 1.35, "z": 4.35 },
+    "frame": { "x": -1.45, "y": 1.75, "z": 4.78 },
+    "window_front": { "x": 3.78, "y": 1.55, "z": -2.2 },
+    "window_mid": { "x": 3.78, "y": 1.55, "z": 0.3 },
+    "window_back": { "x": 3.78, "y": 1.55, "z": 2.8 },
+    "desk_fl": { "x": -1.55, "y": 0.98, "z": -1.65 },
+    "desk_fr": { "x": 1.45, "y": 0.98, "z": -1.65 },
+    "desk_ml": { "x": -1.55, "y": 0.98, "z": 0.25 },
+    "desk_mr": { "x": 1.45, "y": 0.98, "z": 0.25 },
+    "desk_bl": { "x": -1.55, "y": 0.98, "z": 2.15 },
+    "desk_br": { "x": 1.45, "y": 0.98, "z": 2.15 }
   },
   "objects": [
     {
       "id": "classroom_door",
       "anchor": "classroom_door",
       "label": "[F] 교실 문 확인",
-      "requires": [
-        "QUEST_CHECK_DOOR"
-      ],
-      "excludes": [
-        "DOOR_CHECKED"
-      ],
+      "requires": ["QUEST_CHECK_DOOR"],
+      "excludes": ["DOOR_CHECKED"],
       "showBeacon": true,
       "lines": [
-        {
-          "speaker": "narration",
-          "text": "차가운 철제 손잡이를 힘껏 돌려보았지만 꿈쩍도 하지 않는다."
-        },
-        {
-          "speaker": "narration",
-          "text": "안쪽 잠금장치는 풀려 있다. 누군가 바깥에서 단단히 막아둔 모양이다."
-        }
+        { "speaker": "narration", "text": "차가운 철제 손잡이를 힘껏 돌려보았지만 꿈쩍도 하지 않는다." },
+        { "speaker": "narration", "text": "안쪽 잠금장치는 풀려 있다. 누군가 바깥에서 단단히 막아둔 모양이다." }
       ],
-      "grants": [
-        "DOOR_CHECKED"
-      ]
+      "grants": ["DOOR_CHECKED"]
     },
     {
       "id": "lectern_journal",
       "anchor": "lectern",
       "label": "[F] 교탁 안쪽 확인",
-      "requires": [
-        "QUEST_CLUE_LECTERN"
-      ],
-      "excludes": [
-        "CLUE_LECTERN_CHECKED"
-      ],
+      "requires": ["QUEST_CLUE_LECTERN"],
+      "excludes": ["CLUE_LECTERN_CHECKED"],
       "showBeacon": true,
       "lines": [
-        {
-          "speaker": "narration",
-          "text": "교탁 안쪽 선반을 살펴보았지만, 낡은 분필 지우개와 빈 출석부만 놓여 있다."
-        },
-        {
-          "speaker": "narration",
-          "text": "예비 열쇠는 물론이고, 오늘 날짜가 적힌 일지나 메모조차 보이지 않는다."
-        }
+        { "speaker": "narration", "text": "교탁 안쪽 선반을 살펴보았지만, 낡은 분필 지우개와 빈 출석부만 놓여 있다." },
+        { "speaker": "narration", "text": "예비 열쇠는 물론이고, 오늘 날짜가 적힌 일지나 메모조차 보이지 않는다." }
       ],
-      "grants": [
-        "CLUE_LECTERN_CHECKED"
-      ]
+      "grants": ["CLUE_LECTERN_CHECKED"]
     }
   ],
   "events": [
@@ -174,37 +62,21 @@
       "type": "story",
       "spot": "chalkboard",
       "requires": [],
-      "excludes": [
-        "QUEST_CHECK_DOOR"
-      ],
+      "excludes": ["QUEST_CHECK_DOOR"],
       "repeatable": false,
       "bookTitle": "어두운 교실",
       "bookSummary": "불 꺼진 교실에서 그녀와 마주쳐 문이 잠겼는지 확인해 달라는 부탁을 받았다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어라, 이제야 정신이 들었네? 엄청 멍하니 서 있길래 조금 걱정했잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 여기 꽤 어둡지 않아? 창밖도 깜깜하고... 우리 혹시 갇힌 건가?"
-        },
-        {
-          "speaker": "char",
-          "text": "저기, 내가 여기서 짐 좀 정리할 테니까 교실 문이 열리는지 한 번만 확인해 줄래?"
-        }
+        { "speaker": "char", "text": "어라, 이제야 정신이 들었네? 엄청 멍하니 서 있길래 조금 걱정했잖아." },
+        { "speaker": "char", "text": "근데 여기 꽤 어둡지 않아? 창밖도 깜깜하고... 우리 혹시 갇힌 건가?" },
+        { "speaker": "char", "text": "저기, 내가 여기서 짐 좀 정리할 테니까 교실 문이 열리는지 한 번만 확인해 줄래?" }
       ],
       "choices": [
         {
           "text": "알겠어, 지금 확인해 볼게.",
-          "grants": [
-            "QUEST_CHECK_DOOR"
-          ],
+          "grants": ["QUEST_CHECK_DOOR"],
           "reply": [
-            {
-              "speaker": "char",
-              "text": "역시 부탁하길 잘했네! 난 창가 쪽에서 밖을 좀 보고 있을게. 다녀와!"
-            }
+            { "speaker": "char", "text": "역시 부탁하길 잘했네! 난 창가 쪽에서 밖을 좀 보고 있을게. 다녀와!" }
           ]
         }
       ]
@@ -213,22 +85,12 @@
       "id": "story_01_remind",
       "type": "story",
       "spot": "window",
-      "requires": [
-        "QUEST_CHECK_DOOR"
-      ],
-      "excludes": [
-        "DOOR_CHECKED"
-      ],
+      "requires": ["QUEST_CHECK_DOOR"],
+      "excludes": ["DOOR_CHECKED"],
       "repeatable": true,
       "lines": [
-        {
-          "speaker": "char",
-          "text": "응? 아직 문 쪽은 안 가본 거야?"
-        },
-        {
-          "speaker": "char",
-          "text": "저쪽 벽에 달린 교실 문 말이야. 손잡이만 한 번 돌려보고 와 줘!"
-        }
+        { "speaker": "char", "text": "응? 아직 문 쪽은 안 가본 거야?" },
+        { "speaker": "char", "text": "저쪽 벽에 달린 교실 문 말이야. 손잡이만 한 번 돌려보고 와 줘!" }
       ],
       "hasVoice": true
     },
@@ -236,94 +98,49 @@
       "id": "story_02_locked",
       "type": "story",
       "spot": "window",
-      "requires": [
-        "DOOR_CHECKED"
-      ],
-      "excludes": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["DOOR_CHECKED"],
+      "excludes": ["STORY_PROLOGUE_DONE"],
       "repeatable": false,
       "bookTitle": "닫힌 문 너머",
       "bookSummary": "교실 문이 밖에서 잠겨 있다는 사실을 전하자, 그녀는 의외로 태연하게 밤을 즐기자고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아, 표정 보니까 답이 나오네. 진짜로 갇혀버렸구나?"
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 어쩔 수 없지! 당장 억지로 부수고 나갈 수도 없고, 창문으로 뛰어내리기엔 꽤 높은 층이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 이렇게 단둘이 남은 것도 나름 운치 있지 않아? 시간도 많으니 천천히 얘기나 하자."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 조금도 당황한 기색 없이 생긋 웃었다."
-        }
+        { "speaker": "char", "text": "아, 표정 보니까 답이 나오네. 진짜로 갇혀버렸구나?" },
+        { "speaker": "char", "text": "뭐, 어쩔 수 없지! 당장 억지로 부수고 나갈 수도 없고, 창문으로 뛰어내리기엔 꽤 높은 층이잖아." },
+        { "speaker": "char", "text": "대신 이렇게 단둘이 남은 것도 나름 운치 있지 않아? 시간도 많으니 천천히 얘기나 하자." },
+        { "speaker": "narration", "text": "그녀는 조금도 당황한 기색 없이 생긋 웃었다." }
       ],
-      "grants": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "grants": ["STORY_PROLOGUE_DONE"],
       "hasVoice": true
     },
     {
       "id": "casual_any_01_sea_mountain",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "바다와 산",
       "bookSummary": "바다와 산 중 어느 쪽을 더 좋아하는지 취향 이야기를 나누었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "있잖아, 이렇게 갇혀 있다 보니까 갑자기 엉뚱한 게 궁금해졌어."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 지금 당장 이 교실 밖으로 순간이동할 수 있다면 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 바다랑 산 중에 어디로 가고 싶어?"
-        }
+        { "speaker": "char", "text": "있잖아, 이렇게 갇혀 있다 보니까 갑자기 엉뚱한 게 궁금해졌어." },
+        { "speaker": "char", "text": "만약 지금 당장 이 교실 밖으로 순간이동할 수 있다면 말이야." },
+        { "speaker": "char", "text": "넌 바다랑 산 중에 어디로 가고 싶어?" }
       ],
       "choices": [
         {
           "text": "바다",
-          "grants": [
-            "PREF_SEA"
-          ],
+          "grants": ["PREF_SEA"],
           "reply": [
-            {
-              "speaker": "char",
-              "text": "오, 나랑 취향이 똑같네! 나도 바다가 훨씬 좋아."
-            },
-            {
-              "speaker": "char",
-              "text": "끝없이 탁 트여 있고, 파도 소리만 듣고 있어도 머리가 맑아지잖아. 나중에 바다 얘기 좀 더 하자!"
-            }
+            { "speaker": "char", "text": "오, 나랑 취향이 똑같네! 나도 바다가 훨씬 좋아." },
+            { "speaker": "char", "text": "끝없이 탁 트여 있고, 파도 소리만 듣고 있어도 머리가 맑아지잖아. 나중에 바다 얘기 좀 더 하자!" }
           ]
         },
         {
           "text": "산",
-          "grants": [
-            "PREF_MOUNTAIN"
-          ],
+          "grants": ["PREF_MOUNTAIN"],
           "reply": [
-            {
-              "speaker": "char",
-              "text": "으으, 산? 난 산은 좀 별로던데..."
-            },
-            {
-              "speaker": "char",
-              "text": "공기는 좋겠지만 벌레가 너무 많잖아! 풀숲에서 뭐가 튀어나올지도 모르고."
-            }
+            { "speaker": "char", "text": "으으, 산? 난 산은 좀 별로던데..." },
+            { "speaker": "char", "text": "공기는 좋겠지만 벌레가 너무 많잖아! 풀숲에서 뭐가 튀어나올지도 모르고." }
           ]
         }
       ]
@@ -332,34 +149,17 @@
       "id": "casual_any_02_game",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "보이지 않는 벽",
       "bookSummary": "게임 속 자유도와 보이지 않는 벽에 대해 재잘거리며 묘한 시선을 건넸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "나 게임 이야기하는 거 꽤 좋아하거든. 특히 좁은 방 안에서 이것저것 눌러보는 게임!"
-        },
-        {
-          "speaker": "char",
-          "text": "생각해 보면 웃기지 않아? 온 세상을 자유롭게 돌아다니는 게임보다, 오히려 나갈 수 없는 방 하나가 더 기억에 오래 남거든."
-        },
-        {
-          "speaker": "char",
-          "text": "개발자가 문 뒤에 아무것도 안 만들어 뒀을 때, 보통은 '잠겨 있다'는 말 한 줄로 퉁치잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "방금 그 교실 문도... 사실은 문 너머에 복도 자체가 없는 거 아닐까?"
-        },
-        {
-          "speaker": "char",
-          "text": "아하하, 농담이야! 그렇게 진지하게 문 쪽을 돌아보지 마!"
-        }
+        { "speaker": "char", "text": "나 게임 이야기하는 거 꽤 좋아하거든. 특히 좁은 방 안에서 이것저것 눌러보는 게임!" },
+        { "speaker": "char", "text": "생각해 보면 웃기지 않아? 온 세상을 자유롭게 돌아다니는 게임보다, 오히려 나갈 수 없는 방 하나가 더 기억에 오래 남거든." },
+        { "speaker": "char", "text": "개발자가 문 뒤에 아무것도 안 만들어 뒀을 때, 보통은 '잠겨 있다'는 말 한 줄로 퉁치잖아." },
+        { "speaker": "char", "text": "방금 그 교실 문도... 사실은 문 너머에 복도 자체가 없는 거 아닐까?" },
+        { "speaker": "char", "text": "아하하, 농담이야! 그렇게 진지하게 문 쪽을 돌아보지 마!" }
       ],
       "hasVoice": true
     },
@@ -367,38 +167,18 @@
       "id": "casual_any_03_horror",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "시선 밖의 발소리",
       "bookSummary": "뒤돌아볼 때마다 자리가 바뀌는 인형 괴담을 들려주며 장난스럽게 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "밤의 학교 하면 역시 무서운 이야기가 빠질 수 없지. 하나 해줄까?"
-        },
-        {
-          "speaker": "char",
-          "text": "옛날에 어떤 빈 교실에 커다란 마네킹이 하나 있었대. 근데 이상하게 눈을 뗄 때마다 위치가 조금씩 바뀌어 있다는 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "사람들은 귀신 장난이라고 무서워했는데, 사실 그 마네킹은 그냥 심심했던 거래."
-        },
-        {
-          "speaker": "char",
-          "text": "누군가 자기를 안 볼 때만 겨우 움직일 수 있었거든. 지켜보고 있으면 부끄러워서 굳어버리니까."
-        },
-        {
-          "speaker": "char",
-          "text": "...어라, 너 지금 나 쳐다보고 있는 거지? 그럼 나도 꼼짝 못 하겠네."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 장난스럽게 눈을 깜빡이며 고개를 살짝 기울였다."
-        }
+        { "speaker": "char", "text": "밤의 학교 하면 역시 무서운 이야기가 빠질 수 없지. 하나 해줄까?" },
+        { "speaker": "char", "text": "옛날에 어떤 빈 교실에 커다란 마네킹이 하나 있었대. 근데 이상하게 눈을 뗄 때마다 위치가 조금씩 바뀌어 있다는 거야." },
+        { "speaker": "char", "text": "사람들은 귀신 장난이라고 무서워했는데, 사실 그 마네킹은 그냥 심심했던 거래." },
+        { "speaker": "char", "text": "누군가 자기를 안 볼 때만 겨우 움직일 수 있었거든. 지켜보고 있으면 부끄러워서 굳어버리니까." },
+        { "speaker": "char", "text": "...어라, 너 지금 나 쳐다보고 있는 거지? 그럼 나도 꼼짝 못 하겠네." },
+        { "speaker": "narration", "text": "그녀는 장난스럽게 눈을 깜빡이며 고개를 살짝 기울였다." }
       ],
       "hasVoice": true
     },
@@ -406,26 +186,15 @@
       "id": "casual_any_04_study",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "벼락치기 철학",
       "bookSummary": "시험 기간 공부 스타일에 대해 수다를 떨며 공감대를 나누었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "교실 책상들 보니까 갑자기 시험 기간이 떠오르네. 넌 공부할 때 어떤 타입이야?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 계획표는 진짜 예술 작품처럼 완벽하게 짜두거든. 색깔별로 형광펜까지 칠해서!"
-        },
-        {
-          "speaker": "char",
-          "text": "근데 막상 공부는 시험 전날 새벽에 커피 마시면서 몰아치는 편이야. 너는 어때?"
-        }
+        { "speaker": "char", "text": "교실 책상들 보니까 갑자기 시험 기간이 떠오르네. 넌 공부할 때 어떤 타입이야?" },
+        { "speaker": "char", "text": "난 계획표는 진짜 예술 작품처럼 완벽하게 짜두거든. 색깔별로 형광펜까지 칠해서!" },
+        { "speaker": "char", "text": "근데 막상 공부는 시험 전날 새벽에 커피 마시면서 몰아치는 편이야. 너는 어때?" }
       ],
       "choices": [
         {
@@ -436,14 +205,8 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "헤에, 의외네? 역시 사람마다 집중이 잘되는 타이밍이 따로 있는 법이지."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 오늘 밤은 시험 걱정도 없고, 시간도 멈춘 것 같으니까 마음 편히 쉬어도 되겠다."
-        }
+        { "speaker": "char", "text": "헤에, 의외네? 역시 사람마다 집중이 잘되는 타이밍이 따로 있는 법이지." },
+        { "speaker": "char", "text": "그래도 오늘 밤은 시험 걱정도 없고, 시간도 멈춘 것 같으니까 마음 편히 쉬어도 되겠다." }
       ]
     },
     {
@@ -459,26 +222,11 @@
       "bookTitle": "산 너머의 바다",
       "bookSummary": "창밖에 겹겹이 늘어선 산맥을 바라보며 언젠가 보고 싶은 밤바다를 떠올렸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아까 너도 바다 좋아한다고 했잖아. 그래서 창밖을 계속 내다보고 있었어."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 여긴 아무리 눈을 씻고 찾아봐도 겹겹이 쌓인 산 능선뿐이네. 바다는 코빼기도 안 보여."
-        },
-        {
-          "speaker": "char",
-          "text": "저 멀리 반짝이는 도시 불빛을 수평선 위 어선 불빛이라고 상상하면... 조금은 밤바다 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 여기서 나가게 되면, 진짜로 파도 소리 들리는 곳에 가보고 싶다."
-        },
-        {
-          "speaker": "char",
-          "text": "그땐 사진 말고 네 눈으로 본 바다 색깔이 어땠는지 꼭 들려줘."
-        }
+        { "speaker": "char", "text": "아까 너도 바다 좋아한다고 했잖아. 그래서 창밖을 계속 내다보고 있었어." },
+        { "speaker": "char", "text": "근데 여긴 아무리 눈을 씻고 찾아봐도 겹겹이 쌓인 산 능선뿐이네. 바다는 코빼기도 안 보여." },
+        { "speaker": "char", "text": "저 멀리 반짝이는 도시 불빛을 수평선 위 어선 불빛이라고 상상하면... 조금은 밤바다 같지 않아?" },
+        { "speaker": "char", "text": "나중에 여기서 나가게 되면, 진짜로 파도 소리 들리는 곳에 가보고 싶다." },
+        { "speaker": "char", "text": "그땐 사진 말고 네 눈으로 본 바다 색깔이 어땠는지 꼭 들려줘." }
       ],
       "hasVoice": true
     },
@@ -486,34 +234,17 @@
       "id": "casual_win_02_astro",
       "type": "casual",
       "spot": "window",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "과거에서 온 별빛",
       "bookSummary": "창밖의 은하수를 보며 수백 년 전의 빛이 지금 눈에 닿는 천문학 이야기를 들려주었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "와, 저기 하늘 봐! 도시 불빛이 바로 아래에 있는데도 은하수가 저렇게 선명하게 보여."
-        },
-        {
-          "speaker": "char",
-          "text": "원래 광공해 때문에 저렇게까지는 안 보일 텐데, 오늘 밤은 하늘이 특별히 선심을 쓴 걸까?"
-        },
-        {
-          "speaker": "char",
-          "text": "별빛은 수십, 수백 년 전에 출발한 과거의 빛이 지금 우리 눈에 도착하는 거래."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 저기 반짝이는 별 중에 몇 개는 이미 사라지고 없을지도 모르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "이미 끝난 이야기인데도 누군가 바라봐 주니까 계속 빛나는 것처럼 보이는 거... 좀 낭만적이면서도 쓸쓸하지."
-        }
+        { "speaker": "char", "text": "와, 저기 하늘 봐! 도시 불빛이 바로 아래에 있는데도 은하수가 저렇게 선명하게 보여." },
+        { "speaker": "char", "text": "원래 광공해 때문에 저렇게까지는 안 보일 텐데, 오늘 밤은 하늘이 특별히 선심을 쓴 걸까?" },
+        { "speaker": "char", "text": "별빛은 수십, 수백 년 전에 출발한 과거의 빛이 지금 우리 눈에 도착하는 거래." },
+        { "speaker": "char", "text": "어쩌면 저기 반짝이는 별 중에 몇 개는 이미 사라지고 없을지도 모르잖아." },
+        { "speaker": "char", "text": "이미 끝난 이야기인데도 누군가 바라봐 주니까 계속 빛나는 것처럼 보이는 거... 좀 낭만적이면서도 쓸쓸하지." }
       ],
       "hasVoice": true
     },
@@ -521,26 +252,15 @@
       "id": "casual_win_03_citylight",
       "type": "casual",
       "spot": "window",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "불 꺼진 창문들",
       "bookSummary": "산 아래 마을의 야경을 바라보며 깨어 있는 사람들의 밤에 대해 질문했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "저 아래 마을 불빛들, 가까이서 보면 다 누군가의 방 창문이겠지?"
-        },
-        {
-          "speaker": "char",
-          "text": "이 늦은 시간에 아직 불 켜둔 사람들은 뭘 하고 있을까? 야식을 먹으려나, 아니면 밤새 게임을 하려나?"
-        },
-        {
-          "speaker": "char",
-          "text": "넌 보통 이 시간대에 깨어 있으면 주로 뭘 하면서 보내?"
-        }
+        { "speaker": "char", "text": "저 아래 마을 불빛들, 가까이서 보면 다 누군가의 방 창문이겠지?" },
+        { "speaker": "char", "text": "이 늦은 시간에 아직 불 켜둔 사람들은 뭘 하고 있을까? 야식을 먹으려나, 아니면 밤새 게임을 하려나?" },
+        { "speaker": "char", "text": "넌 보통 이 시간대에 깨어 있으면 주로 뭘 하면서 보내?" }
       ],
       "choices": [
         {
@@ -551,48 +271,25 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "아, 그거 최고지! 밤에는 괜히 낮보다 생각이 깊어져서 혼자만의 시간이 더 소중해지잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "지금 이 순간도 저 아래 누군가가 우리 교실 불빛을 올려다보고 있을지 모르겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 우리 형광등이 켜져 있을 때 얘기지만!"
-        }
+        { "speaker": "char", "text": "아, 그거 최고지! 밤에는 괜히 낮보다 생각이 깊어져서 혼자만의 시간이 더 소중해지잖아." },
+        { "speaker": "char", "text": "지금 이 순간도 저 아래 누군가가 우리 교실 불빛을 올려다보고 있을지 모르겠네." },
+        { "speaker": "char", "text": "물론 우리 형광등이 켜져 있을 때 얘기지만!" }
       ]
     },
     {
       "id": "casual_win_04_skybox",
       "type": "casual",
       "spot": "window",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "너무 완벽한 밤하늘",
       "bookSummary": "유성우조차 멈춰 있는 듯한 창밖 풍경에 기묘한 의문을 던졌다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "잠깐, 저기 하늘 한가운데 별똥별이 떨어지고 있는 것 보이지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "근데 내가 아까부터 한참을 지켜봤는데... 저 별똥별이 떨어지질 않고 계속 그 자리에 멈춰 있어."
-        },
-        {
-          "speaker": "char",
-          "text": "구름도 안 흐르고, 산 안개도 그대로고. 마치 커다란 병풍을 창밖에 둘러둔 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 이 풍경이 진짜 바깥세상이라고 생각해?"
-        }
+        { "speaker": "char", "text": "잠깐, 저기 하늘 한가운데 별똥별이 떨어지고 있는 것 보이지 않아?" },
+        { "speaker": "char", "text": "근데 내가 아까부터 한참을 지켜봤는데... 저 별똥별이 떨어지질 않고 계속 그 자리에 멈춰 있어." },
+        { "speaker": "char", "text": "구름도 안 흐르고, 산 안개도 그대로고. 마치 커다란 병풍을 창밖에 둘러둔 것 같아." },
+        { "speaker": "char", "text": "넌 이 풍경이 진짜 바깥세상이라고 생각해?" }
       ],
       "choices": [
         {
@@ -603,44 +300,24 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "후훗, 어느 쪽이든 꽤 근사한 대답이네."
-        },
-        {
-          "speaker": "char",
-          "text": "진짜든 가짜든 지금 우리 눈앞에 펼쳐져 있다는 사실만큼은 변하지 않으니까, 즐기면 그만이지!"
-        }
+        { "speaker": "char", "text": "후훗, 어느 쪽이든 꽤 근사한 대답이네." },
+        { "speaker": "char", "text": "진짜든 가짜든 지금 우리 눈앞에 펼쳐져 있다는 사실만큼은 변하지 않으니까, 즐기면 그만이지!" }
       ]
     },
     {
       "id": "casual_chalk_01_study",
       "type": "casual",
       "spot": "chalkboard",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "깨끗한 칠판",
       "bookSummary": "글씨 한 줄 없는 칠판과 분필을 보며 학창 시절 수업 시간의 기억을 떠올렸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 칠판, 누가 엄청 깔끔하게 닦아놨네. 분필 가루 하나 없이 반짝반짝해."
-        },
-        {
-          "speaker": "char",
-          "text": "수업 시간에 칠판 가득 판서가 채워지는 걸 멍하니 보다가, 어느 순간 글씨가 암호처럼 보였던 적 없어?"
-        },
-        {
-          "speaker": "char",
-          "text": "특히 수학 시간! 분명 1교시 시작할 땐 숫자였는데, 정신 차려보면 알파벳이랑 그리스 문자가 춤을 추고 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 분필이 칠판에 톡톡 부딪히는 소리는 왠지 기분이 좋아서 졸면서도 계속 듣게 되더라."
-        }
+        { "speaker": "char", "text": "이 칠판, 누가 엄청 깔끔하게 닦아놨네. 분필 가루 하나 없이 반짝반짝해." },
+        { "speaker": "char", "text": "수업 시간에 칠판 가득 판서가 채워지는 걸 멍하니 보다가, 어느 순간 글씨가 암호처럼 보였던 적 없어?" },
+        { "speaker": "char", "text": "특히 수학 시간! 분명 1교시 시작할 땐 숫자였는데, 정신 차려보면 알파벳이랑 그리스 문자가 춤을 추고 있잖아." },
+        { "speaker": "char", "text": "그래도 분필이 칠판에 톡톡 부딪히는 소리는 왠지 기분이 좋아서 졸면서도 계속 듣게 되더라." }
       ],
       "hasVoice": true
     },
@@ -648,34 +325,17 @@
       "id": "casual_chalk_02_horror",
       "type": "casual",
       "spot": "chalkboard",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "칠판 위의 붉은 글씨",
       "bookSummary": "아무도 없는 밤에 칠판에 저절로 글씨가 쓰인다는 학교 괴담을 이야기했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "분필 받침대에 하얀 분필이랑 노란 분필만 놓여 있네. 다행이다, 빨간 분필은 없어서."
-        },
-        {
-          "speaker": "char",
-          "text": "밤 12시에 빈 교실 칠판에 빨간 분필로 이름이 적혀 있으면, 그 사람은 아침이 와도 교실을 못 나간다는 괴담 알지?"
-        },
-        {
-          "speaker": "char",
-          "text": "근데 가만 생각해 보면, 귀신이 굳이 분필을 집어 들고 칠판에 또박또박 글씨를 쓰는 모습은 좀 귀엽지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "글씨체도 신경 써서 바르게 쓰려다가 삐뚤어지면 지우개로 지우고 다시 쓸 것 같고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "어라, 지금 나 무서운 얘기하려던 건데 분위기가 다 깨져버렸네!"
-        }
+        { "speaker": "char", "text": "분필 받침대에 하얀 분필이랑 노란 분필만 놓여 있네. 다행이다, 빨간 분필은 없어서." },
+        { "speaker": "char", "text": "밤 12시에 빈 교실 칠판에 빨간 분필로 이름이 적혀 있으면, 그 사람은 아침이 와도 교실을 못 나간다는 괴담 알지?" },
+        { "speaker": "char", "text": "근데 가만 생각해 보면, 귀신이 굳이 분필을 집어 들고 칠판에 또박또박 글씨를 쓰는 모습은 좀 귀엽지 않아?" },
+        { "speaker": "char", "text": "글씨체도 신경 써서 바르게 쓰려다가 삐뚤어지면 지우개로 지우고 다시 쓸 것 같고 말이야." },
+        { "speaker": "char", "text": "어라, 지금 나 무서운 얘기하려던 건데 분위기가 다 깨져버렸네!" }
       ],
       "hasVoice": true
     },
@@ -683,26 +343,15 @@
       "id": "casual_chalk_03_astro",
       "type": "casual",
       "spot": "chalkboard",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "분필로 그린 별자리",
       "bookSummary": "칠판을 밤하늘 삼아 별자리를 그려보고 싶다며 별자리 이야기를 꺼냈다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어두운 초록색 칠판에 하얀 분필로 점만 콕콕 찍어놔도 꽤 그럴싸한 밤하늘이 될 것 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "옛날 사람들은 별 몇 개 이어 붙여놓고 전갈이니 사자니 온갖 신화를 다 만들어냈잖아. 상상력이 정말 대단해."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 네가 칠판에 새 별자리를 하나 그린다면, 어떤 모양을 붙이고 싶어?"
-        }
+        { "speaker": "char", "text": "어두운 초록색 칠판에 하얀 분필로 점만 콕콕 찍어놔도 꽤 그럴싸한 밤하늘이 될 것 같지 않아?" },
+        { "speaker": "char", "text": "옛날 사람들은 별 몇 개 이어 붙여놓고 전갈이니 사자니 온갖 신화를 다 만들어냈잖아. 상상력이 정말 대단해." },
+        { "speaker": "char", "text": "만약 네가 칠판에 새 별자리를 하나 그린다면, 어떤 모양을 붙이고 싶어?" }
       ],
       "choices": [
         {
@@ -713,40 +362,23 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "오, 센스 좋은데? 바로 천문학 교과서에 실려도 손색없겠어!"
-        },
-        {
-          "speaker": "char",
-          "text": "아쉽게도 지금은 칠판에 직접 그림을 그릴 수는 없지만, 머릿속으로 그 별자리는 확실히 기억해 둘게."
-        }
+        { "speaker": "char", "text": "오, 센스 좋은데? 바로 천문학 교과서에 실려도 손색없겠어!" },
+        { "speaker": "char", "text": "아쉽게도 지금은 칠판에 직접 그림을 그릴 수는 없지만, 머릿속으로 그 별자리는 확실히 기억해 둘게." }
       ]
     },
     {
       "id": "casual_chalk_04_teacher",
       "type": "casual",
       "spot": "chalkboard",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "일일 선생님",
       "bookSummary": "교탁 앞에서 선생님 흉내를 내며 어떤 수업을 듣고 싶은지 장난스레 물었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "에헴! 자, 학생 여러분, 조용히 하고 칠판 보세요!"
-        },
-        {
-          "speaker": "char",
-          "text": "교단 위에 서서 교실을 내려다보니까 기분이 되게 묘하다. 책상이 여섯 개뿐인데도 괜히 위엄이 생기는 느낌이야."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 오늘 밤 일일 선생님이 되어줄게. 특별 수업으로 뭘 배우고 싶어?"
-        }
+        { "speaker": "char", "text": "에헴! 자, 학생 여러분, 조용히 하고 칠판 보세요!" },
+        { "speaker": "char", "text": "교단 위에 서서 교실을 내려다보니까 기분이 되게 묘하다. 책상이 여섯 개뿐인데도 괜히 위엄이 생기는 느낌이야." },
+        { "speaker": "char", "text": "내가 오늘 밤 일일 선생님이 되어줄게. 특별 수업으로 뭘 배우고 싶어?" }
       ],
       "choices": [
         {
@@ -757,14 +389,8 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "음~ 그건 안타깝게도 오늘 진도 범위 밖입니다, 학생!"
-        },
-        {
-          "speaker": "char",
-          "text": "대신 출석 점수는 만점 줄게. 여기까지 꾸준히 걸어와서 말 걸어줬으니까 말이야."
-        }
+        { "speaker": "char", "text": "음~ 그건 안타깝게도 오늘 진도 범위 밖입니다, 학생!" },
+        { "speaker": "char", "text": "대신 출석 점수는 만점 줄게. 여기까지 꾸준히 걸어와서 말 걸어줬으니까 말이야." }
       ]
     },
     {
@@ -780,26 +406,11 @@
       "bookTitle": "심해 도감",
       "bookSummary": "책장에서 바다와 심해 생물에 관한 두꺼운 책을 발견하고 신나게 이야기를 꺼냈다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어! 여기 책장 구석에 바다에 관한 책이 꽂혀 있었네? 네가 바다 좋아한다고 해서 눈에 딱 띄었나 봐."
-        },
-        {
-          "speaker": "char",
-          "text": "그중에서도 빛이 전혀 닿지 않는 심해 생물 도감이 제일 흥미로워. 스스로 빛을 내는 물고기라니 너무 멋지잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "우주보다 깊은 바닷속에 대해 우리가 아는 게 훨씬 적대. 바로 같은 지구에 있는데도 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "우리도 어쩌면 저 어두운 심해처럼, 아주 조용하고 깊은 곳에 잠겨 있는 걸지도 모르겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 네가 이렇게 옆에 있으니까 무섭지는 않아!"
-        }
+        { "speaker": "char", "text": "어! 여기 책장 구석에 바다에 관한 책이 꽂혀 있었네? 네가 바다 좋아한다고 해서 눈에 딱 띄었나 봐." },
+        { "speaker": "char", "text": "그중에서도 빛이 전혀 닿지 않는 심해 생물 도감이 제일 흥미로워. 스스로 빛을 내는 물고기라니 너무 멋지잖아." },
+        { "speaker": "char", "text": "우주보다 깊은 바닷속에 대해 우리가 아는 게 훨씬 적대. 바로 같은 지구에 있는데도 말이야." },
+        { "speaker": "char", "text": "우리도 어쩌면 저 어두운 심해처럼, 아주 조용하고 깊은 곳에 잠겨 있는 걸지도 모르겠네." },
+        { "speaker": "char", "text": "그래도 네가 이렇게 옆에 있으니까 무섭지는 않아!" }
       ],
       "hasVoice": true
     },
@@ -807,34 +418,17 @@
       "id": "casual_book_02_game",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "루프물 공략집",
       "bookSummary": "반복되는 이야기와 모든 선택지를 회수하는 플레이어의 습성에 대해 재잘거렸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "책장에 꽂힌 책들을 쭉 보는데, 제목은 안 써 있는데도 왠지 다 게임 공략집이나 대본처럼 느껴져."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 게임할 때 모든 대사를 다 보고 도감을 100% 채워야 직성이 풀리는 타입이야?"
-        },
-        {
-          "speaker": "char",
-          "text": "루프물 주인공들은 똑같은 대사를 또 듣는 걸 지겨워하지만, 난 오히려 반가울 것 같거든."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 준비해 둔 말들을 누군가 빠짐없이 다 들어주려고 애쓴다는 뜻이잖아. 그거 되게 다정한 일 아니야?"
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 지금도 몰래 수첩 같은 걸 열어보면서 몇 개 남았나 세고 있는 건 아니지?"
-        }
+        { "speaker": "char", "text": "책장에 꽂힌 책들을 쭉 보는데, 제목은 안 써 있는데도 왠지 다 게임 공략집이나 대본처럼 느껴져." },
+        { "speaker": "char", "text": "넌 게임할 때 모든 대사를 다 보고 도감을 100% 채워야 직성이 풀리는 타입이야?" },
+        { "speaker": "char", "text": "루프물 주인공들은 똑같은 대사를 또 듣는 걸 지겨워하지만, 난 오히려 반가울 것 같거든." },
+        { "speaker": "char", "text": "내가 준비해 둔 말들을 누군가 빠짐없이 다 들어주려고 애쓴다는 뜻이잖아. 그거 되게 다정한 일 아니야?" },
+        { "speaker": "char", "text": "혹시 지금도 몰래 수첩 같은 걸 열어보면서 몇 개 남았나 세고 있는 건 아니지?" }
       ],
       "hasVoice": true
     },
@@ -842,26 +436,15 @@
       "id": "casual_book_03_horror",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "빈 페이지의 괴담집",
       "bookSummary": "겉표지뿐인 책들을 살펴보며 내용 없는 소품에 얽힌 으스스한 상상을 꺼냈다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 책장, 멀리서 볼 땐 알록달록 예쁘게 꽂혀 있는데 가까이서 꺼내 보려고 하면 안 빠져."
-        },
-        {
-          "speaker": "char",
-          "text": "마치 겉표지만 있고 속은 텅 비어 있는 모형 책들 같아. 아니면 열면 안 되는 금서들이라 본드로 붙여둔 걸까?"
-        },
-        {
-          "speaker": "char",
-          "text": "만약 이 중에서 딱 한 권만 억지로 떼어내서 펼쳐볼 수 있다면, 넌 열어볼 거야?"
-        }
+        { "speaker": "char", "text": "이 책장, 멀리서 볼 땐 알록달록 예쁘게 꽂혀 있는데 가까이서 꺼내 보려고 하면 안 빠져." },
+        { "speaker": "char", "text": "마치 겉표지만 있고 속은 텅 비어 있는 모형 책들 같아. 아니면 열면 안 되는 금서들이라 본드로 붙여둔 걸까?" },
+        { "speaker": "char", "text": "만약 이 중에서 딱 한 권만 억지로 떼어내서 펼쳐볼 수 있다면, 넌 열어볼 거야?" }
       ],
       "choices": [
         {
@@ -872,40 +455,23 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "아하하, 역시 그럴 줄 알았어!"
-        },
-        {
-          "speaker": "char",
-          "text": "근데 막상 펼쳐봤는데 거기에 지금 우리가 나눈 대화가 한 글자도 안 틀리고 적혀 있다면... 좀 소름 돋겠다, 그치?"
-        }
+        { "speaker": "char", "text": "아하하, 역시 그럴 줄 알았어!" },
+        { "speaker": "char", "text": "근데 막상 펼쳐봤는데 거기에 지금 우리가 나눈 대화가 한 글자도 안 틀리고 적혀 있다면... 좀 소름 돋겠다, 그치?" }
       ]
     },
     {
       "id": "casual_book_04_reading",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "책장 앞 수다",
       "bookSummary": "교실 뒤편 책장에서 좋아하는 장르와 독서 취향에 대해 이야기를 나누었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "교실 뒤편 책장은 언제 봐도 보물창고 같아. 전 학년 선배들이 두고 간 만화책이나 소설이 숨어 있을 것 같잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "난 두꺼운 전공 서적보다는 밤새 읽고 나서 여운이 오래 남는 추리 소설이나 판타지가 좋더라."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 책을 읽을 때 결말이 깔끔하게 닫히는 게 좋아, 아니면 여운이 남는 열린 결말이 좋아?"
-        }
+        { "speaker": "char", "text": "교실 뒤편 책장은 언제 봐도 보물창고 같아. 전 학년 선배들이 두고 간 만화책이나 소설이 숨어 있을 것 같잖아." },
+        { "speaker": "char", "text": "난 두꺼운 전공 서적보다는 밤새 읽고 나서 여운이 오래 남는 추리 소설이나 판타지가 좋더라." },
+        { "speaker": "char", "text": "넌 책을 읽을 때 결말이 깔끔하게 닫히는 게 좋아, 아니면 여운이 남는 열린 결말이 좋아?" }
       ],
       "choices": [
         {
@@ -916,56 +482,29 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "응, 그 느낌 뭔지 알 것 같아. 어떤 결말이든 읽고 나서 누군가랑 같이 떠들 수 있으면 그게 제일 재밌지."
-        },
-        {
-          "speaker": "char",
-          "text": "우리 이야기도 나중에 어떤 결말을 맞게 될지 슬슬 기대되네!"
-        }
+        { "speaker": "char", "text": "응, 그 느낌 뭔지 알 것 같아. 어떤 결말이든 읽고 나서 누군가랑 같이 떠들 수 있으면 그게 제일 재밌지." },
+        { "speaker": "char", "text": "우리 이야기도 나중에 어떤 결말을 맞게 될지 슬슬 기대되네!" }
       ]
     },
     {
       "id": "casual_clue_lectern_start",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
-      "excludes": [
-        "QUEST_CLUE_LECTERN"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
+      "excludes": ["QUEST_CLUE_LECTERN"],
       "repeatable": true,
       "lines": [
-        {
-          "speaker": "char",
-          "text": "잠깐, 방금 문득 엄청난 게 생각났어!"
-        },
-        {
-          "speaker": "char",
-          "text": "보통 교탁 안쪽 선반에 당직 선생님 일지나 예비 열쇠를 두곤 하잖아?"
-        },
-        {
-          "speaker": "char",
-          "text": "거기 보면 오늘 누가 마지막으로 문을 잠갔는지 적혀 있을지도 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 여기서 망볼 테니까, 교탁 안쪽 한 번만 뒤져봐 줄래?"
-        }
+        { "speaker": "char", "text": "잠깐, 방금 문득 엄청난 게 생각났어!" },
+        { "speaker": "char", "text": "보통 교탁 안쪽 선반에 당직 선생님 일지나 예비 열쇠를 두곤 하잖아?" },
+        { "speaker": "char", "text": "거기 보면 오늘 누가 마지막으로 문을 잠갔는지 적혀 있을지도 몰라." },
+        { "speaker": "char", "text": "내가 여기서 망볼 테니까, 교탁 안쪽 한 번만 뒤져봐 줄래?" }
       ],
       "choices": [
         {
           "text": "알겠어, 교탁을 확인해 볼게.",
-          "grants": [
-            "QUEST_CLUE_LECTERN"
-          ],
+          "grants": ["QUEST_CLUE_LECTERN"],
           "reply": [
-            {
-              "speaker": "char",
-              "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!"
-            }
+            { "speaker": "char", "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!" }
           ]
         }
       ]
@@ -974,60 +513,32 @@
       "id": "casual_clue_lectern_end",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "CLUE_LECTERN_CHECKED"
-      ],
-      "excludes": [
-        "CLUE_LECTERN_FAIL"
-      ],
+      "requires": ["CLUE_LECTERN_CHECKED"],
+      "excludes": ["CLUE_LECTERN_FAIL"],
       "priority": true,
       "repeatable": true,
       "bookTitle": "빈 출석부의 단서",
       "bookSummary": "혹시나 싶어 교탁 안쪽을 뒤져보았지만 예비 열쇠도 당직 일지도 찾을 수 없었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어땠어? 교탁 안에 열쇠나 일지 같은 거 있었어?"
-        },
-        {
-          "speaker": "char",
-          "text": "빈 출석부랑 분필 지우개뿐이었다고? 에이, 헛다리 짚었네."
-        },
-        {
-          "speaker": "char",
-          "text": "아쉽긴 하지만 뭐 어때! 덕분에 교실 구경 한 번 더 했잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "다음엔 또 어디가 수상해 보이나 천천히 둘러보자고."
-        }
+        { "speaker": "char", "text": "어땠어? 교탁 안에 열쇠나 일지 같은 거 있었어?" },
+        { "speaker": "char", "text": "빈 출석부랑 분필 지우개뿐이었다고? 에이, 헛다리 짚었네." },
+        { "speaker": "char", "text": "아쉽긴 하지만 뭐 어때! 덕분에 교실 구경 한 번 더 했잖아." },
+        { "speaker": "char", "text": "다음엔 또 어디가 수상해 보이나 천천히 둘러보자고." }
       ],
-      "grants": [
-        "CLUE_LECTERN_FAIL"
-      ],
+      "grants": ["CLUE_LECTERN_FAIL"],
       "hasVoice": true
     },
     {
       "id": "casual_clue_lectern_wait",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "QUEST_CLUE_LECTERN"
-      ],
-      "excludes": [
-        "CLUE_LECTERN_CHECKED"
-      ],
+      "requires": ["QUEST_CLUE_LECTERN"],
+      "excludes": ["CLUE_LECTERN_CHECKED"],
       "priority": true,
       "repeatable": true,
       "lines": [
-        {
-          "speaker": "char",
-          "text": "빨리! 확인하고 와 줘!"
-        },
-        {
-          "speaker": "char",
-          "text": "잘 하면 나갈 수 있을지도 모르잖아?"
-        }
+        { "speaker": "char", "text": "빨리! 확인하고 와 줘!" },
+        { "speaker": "char", "text": "잘 하면 나갈 수 있을지도 모르잖아?" }
       ],
       "hasVoice": true
     },
@@ -1035,74 +546,27 @@
       "id": "casual_frame_01_painting",
       "type": "casual",
       "spot": "frame",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "네모난 태양의 풍경",
       "bookSummary": "교실 뒤에 걸린 단순한 그림이 사실 미술 교사인 담임의 작품이었다는 이야기를 들었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "잠깐 이 액자 좀 가까이서 봐 봐. 보면 볼수록 묘한 매력이 있지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "파란 사각형에 초록 사각형, 그리고 구석에 떠 있는 노란 네모 하나가 전부야."
-        },
-        {
-          "speaker": "char",
-          "text": "사실 이거 우리 반 담임 선생님이 직접 그리신 그림이잖아. 미술 선생님이시니까."
-        },
-        {
-          "speaker": "char",
-          "text": "학기 초에 우리 교실에 걸어두려고 새로 그려왔다면서 엄청 뿌듯해하셨거든."
-        },
-        {
-          "speaker": "char",
-          "text": "그날 애들 반응 기억나? 다들 멍하니 보다가 '이게 뭐예요?' 하고 난리가 났었지."
-        },
-        {
-          "speaker": "char",
-          "text": "진짜로 네모 세 개 합쳐놓고 풍경화라고 우기시니까 다들 장난인 줄 알았잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 선생님은 팔짱 딱 끼시고는 진지하게 철학적인 설교를 시작하셨지."
-        },
-        {
-          "speaker": "char",
-          "text": "세계가 굳이 복잡할 필요는 없다, 본질만 남기면 그게 가장 완벽한 풍경이다, 이러면서."
-        },
-        {
-          "speaker": "char",
-          "text": "들으면서 왠지 모르게 고개가 끄덕여지다가도, 다시 보면 그냥 도형 연습 같단 말이지."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔은 무슨 게임 만들다가 임시로 넣어둔 기본 에셋 사물처럼 보이기도 해."
-        },
-        {
-          "speaker": "char",
-          "text": "개발자가 나중에 고화질 그림으로 바꿔 넣으려고 일단 색칠만 해둔 그런 느낌?"
-        },
-        {
-          "speaker": "char",
-          "text": "하하, 미안해! 선생님이 들으시면 점수 깎겠다고 화내시겠다."
-        },
-        {
-          "speaker": "char",
-          "text": "그나저나 여기 갇혀 있으니까 감상할 수 있는 예술 작품이라곤 이거 하나뿐이네."
-        },
-        {
-          "speaker": "char",
-          "text": "분명 볼 때마다 마음이 차분해지긴 하는데, 솔직히 조금 너무 단순해서 아쉽긴 해."
-        },
-        {
-          "speaker": "char",
-          "text": "다음엔 구름 한 조각이라도 살짝 그려 넣어 주시면 좋겠는데 말이지."
-        }
+        { "speaker": "char", "text": "잠깐 이 액자 좀 가까이서 봐 봐. 보면 볼수록 묘한 매력이 있지 않아?" },
+        { "speaker": "char", "text": "파란 사각형에 초록 사각형, 그리고 구석에 떠 있는 노란 네모 하나가 전부야." },
+        { "speaker": "char", "text": "사실 이거 우리 반 담임 선생님이 직접 그리신 그림이잖아. 미술 선생님이시니까." },
+        { "speaker": "char", "text": "학기 초에 우리 교실에 걸어두려고 새로 그려왔다면서 엄청 뿌듯해하셨거든." },
+        { "speaker": "char", "text": "그날 애들 반응 기억나? 다들 멍하니 보다가 '이게 뭐예요?' 하고 난리가 났었지." },
+        { "speaker": "char", "text": "진짜로 네모 세 개 합쳐놓고 풍경화라고 우기시니까 다들 장난인 줄 알았잖아." },
+        { "speaker": "char", "text": "근데 선생님은 팔짱 딱 끼시고는 진지하게 철학적인 설교를 시작하셨지." },
+        { "speaker": "char", "text": "세계가 굳이 복잡할 필요는 없다, 본질만 남기면 그게 가장 완벽한 풍경이다, 이러면서." },
+        { "speaker": "char", "text": "들으면서 왠지 모르게 고개가 끄덕여지다가도, 다시 보면 그냥 도형 연습 같단 말이지." },
+        { "speaker": "char", "text": "가끔은 무슨 게임 만들다가 임시로 넣어둔 기본 에셋 사물처럼 보이기도 해." },
+        { "speaker": "char", "text": "개발자가 나중에 고화질 그림으로 바꿔 넣으려고 일단 색칠만 해둔 그런 느낌?" },
+        { "speaker": "char", "text": "하하, 미안해! 선생님이 들으시면 점수 깎겠다고 화내시겠다." },
+        { "speaker": "char", "text": "그나저나 여기 갇혀 있으니까 감상할 수 있는 예술 작품이라곤 이거 하나뿐이네." },
+        { "speaker": "char", "text": "분명 볼 때마다 마음이 차분해지긴 하는데, 솔직히 조금 너무 단순해서 아쉽긴 해." },
+        { "speaker": "char", "text": "다음엔 구름 한 조각이라도 살짝 그려 넣어 주시면 좋겠는데 말이지." }
       ],
       "hasVoice": true
     },
@@ -1110,30 +574,16 @@
       "id": "casual_frame_02_belle_epoque",
       "type": "casual",
       "spot": "frame",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "아름다운 시대의 끝",
       "bookSummary": "미술 시간에 보았던 다큐멘터리를 떠올리며 벨 에포크 이후 근대미술의 흐름을 함께 이야기했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 단순한 그림을 보고 있으니까, 옛날에 미술 시간에 봤던 다큐멘터리 기억이 나네."
-        },
-        {
-          "speaker": "char",
-          "text": "선생님이 수업하기 귀찮으셨는지 벨 에포크 이후 근대미술 다큐를 틀어주셨잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그때 커튼 싹 치고 불 끄니까 교실이 딱 지금처럼 어두워져서 엄청 졸렸는데."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 그때 그 다큐멘터리 끝까지 제대로 봤었어?"
-        }
+        { "speaker": "char", "text": "이 단순한 그림을 보고 있으니까, 옛날에 미술 시간에 봤던 다큐멘터리 기억이 나네." },
+        { "speaker": "char", "text": "선생님이 수업하기 귀찮으셨는지 벨 에포크 이후 근대미술 다큐를 틀어주셨잖아." },
+        { "speaker": "char", "text": "그때 커튼 싹 치고 불 끄니까 교실이 딱 지금처럼 어두워져서 엄청 졸렸는데." },
+        { "speaker": "char", "text": "넌 그때 그 다큐멘터리 끝까지 제대로 봤었어?" }
       ],
       "choices": [
         {
@@ -1144,164 +594,54 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "아하하, 어쩐지! 뭐, 그때 반에서 끝까지 눈 뜨고 있던 사람이 거의 없긴 했지."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 나름 재밌는 내용이 많았어. 이 액자 보면서 잠깐 복습이나 해볼까?"
-        },
-        {
-          "speaker": "char",
-          "text": "벨 에포크는 프랑스 말로 '아름다운 시절'이라는 뜻이래. 19세기 말에서 20세기 초 유럽 얘기야."
-        },
-        {
-          "speaker": "char",
-          "text": "그땐 과학도 발전하고 전기도 들어오고, 다들 세상이 계속 좋아지기만 할 줄 알았대."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 그림들도 반짝반짝하고 화려했지. 인상주의 화가들이 빛이랑 낭만을 잔뜩 담아냈거든."
-        },
-        {
-          "speaker": "char",
-          "text": "카페에서 사람들 웃고 떠드는 모습이나 꽃밭 같은 걸 아주 예쁘게 그려냈잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 그 아름다운 시절이 제1차 세계대전이 터지면서 완전히 박살 나버린 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "기계랑 과학이 인류를 행복하게 해줄 줄 알았는데, 오히려 끔찍한 무기가 되어버렸으니까."
-        },
-        {
-          "speaker": "char",
-          "text": "그 충격 때문에 화가들이 더 이상 눈에 보이는 그대로 예쁘게 그리는 걸 거부하기 시작했대."
-        },
-        {
-          "speaker": "char",
-          "text": "세상이 이렇게 엉망진창이고 말이 안 되는데, 그림만 얌전하게 그릴 수는 없다는 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 야수파처럼 원색을 막 칠하거나, 입체파처럼 대상을 조각조각 쪼개버렸잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "다다이즘은 아예 기존의 예술 규칙 자체를 비웃으면서 소변기까지 전시장에 올려놨고!"
-        },
-        {
-          "speaker": "char",
-          "text": "그러다 보니까 점점 현실의 형태를 다 지워버린 추상미술까지 나오게 된 거래."
-        },
-        {
-          "speaker": "char",
-          "text": "몬드리안이 직선이랑 삼원색 네모만으로 그림을 그렸던 것도 다 그런 흐름이었고."
-        },
-        {
-          "speaker": "char",
-          "text": "말레비치는 아예 텅 빈 캔버스에 검은 사각형 하나만 띡 그려놓고 걸어뒀대."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 더 이상 그릴 게 없어서 가장 단순한 도형까지 밀고 나간 걸지도 모르지."
-        },
-        {
-          "speaker": "char",
-          "text": "반대로 초현실주의 화가들은 꿈이나 무의식 같은 낯선 세계로 도망치듯 빠져들었잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "시계가 흐물흐물 녹아내리고, 현실에선 절대 있을 수 없는 풍경들을 그려대면서."
-        },
-        {
-          "speaker": "char",
-          "text": "다큐멘터리 마지막에 내레이터가 했던 말이 아직도 기억에 남아."
-        },
-        {
-          "speaker": "char",
-          "text": "근대미술은 '아름다움'을 찾는 여정이 아니라 '질문'을 던지는 반항의 시작이었다고."
-        },
-        {
-          "speaker": "char",
-          "text": "다시 이 액자를 보니까, 우리 담임 선생님 그림도 왠지 거창한 선언처럼 보이지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "전쟁은 안 났지만 복잡한 세상 다 걷어치우고 파랑, 초록, 노랑만 남겨버린 느낌!"
-        },
-        {
-          "speaker": "char",
-          "text": "물론 난 지금도 미술관 가면 어려운 추상화보다 예쁜 풍경화 앞에서 더 오래 서 있긴 해."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 왜 사람들이 단순한 네모 하나에 열광했는지 조금은 이해가 되더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "어때, 이 정도면 나 꽤 성실한 학생이지? 다큐 내용 거의 다 외웠잖아!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 뿌듯하다는 듯이 액자를 한 번 툭 건드리고는 생긋 웃어 보였다."
-        }
+        { "speaker": "char", "text": "아하하, 어쩐지! 뭐, 그때 반에서 끝까지 눈 뜨고 있던 사람이 거의 없긴 했지." },
+        { "speaker": "char", "text": "그래도 나름 재밌는 내용이 많았어. 이 액자 보면서 잠깐 복습이나 해볼까?" },
+        { "speaker": "char", "text": "벨 에포크는 프랑스 말로 '아름다운 시절'이라는 뜻이래. 19세기 말에서 20세기 초 유럽 얘기야." },
+        { "speaker": "char", "text": "그땐 과학도 발전하고 전기도 들어오고, 다들 세상이 계속 좋아지기만 할 줄 알았대." },
+        { "speaker": "char", "text": "그래서 그림들도 반짝반짝하고 화려했지. 인상주의 화가들이 빛이랑 낭만을 잔뜩 담아냈거든." },
+        { "speaker": "char", "text": "카페에서 사람들 웃고 떠드는 모습이나 꽃밭 같은 걸 아주 예쁘게 그려냈잖아." },
+        { "speaker": "char", "text": "근데 그 아름다운 시절이 제1차 세계대전이 터지면서 완전히 박살 나버린 거야." },
+        { "speaker": "char", "text": "기계랑 과학이 인류를 행복하게 해줄 줄 알았는데, 오히려 끔찍한 무기가 되어버렸으니까." },
+        { "speaker": "char", "text": "그 충격 때문에 화가들이 더 이상 눈에 보이는 그대로 예쁘게 그리는 걸 거부하기 시작했대." },
+        { "speaker": "char", "text": "세상이 이렇게 엉망진창이고 말이 안 되는데, 그림만 얌전하게 그릴 수는 없다는 거지." },
+        { "speaker": "char", "text": "그래서 야수파처럼 원색을 막 칠하거나, 입체파처럼 대상을 조각조각 쪼개버렸잖아." },
+        { "speaker": "char", "text": "다다이즘은 아예 기존의 예술 규칙 자체를 비웃으면서 소변기까지 전시장에 올려놨고!" },
+        { "speaker": "char", "text": "그러다 보니까 점점 현실의 형태를 다 지워버린 추상미술까지 나오게 된 거래." },
+        { "speaker": "char", "text": "몬드리안이 직선이랑 삼원색 네모만으로 그림을 그렸던 것도 다 그런 흐름이었고." },
+        { "speaker": "char", "text": "말레비치는 아예 텅 빈 캔버스에 검은 사각형 하나만 띡 그려놓고 걸어뒀대." },
+        { "speaker": "char", "text": "어쩌면 더 이상 그릴 게 없어서 가장 단순한 도형까지 밀고 나간 걸지도 모르지." },
+        { "speaker": "char", "text": "반대로 초현실주의 화가들은 꿈이나 무의식 같은 낯선 세계로 도망치듯 빠져들었잖아." },
+        { "speaker": "char", "text": "시계가 흐물흐물 녹아내리고, 현실에선 절대 있을 수 없는 풍경들을 그려대면서." },
+        { "speaker": "char", "text": "다큐멘터리 마지막에 내레이터가 했던 말이 아직도 기억에 남아." },
+        { "speaker": "char", "text": "근대미술은 '아름다움'을 찾는 여정이 아니라 '질문'을 던지는 반항의 시작이었다고." },
+        { "speaker": "char", "text": "다시 이 액자를 보니까, 우리 담임 선생님 그림도 왠지 거창한 선언처럼 보이지 않아?" },
+        { "speaker": "char", "text": "전쟁은 안 났지만 복잡한 세상 다 걷어치우고 파랑, 초록, 노랑만 남겨버린 느낌!" },
+        { "speaker": "char", "text": "물론 난 지금도 미술관 가면 어려운 추상화보다 예쁜 풍경화 앞에서 더 오래 서 있긴 해." },
+        { "speaker": "char", "text": "그래도 왜 사람들이 단순한 네모 하나에 열광했는지 조금은 이해가 되더라고." },
+        { "speaker": "char", "text": "어때, 이 정도면 나 꽤 성실한 학생이지? 다큐 내용 거의 다 외웠잖아!" },
+        { "speaker": "narration", "text": "그녀는 뿌듯하다는 듯이 액자를 한 번 툭 건드리고는 생긋 웃어 보였다." }
       ]
     },
     {
       "id": "casual_frame_03_view",
       "type": "casual",
       "spot": "frame",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "맨 뒷줄의 시선",
       "bookSummary": "액자 앞에 서면 교실 전체가 한눈에 들어오며, 수업 시간에 졸다 벌서던 기억을 떠올렸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 액자 앞자리, 생각보다 전망이 꽤 괜찮다니까? 교실 전체가 한눈에 다 들어와."
-        },
-        {
-          "speaker": "char",
-          "text": "파란 책상 여섯 개가 나란히 서 있고, 저 앞에 칠판이랑 교탁까지 깔끔하게 보이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "오른쪽엔 창문 세 개, 왼쪽엔 잠긴 교실 문. 이렇게 보니까 진짜 아담한 무대 같네."
-        },
-        {
-          "speaker": "char",
-          "text": "그러고 보니 예전에 수업 시간에 졸면 선생님들이 꼭 여기 뒤에 서 있으라고 시켰잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "기억나? 뒤로 나가서 손 들고 서 있는 대신, 그냥 여기 벽에 기대지 말고 서 있으라고."
-        },
-        {
-          "speaker": "char",
-          "text": "여기 서 있으면 애들 뒷통수가 다 보여서 누가 몰래 자는지, 누가 딴짓하는지 금방 알았어."
-        },
-        {
-          "speaker": "char",
-          "text": "선생님한테는 다 보인다는 말이 그냥 겁주는 게 아니었던 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔은 이 자리에 서서 교실 구경하는 게 앉아서 수업 듣는 것보다 더 재밌었던 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 지금은 졸아도 혼낼 선생님이 없으니까, 굳이 벌설 필요는 없겠지만!"
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 이따가 다리 아프면 잠깐 네 책상에 가서 앉아 쉬어도 되지?"
-        }
+        { "speaker": "char", "text": "이 액자 앞자리, 생각보다 전망이 꽤 괜찮다니까? 교실 전체가 한눈에 다 들어와." },
+        { "speaker": "char", "text": "파란 책상 여섯 개가 나란히 서 있고, 저 앞에 칠판이랑 교탁까지 깔끔하게 보이잖아." },
+        { "speaker": "char", "text": "오른쪽엔 창문 세 개, 왼쪽엔 잠긴 교실 문. 이렇게 보니까 진짜 아담한 무대 같네." },
+        { "speaker": "char", "text": "그러고 보니 예전에 수업 시간에 졸면 선생님들이 꼭 여기 뒤에 서 있으라고 시켰잖아." },
+        { "speaker": "char", "text": "기억나? 뒤로 나가서 손 들고 서 있는 대신, 그냥 여기 벽에 기대지 말고 서 있으라고." },
+        { "speaker": "char", "text": "여기 서 있으면 애들 뒷통수가 다 보여서 누가 몰래 자는지, 누가 딴짓하는지 금방 알았어." },
+        { "speaker": "char", "text": "선생님한테는 다 보인다는 말이 그냥 겁주는 게 아니었던 거지." },
+        { "speaker": "char", "text": "가끔은 이 자리에 서서 교실 구경하는 게 앉아서 수업 듣는 것보다 더 재밌었던 것 같아." },
+        { "speaker": "char", "text": "물론 지금은 졸아도 혼낼 선생님이 없으니까, 굳이 벌설 필요는 없겠지만!" },
+        { "speaker": "char", "text": "그래도 이따가 다리 아프면 잠깐 네 책상에 가서 앉아 쉬어도 되지?" }
       ],
       "hasVoice": true
     },
@@ -1309,74 +649,27 @@
       "id": "casual_book_05_boring",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "먼지 쌓인 공용서재",
       "bookSummary": "교내문집과 낡은 문제집뿐인 교실 책장을 훑어보며 평소엔 잘 안 보던 이유를 털어놓았다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "있잖아, 사실 난 평소에 이 교실 공용서재 쪽은 거의 쳐다도 안 봤거든."
-        },
-        {
-          "speaker": "char",
-          "text": "기대하고 뽑아보면 죄다 재미없는 책들만 가득 꽂혀 있으니까 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "맨 윗칸부터 봐도 몇 년 전 선배들이 남기고 간 두꺼운 교내문집 같은 것뿐이지."
-        },
-        {
-          "speaker": "char",
-          "text": "열어보면 오글거리는 시랑 똑같은 진로 고민 글만 빼곡하잖아. 솔직히 좀 지루해."
-        },
-        {
-          "speaker": "char",
-          "text": "그 옆에는 앞부분 세 페이지만 풀려 있고 뒤는 새하얀 옛날 문제집들!"
-        },
-        {
-          "speaker": "char",
-          "text": "다들 풀다 포기한 걸 버리기 아까워서 여기다 슬쩍 기증하고 간 티가 팍팍 나."
-        },
-        {
-          "speaker": "char",
-          "text": "게다가 교육 과정도 바뀐 지 오래돼서 지금 보면 아무 쓸모도 없는 참고서도 많아."
-        },
-        {
-          "speaker": "char",
-          "text": "누렇게 바랜 위인전이나 출판 연도가 우리 태어나기 전인 백과사전도 있더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "그런 책들은 괜히 손대면 낡은 종이 냄새랑 먼지부터 확 올라오잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 쉬는 시간엔 그냥 창밖 보거나 엎드려 자는 게 훨씬 낫다고 생각했지."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 막상 이렇게 밤에 갈 데가 없으니까 괜히 한 권씩 기웃거리게 되네."
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 알아? 저런 낡은 책 사이에 누가 실수로 만 원짜리라도 끼워놨을지!"
-        },
-        {
-          "speaker": "char",
-          "text": "아, 만약 찾으면 내 거다? 먼저 발견하는 사람이 임자니까."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 그 전에 이 책장에 진짜 숨겨진 게 있는지부터가 의문이지만 말이야."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 지루하다는 듯 한숨을 내쉬면서도 눈은 꼼꼼하게 책장 칸칸을 훑었다."
-        }
+        { "speaker": "char", "text": "있잖아, 사실 난 평소에 이 교실 공용서재 쪽은 거의 쳐다도 안 봤거든." },
+        { "speaker": "char", "text": "기대하고 뽑아보면 죄다 재미없는 책들만 가득 꽂혀 있으니까 말이야." },
+        { "speaker": "char", "text": "맨 윗칸부터 봐도 몇 년 전 선배들이 남기고 간 두꺼운 교내문집 같은 것뿐이지." },
+        { "speaker": "char", "text": "열어보면 오글거리는 시랑 똑같은 진로 고민 글만 빼곡하잖아. 솔직히 좀 지루해." },
+        { "speaker": "char", "text": "그 옆에는 앞부분 세 페이지만 풀려 있고 뒤는 새하얀 옛날 문제집들!" },
+        { "speaker": "char", "text": "다들 풀다 포기한 걸 버리기 아까워서 여기다 슬쩍 기증하고 간 티가 팍팍 나." },
+        { "speaker": "char", "text": "게다가 교육 과정도 바뀐 지 오래돼서 지금 보면 아무 쓸모도 없는 참고서도 많아." },
+        { "speaker": "char", "text": "누렇게 바랜 위인전이나 출판 연도가 우리 태어나기 전인 백과사전도 있더라고." },
+        { "speaker": "char", "text": "그런 책들은 괜히 손대면 낡은 종이 냄새랑 먼지부터 확 올라오잖아." },
+        { "speaker": "char", "text": "그래서 쉬는 시간엔 그냥 창밖 보거나 엎드려 자는 게 훨씬 낫다고 생각했지." },
+        { "speaker": "char", "text": "그래도 막상 이렇게 밤에 갈 데가 없으니까 괜히 한 권씩 기웃거리게 되네." },
+        { "speaker": "char", "text": "혹시 알아? 저런 낡은 책 사이에 누가 실수로 만 원짜리라도 끼워놨을지!" },
+        { "speaker": "char", "text": "아, 만약 찾으면 내 거다? 먼저 발견하는 사람이 임자니까." },
+        { "speaker": "char", "text": "뭐, 그 전에 이 책장에 진짜 숨겨진 게 있는지부터가 의문이지만 말이야." },
+        { "speaker": "narration", "text": "그녀는 지루하다는 듯 한숨을 내쉬면서도 눈은 꼼꼼하게 책장 칸칸을 훑었다." }
       ],
       "hasVoice": true
     },
@@ -1384,74 +677,27 @@
       "id": "casual_book_06_manga",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "사라진 비밀 만화책",
       "bookSummary": "예전에 몰래 꽂아두었던 만화책이 감쪽같이 사라진 것을 발견하고 투덜거렸다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어라? 잠깐만, 이상한데... 여기 분명히 있어야 할 게 없는데?"
-        },
-        {
-          "speaker": "char",
-          "text": "내가 저번 주에 집에서 가져온 만화책 한 권을 여기 몰래 꽂아뒀거든."
-        },
-        {
-          "speaker": "char",
-          "text": "들킬까 봐 굳이 색깔 비슷한 두꺼운 책들 사이에 쏙 끼워 숨겨놨단 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "표지도 딱 티 안 나게 안쪽으로 뒤집어서 꽂아둔 완벽한 위장이었는데!"
-        },
-        {
-          "speaker": "char",
-          "text": "위에서 두 번째 칸 오른쪽쯤이었나? 아니, 세 번째 칸 구석이었나?"
-        },
-        {
-          "speaker": "char",
-          "text": "아무리 눈을 씻고 찾아봐도 안 보이네. 누가 몰래 꺼내 갔나 봐!"
-        },
-        {
-          "speaker": "char",
-          "text": "으으, 범인은 분명히 우리 반 애들 중에 한 명 아니면 선생님일 텐데."
-        },
-        {
-          "speaker": "char",
-          "text": "선생님한테 압수당한 거라면 벌써 교무실로 불려 갔을 테니까 그건 아닌 것 같고..."
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 너, 내가 안 볼 때 저거 슬쩍 빼서 먼저 읽어본 거 아니지?"
-        },
-        {
-          "speaker": "char",
-          "text": "하긴, 너한테 읽히기엔 꽤 취향 타는 전개라서 절대 안 좋아했을 것 같긴 해."
-        },
-        {
-          "speaker": "char",
-          "text": "딱 다음 권이 궁금해지는 하이라이트에서 끝난 거라 엄청 아쉽네."
-        },
-        {
-          "speaker": "char",
-          "text": "이럴 줄 알았으면 귀찮아도 가방 속에 꼭 넣어 다닐 걸 그랬어."
-        },
-        {
-          "speaker": "char",
-          "text": "아니면, 이 교실이 세팅되면서 잡동사니는 다 치워져 버린 걸지도 모르겠고."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 나중에 여기서 나가게 되면 내 만화책 행방부터 꼭 찾아낼 거야!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 빈틈을 한참 노려보다가 못내 아쉬운 듯 볼을 살짝 부풀렸다."
-        }
+        { "speaker": "char", "text": "어라? 잠깐만, 이상한데... 여기 분명히 있어야 할 게 없는데?" },
+        { "speaker": "char", "text": "내가 저번 주에 집에서 가져온 만화책 한 권을 여기 몰래 꽂아뒀거든." },
+        { "speaker": "char", "text": "들킬까 봐 굳이 색깔 비슷한 두꺼운 책들 사이에 쏙 끼워 숨겨놨단 말이야." },
+        { "speaker": "char", "text": "표지도 딱 티 안 나게 안쪽으로 뒤집어서 꽂아둔 완벽한 위장이었는데!" },
+        { "speaker": "char", "text": "위에서 두 번째 칸 오른쪽쯤이었나? 아니, 세 번째 칸 구석이었나?" },
+        { "speaker": "char", "text": "아무리 눈을 씻고 찾아봐도 안 보이네. 누가 몰래 꺼내 갔나 봐!" },
+        { "speaker": "char", "text": "으으, 범인은 분명히 우리 반 애들 중에 한 명 아니면 선생님일 텐데." },
+        { "speaker": "char", "text": "선생님한테 압수당한 거라면 벌써 교무실로 불려 갔을 테니까 그건 아닌 것 같고..." },
+        { "speaker": "char", "text": "혹시 너, 내가 안 볼 때 저거 슬쩍 빼서 먼저 읽어본 거 아니지?" },
+        { "speaker": "char", "text": "하긴, 너한테 읽히기엔 꽤 취향 타는 전개라서 절대 안 좋아했을 것 같긴 해." },
+        { "speaker": "char", "text": "딱 다음 권이 궁금해지는 하이라이트에서 끝난 거라 엄청 아쉽네." },
+        { "speaker": "char", "text": "이럴 줄 알았으면 귀찮아도 가방 속에 꼭 넣어 다닐 걸 그랬어." },
+        { "speaker": "char", "text": "아니면, 이 교실이 세팅되면서 잡동사니는 다 치워져 버린 걸지도 모르겠고." },
+        { "speaker": "char", "text": "만약 나중에 여기서 나가게 되면 내 만화책 행방부터 꼭 찾아낼 거야!" },
+        { "speaker": "narration", "text": "그녀는 빈틈을 한참 노려보다가 못내 아쉬운 듯 볼을 살짝 부풀렸다." }
       ],
       "hasVoice": true
     },
@@ -1459,74 +705,27 @@
       "id": "casual_book_07_deepsea_fish",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "기묘한 심해어 도감",
       "bookSummary": "재밌는 책을 찾다 우연히 심해어 그림책을 발견하고 기괴하고 신기한 물고기 이야기를 나눴다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "혹시 재밌는 거라도 숨어 있나 뒤적거리다가, 의외의 책을 하나 찾았어."
-        },
-        {
-          "speaker": "char",
-          "text": "세상에, 온통 심해어 사진이랑 그림만 잔뜩 실린 얇은 책이야!"
-        },
-        {
-          "speaker": "char",
-          "text": "생각해 보면 심해어들은 진짜 딴 세상 외계 생명체처럼 생겼지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "이마에 반짝이는 초롱 달고 다니는 초롱아귀는 이제 거의 유명 인사고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "몸이 젤리처럼 흐물흐물해서 슬픈 아저씨 얼굴처럼 보이는 블롭피쉬도 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 머리가 투명해서 두개골 안쪽이랑 눈알이 훤히 다 비치는 물고기도 있대."
-        },
-        {
-          "speaker": "char",
-          "text": "빛이 아예 없는 캄캄한 곳에서 살다 보니까 굳이 예쁘게 생길 필요가 없는 거겠지."
-        },
-        {
-          "speaker": "char",
-          "text": "어떻게든 먹이만 잘 붙잡고, 수압만 견딜 수 있으면 그게 최고인 셈이니까."
-        },
-        {
-          "speaker": "char",
-          "text": "어떤 심해어는 한 번 먹이를 놓치면 다음엔 언제 만날지 몰라서 입이 엄청 크게 벌어진대."
-        },
-        {
-          "speaker": "char",
-          "text": "자기 몸보다 큰 것도 턱을 쫙 벌려서 통째로 삼킨다니... 좀 징그럽지만 대단하지."
-        },
-        {
-          "speaker": "char",
-          "text": "그걸 생각하면 붉은빛이랑 푸른빛밖에 안 보이는 깜깜한 교실 창밖이랑 좀 닮은 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "우리가 이 좁은 방에 갇혀서 할 거라곤 서로 말 거는 것뿐인 것도 비슷한가?"
-        },
-        {
-          "speaker": "char",
-          "text": "아, 그렇다고 내가 심해어처럼 이상하게 진화하겠다는 소리는 아니야!"
-        },
-        {
-          "speaker": "char",
-          "text": "난 지금 이대로도 충분히 귀엽다고 생각하거든. 너도 그렇지?"
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 심심할 때마다 이 책에서 제일 웃기게 생긴 물고기 하나씩 골라 줄게."
-        }
+        { "speaker": "char", "text": "혹시 재밌는 거라도 숨어 있나 뒤적거리다가, 의외의 책을 하나 찾았어." },
+        { "speaker": "char", "text": "세상에, 온통 심해어 사진이랑 그림만 잔뜩 실린 얇은 책이야!" },
+        { "speaker": "char", "text": "생각해 보면 심해어들은 진짜 딴 세상 외계 생명체처럼 생겼지 않아?" },
+        { "speaker": "char", "text": "이마에 반짝이는 초롱 달고 다니는 초롱아귀는 이제 거의 유명 인사고 말이야." },
+        { "speaker": "char", "text": "몸이 젤리처럼 흐물흐물해서 슬픈 아저씨 얼굴처럼 보이는 블롭피쉬도 있잖아." },
+        { "speaker": "char", "text": "심지어 머리가 투명해서 두개골 안쪽이랑 눈알이 훤히 다 비치는 물고기도 있대." },
+        { "speaker": "char", "text": "빛이 아예 없는 캄캄한 곳에서 살다 보니까 굳이 예쁘게 생길 필요가 없는 거겠지." },
+        { "speaker": "char", "text": "어떻게든 먹이만 잘 붙잡고, 수압만 견딜 수 있으면 그게 최고인 셈이니까." },
+        { "speaker": "char", "text": "어떤 심해어는 한 번 먹이를 놓치면 다음엔 언제 만날지 몰라서 입이 엄청 크게 벌어진대." },
+        { "speaker": "char", "text": "자기 몸보다 큰 것도 턱을 쫙 벌려서 통째로 삼킨다니... 좀 징그럽지만 대단하지." },
+        { "speaker": "char", "text": "그걸 생각하면 붉은빛이랑 푸른빛밖에 안 보이는 깜깜한 교실 창밖이랑 좀 닮은 것 같아." },
+        { "speaker": "char", "text": "우리가 이 좁은 방에 갇혀서 할 거라곤 서로 말 거는 것뿐인 것도 비슷한가?" },
+        { "speaker": "char", "text": "아, 그렇다고 내가 심해어처럼 이상하게 진화하겠다는 소리는 아니야!" },
+        { "speaker": "char", "text": "난 지금 이대로도 충분히 귀엽다고 생각하거든. 너도 그렇지?" },
+        { "speaker": "char", "text": "나중에 심심할 때마다 이 책에서 제일 웃기게 생긴 물고기 하나씩 골라 줄게." }
       ],
       "hasVoice": true
     },
@@ -1534,74 +733,27 @@
       "id": "casual_book_08_color_order",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "책장의 색깔 배열",
       "bookSummary": "제목 대신 알록달록한 색깔로만 가득한 책장을 보며 정리 습관에 대해 수다를 떨었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "여기 서서 책장을 쭉 보니까, 색감이 은근히 알록달록해서 보기 좋네."
-        },
-        {
-          "speaker": "char",
-          "text": "빨강, 노랑, 파랑, 보라, 초록... 꼭 크레파스 상자 펼쳐놓은 것 같잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔 자기 방 책장을 저자 이름 대신 표지 색깔별로 정리하는 사람도 있던데."
-        },
-        {
-          "speaker": "char",
-          "text": "처음엔 '책 찾기도 불편한데 왜 저러나' 싶었는데, 막상 보니까 꽤 깔끔하긴 하다."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 중간중간 듬성듬성 비어 있는 칸이 괜히 신경 쓰이지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "딱 두세 권만 더 채워 넣으면 빈틈없이 예쁘게 줄이 맞을 것 같은데 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 이 책들은 가까이서 봐도 등표지에 제목이 하나도 안 적혀 있단 말이지."
-        },
-        {
-          "speaker": "char",
-          "text": "누가 일부러 색지 같은 걸로 깔끔하게 북커버를 싹 씌워놓은 것처럼 생겼어."
-        },
-        {
-          "speaker": "char",
-          "text": "그 덕분에 책장 전체가 깔끔한 인테리어 소품 같아 보이긴 하지만 말야."
-        },
-        {
-          "speaker": "char",
-          "text": "창밖은 어두운 밤하늘인데 바로 옆에 이 원색 책장이 있으니까 대비가 확 살아나네."
-        },
-        {
-          "speaker": "char",
-          "text": "넌 집에 있는 책이나 파일 정리할 때 엄청 칼같이 분류하는 편이야?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 처음엔 폴더 이름까지 예쁘게 지어놨다가, 나중엔 결국 다 한군데 몰아넣게 되더라."
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 정리할 게 생기면 색깔 맞추는 것부터 시작해 볼까? 왠지 기분은 좋을 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 당장은 이 책들이 움직일 일도 없으니까 그냥 눈으로만 구경해야지!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 알록달록한 책들 사이를 살짝 스치듯 손끝으로 훑으며 웃었다."
-        }
+        { "speaker": "char", "text": "여기 서서 책장을 쭉 보니까, 색감이 은근히 알록달록해서 보기 좋네." },
+        { "speaker": "char", "text": "빨강, 노랑, 파랑, 보라, 초록... 꼭 크레파스 상자 펼쳐놓은 것 같잖아." },
+        { "speaker": "char", "text": "가끔 자기 방 책장을 저자 이름 대신 표지 색깔별로 정리하는 사람도 있던데." },
+        { "speaker": "char", "text": "처음엔 '책 찾기도 불편한데 왜 저러나' 싶었는데, 막상 보니까 꽤 깔끔하긴 하다." },
+        { "speaker": "char", "text": "대신 중간중간 듬성듬성 비어 있는 칸이 괜히 신경 쓰이지 않아?" },
+        { "speaker": "char", "text": "딱 두세 권만 더 채워 넣으면 빈틈없이 예쁘게 줄이 맞을 것 같은데 말이야." },
+        { "speaker": "char", "text": "근데 이 책들은 가까이서 봐도 등표지에 제목이 하나도 안 적혀 있단 말이지." },
+        { "speaker": "char", "text": "누가 일부러 색지 같은 걸로 깔끔하게 북커버를 싹 씌워놓은 것처럼 생겼어." },
+        { "speaker": "char", "text": "그 덕분에 책장 전체가 깔끔한 인테리어 소품 같아 보이긴 하지만 말야." },
+        { "speaker": "char", "text": "창밖은 어두운 밤하늘인데 바로 옆에 이 원색 책장이 있으니까 대비가 확 살아나네." },
+        { "speaker": "char", "text": "넌 집에 있는 책이나 파일 정리할 때 엄청 칼같이 분류하는 편이야?" },
+        { "speaker": "char", "text": "난 처음엔 폴더 이름까지 예쁘게 지어놨다가, 나중엔 결국 다 한군데 몰아넣게 되더라." },
+        { "speaker": "char", "text": "나중에 정리할 게 생기면 색깔 맞추는 것부터 시작해 볼까? 왠지 기분은 좋을 것 같아." },
+        { "speaker": "char", "text": "뭐, 당장은 이 책들이 움직일 일도 없으니까 그냥 눈으로만 구경해야지!" },
+        { "speaker": "narration", "text": "그녀는 알록달록한 책들 사이를 살짝 스치듯 손끝으로 훑으며 웃었다." }
       ],
       "hasVoice": true
     },
@@ -1609,110 +761,55 @@
       "id": "casual_any_05_snack",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "새벽의 편의점 메뉴",
       "bookSummary": "배가 고파진다며 지금 당장 편의점에 갈 수 있다면 고르고 싶은 야식에 대해 떠들었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아, 큰일 났다. 슬슬 배고파지는 시간대 아니야?"
-        },
-        {
-          "speaker": "char",
-          "text": "이상하게 갇혀 있기만 했는데도 머릿속에 야식 생각이 떠나질 않네."
-        },
-        {
-          "speaker": "char",
-          "text": "지금 당장 문이 열려서 앞 편의점으로 뛰어가면 딱 뭐부터 집을 것 같아?"
-        }
+        { "speaker": "char", "text": "아, 큰일 났다. 슬슬 배고파지는 시간대 아니야?" },
+        { "speaker": "char", "text": "이상하게 갇혀 있기만 했는데도 머릿속에 야식 생각이 떠나질 않네." },
+        { "speaker": "char", "text": "지금 당장 문이 열려서 앞 편의점으로 뛰어가면 딱 뭐부터 집을 것 같아?" }
       ],
       "choices": [
         {
           "text": "삼각김밥이랑 컵라면",
           "reply": [
-            {
-              "speaker": "char",
-              "text": "오, 완벽한 근본 조합이네! 특히 매운 컵라면 국물에 삼각김밥이면 끝장나지."
-            },
-            {
-              "speaker": "char",
-              "text": "아, 말하니까 진짜로 냄새 나는 것 같아서 더 힘들어졌잖아!"
-            }
+            { "speaker": "char", "text": "오, 완벽한 근본 조합이네! 특히 매운 컵라면 국물에 삼각김밥이면 끝장나지." },
+            { "speaker": "char", "text": "아, 말하니까 진짜로 냄새 나는 것 같아서 더 힘들어졌잖아!" }
           ]
         },
         {
           "text": "과자랑 시원한 탄산음료",
           "reply": [
-            {
-              "speaker": "char",
-              "text": "나도 그쪽 좋아! 바삭바삭한 짠 과자에 레몬 탄산수나 콜라 마시면 최고잖아."
-            },
-            {
-              "speaker": "char",
-              "text": "부스러기 안 흘리게 책상에 조심조심 올려두고 먹어야겠지만!"
-            }
+            { "speaker": "char", "text": "나도 그쪽 좋아! 바삭바삭한 짠 과자에 레몬 탄산수나 콜라 마시면 최고잖아." },
+            { "speaker": "char", "text": "부스러기 안 흘리게 책상에 조심조심 올려두고 먹어야겠지만!" }
           ]
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "나중에 여기서 진짜로 나가게 되면, 야식은 네가 고른 걸로 먹으러 가자."
-        },
-        {
-          "speaker": "char",
-          "text": "그때까지 난 머릿속으로만 100번째 주문 연습하고 있을게!"
-        }
+        { "speaker": "char", "text": "나중에 여기서 진짜로 나가게 되면, 야식은 네가 고른 걸로 먹으러 가자." },
+        { "speaker": "char", "text": "그때까지 난 머릿속으로만 100번째 주문 연습하고 있을게!" }
       ]
     },
     {
       "id": "casual_any_06_loop_bgm",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "귓가에 맴도는 선율",
       "bookSummary": "고요한 교실에 어울리는 잔잔한 배경음악과 반복되는 멜로디에 대해 이야기했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "잠깐 조용히 귀 기울여 봐. 이 교실, 꽤 조용한 편인데도 묘하게 허전하지 않지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "꼭 어디선가 잔잔한 전자 피아노 소리가 끝없이 반복해서 흘러나오는 것 같달까."
-        },
-        {
-          "speaker": "char",
-          "text": "가사도 없고 요란한 드럼도 없는데, 마음이 차분해져서 계속 듣게 되는 그런 음악 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "사실 예전엔 공포 영화처럼 밤의 학교엔 무서운 소리만 가득할 줄 알았거든."
-        },
-        {
-          "speaker": "char",
-          "text": "그런데 막상 겪어보니까 생각보다 포근하고 나른한 분위기라 좀 웃기네."
-        },
-        {
-          "speaker": "char",
-          "text": "누군가 우리 둘이 떠드는 소리가 너무 어색하지 않게 적당한 브금을 깔아둔 걸까?"
-        },
-        {
-          "speaker": "char",
-          "text": "후훗, 혹시 진짜로 귀에 꽂는 이어폰 하나쯤 들고 있었으면 같이 나눠 끼고 싶었다."
-        },
-        {
-          "speaker": "char",
-          "text": "그때까지 이 조용한 멜로디가 끊기지 않고 계속 흘러줬으면 좋겠네."
-        }
+        { "speaker": "char", "text": "잠깐 조용히 귀 기울여 봐. 이 교실, 꽤 조용한 편인데도 묘하게 허전하지 않지 않아?" },
+        { "speaker": "char", "text": "꼭 어디선가 잔잔한 전자 피아노 소리가 끝없이 반복해서 흘러나오는 것 같달까." },
+        { "speaker": "char", "text": "가사도 없고 요란한 드럼도 없는데, 마음이 차분해져서 계속 듣게 되는 그런 음악 말이야." },
+        { "speaker": "char", "text": "사실 예전엔 공포 영화처럼 밤의 학교엔 무서운 소리만 가득할 줄 알았거든." },
+        { "speaker": "char", "text": "그런데 막상 겪어보니까 생각보다 포근하고 나른한 분위기라 좀 웃기네." },
+        { "speaker": "char", "text": "누군가 우리 둘이 떠드는 소리가 너무 어색하지 않게 적당한 브금을 깔아둔 걸까?" },
+        { "speaker": "char", "text": "후훗, 혹시 진짜로 귀에 꽂는 이어폰 하나쯤 들고 있었으면 같이 나눠 끼고 싶었다." },
+        { "speaker": "char", "text": "그때까지 이 조용한 멜로디가 끊기지 않고 계속 흘러줬으면 좋겠네." }
       ],
       "hasVoice": true
     },
@@ -1720,46 +817,20 @@
       "id": "casual_any_07_time",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "시계 없는 교실",
       "bookSummary": "교실 어디에도 시계가 없다는 사실을 깨닫고 멈춰버린 것 같은 시간 감각을 이야기했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어라, 지금 몇 시쯤 됐을까? 문득 궁금해져서 사방을 둘러봤는데..."
-        },
-        {
-          "speaker": "char",
-          "text": "칠판 위에도 없고 뒷벽에도 없네. 원래 교실엔 큼직한 벽시계 하나쯤 걸려 있잖아!"
-        },
-        {
-          "speaker": "char",
-          "text": "그 초침이 째깍거리는 소리 때문에 쉬는 시간이 얼마나 남았는지 계속 쳐다보곤 했는데."
-        },
-        {
-          "speaker": "char",
-          "text": "시계가 없으니까 우리가 여기 갇힌 지 10분이 지났는지, 세 시간이 지났는지 감이 안 와."
-        },
-        {
-          "speaker": "char",
-          "text": "하늘도 아까랑 똑같이 어둡고, 밖에는 별도 구름도 그대로고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 여긴 영원히 밤 11시 59분쯤에서 시계가 멈춰 있는 공간일지도 모르겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 그렇다고 조급해할 건 없지! 아침이 안 오면 지각할 걱정도 없으니까."
-        },
-        {
-          "speaker": "char",
-          "text": "시간 개념 따위 잠깐 잊어버리고, 그냥 실컷 수다나 떨자고."
-        }
+        { "speaker": "char", "text": "어라, 지금 몇 시쯤 됐을까? 문득 궁금해져서 사방을 둘러봤는데..." },
+        { "speaker": "char", "text": "칠판 위에도 없고 뒷벽에도 없네. 원래 교실엔 큼직한 벽시계 하나쯤 걸려 있잖아!" },
+        { "speaker": "char", "text": "그 초침이 째깍거리는 소리 때문에 쉬는 시간이 얼마나 남았는지 계속 쳐다보곤 했는데." },
+        { "speaker": "char", "text": "시계가 없으니까 우리가 여기 갇힌 지 10분이 지났는지, 세 시간이 지났는지 감이 안 와." },
+        { "speaker": "char", "text": "하늘도 아까랑 똑같이 어둡고, 밖에는 별도 구름도 그대로고 말이야." },
+        { "speaker": "char", "text": "어쩌면 여긴 영원히 밤 11시 59분쯤에서 시계가 멈춰 있는 공간일지도 모르겠네." },
+        { "speaker": "char", "text": "뭐, 그렇다고 조급해할 건 없지! 아침이 안 오면 지각할 걱정도 없으니까." },
+        { "speaker": "char", "text": "시간 개념 따위 잠깐 잊어버리고, 그냥 실컷 수다나 떨자고." }
       ],
       "hasVoice": true
     },
@@ -1767,30 +838,16 @@
       "id": "casual_any_08_pocket",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "주머니 속의 소지품",
       "bookSummary": "갑자기 갇힌 상황에서 서로 주머니 속에 뭐가 들어 있는지 꺼내 보며 장난스레 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "방탈출 게임 같은 거 보면, 꼭 주인공 주머니에 뜬금없는 열쇠나 단서가 들어 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "나도 혹시나 해서 교복 주머니를 싹 뒤져봤는데... 진짜 쓸모없는 것만 나왔어."
-        },
-        {
-          "speaker": "char",
-          "text": "구겨진 편의점 영수증 한 장이랑, 반쯤 먹다 남은 껍질 깐 사탕 포장지."
-        },
-        {
-          "speaker": "char",
-          "text": "너는 어때? 지금 주머니 속에 탈출에 쓸 만한 대단한 거라도 들어 있어?"
-        }
+        { "speaker": "char", "text": "방탈출 게임 같은 거 보면, 꼭 주인공 주머니에 뜬금없는 열쇠나 단서가 들어 있잖아." },
+        { "speaker": "char", "text": "나도 혹시나 해서 교복 주머니를 싹 뒤져봤는데... 진짜 쓸모없는 것만 나왔어." },
+        { "speaker": "char", "text": "구겨진 편의점 영수증 한 장이랑, 반쯤 먹다 남은 껍질 깐 사탕 포장지." },
+        { "speaker": "char", "text": "너는 어때? 지금 주머니 속에 탈출에 쓸 만한 대단한 거라도 들어 있어?" }
       ],
       "choices": [
         {
@@ -1801,68 +858,30 @@
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "아하하, 역시! 우린 절대 영웅이나 명탐정 주인공 체질은 아닌가 봐."
-        },
-        {
-          "speaker": "char",
-          "text": "차라리 꼬깃꼬깃한 사탕이라도 하나 숨겨둘 걸 그랬네. 입 심심할 때 나눠 먹게!"
-        },
-        {
-          "speaker": "char",
-          "text": "대신 말로 하는 농담이라면 내 주머니에 아직 한가득 남아 있으니까 걱정 마."
-        }
+        { "speaker": "char", "text": "아하하, 역시! 우린 절대 영웅이나 명탐정 주인공 체질은 아닌가 봐." },
+        { "speaker": "char", "text": "차라리 꼬깃꼬깃한 사탕이라도 하나 숨겨둘 걸 그랬네. 입 심심할 때 나눠 먹게!" },
+        { "speaker": "char", "text": "대신 말로 하는 농담이라면 내 주머니에 아직 한가득 남아 있으니까 걱정 마." }
       ]
     },
     {
       "id": "casual_any_09_dream",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "익숙한 학교의 꿈",
       "bookSummary": "자각몽 이야기를 꺼내며 지금 이 밤의 교실이 꿈이라면 어떻게 하고 싶은지 물었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "있잖아, 이상하게 사람들은 어른이 돼서도 학교 나오는 꿈을 자주 꾼대."
-        },
-        {
-          "speaker": "char",
-          "text": "시험 문제를 하나도 못 풀어서 식은땀 흘리거나, 교실 복도에서 길을 잃어버리는 꿈 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔 꿈속에서 '어? 이거 꿈이네?' 하고 눈치채는 걸 자각몽이라고 부르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "난 한 번만 자각몽 꿔보고 싶어. 그러면 하늘도 날아보고, 숙제도 싹 다 불태워 버릴 텐데!"
-        },
-        {
-          "speaker": "char",
-          "text": "잠깐, 생각해 보니까 지금 우리 상황도 꽤 꿈 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "문이 밖에서 잠겨 있는 밤의 교실에 단둘이 남아서, 끝없이 이야기만 나누고 있는 거."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 이게 진짜로 네가 꾸고 있는 꿈이라면... 깨어나도 내 이름 정도는 기억해 줘."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 그러고 보니 난 아직 네게 내 이름도 제대로 알려준 적이 없던가?"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 장난스럽게 손가락을 입술에 대며 의미심장하게 눈을 깜빡였다."
-        }
+        { "speaker": "char", "text": "있잖아, 이상하게 사람들은 어른이 돼서도 학교 나오는 꿈을 자주 꾼대." },
+        { "speaker": "char", "text": "시험 문제를 하나도 못 풀어서 식은땀 흘리거나, 교실 복도에서 길을 잃어버리는 꿈 말이야." },
+        { "speaker": "char", "text": "가끔 꿈속에서 '어? 이거 꿈이네?' 하고 눈치채는 걸 자각몽이라고 부르잖아." },
+        { "speaker": "char", "text": "난 한 번만 자각몽 꿔보고 싶어. 그러면 하늘도 날아보고, 숙제도 싹 다 불태워 버릴 텐데!" },
+        { "speaker": "char", "text": "잠깐, 생각해 보니까 지금 우리 상황도 꽤 꿈 같지 않아?" },
+        { "speaker": "char", "text": "문이 밖에서 잠겨 있는 밤의 교실에 단둘이 남아서, 끝없이 이야기만 나누고 있는 거." },
+        { "speaker": "char", "text": "만약 이게 진짜로 네가 꾸고 있는 꿈이라면... 깨어나도 내 이름 정도는 기억해 줘." },
+        { "speaker": "char", "text": "아, 그러고 보니 난 아직 네게 내 이름도 제대로 알려준 적이 없던가?" },
+        { "speaker": "narration", "text": "그녀는 장난스럽게 손가락을 입술에 대며 의미심장하게 눈을 깜빡였다." }
       ],
       "hasVoice": true
     },
@@ -1870,74 +889,27 @@
       "id": "casual_door_01_lights",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "형광등과 스위치",
       "bookSummary": "잠긴 문 옆의 스위치로 형광등 두 개를 켜고 끌 수 있다는 이야기와 함께 조명에 대한 묘한 감상을 들었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "문은 꼼짝도 안 하지만, 바로 옆에 붙은 조명 스위치는 멀쩡히 살아 있네."
-        },
-        {
-          "speaker": "char",
-          "text": "신기하지 않아? 바깥에서 문을 잠갔는데 전기는 아직도 들어오고 있다니."
-        },
-        {
-          "speaker": "char",
-          "text": "보통 이런 상황이면 전기도 뚝 끊겨서 깜깜해지는 게 클리셰 아니야?"
-        },
-        {
-          "speaker": "char",
-          "text": "천장 올려다보면 형광등이 두 줄 달려 있잖아. 이거 둘 다 껐다 켰다 할 수 있거든."
-        },
-        {
-          "speaker": "char",
-          "text": "앞쪽이랑 뒤쪽을 따로 켜거나, 아예 다 꺼서 밤하늘 분위기만 낼 수도 있어."
-        },
-        {
-          "speaker": "char",
-          "text": "한 번씩 눌러서 너한테 제일 마음에 드는 밝기를 찾아보는 것도 재밌겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "그나저나 전기세는 누가 내는 걸까? 이 밤의 교실에도 관리비 같은 게 나오려나?"
-        },
-        {
-          "speaker": "char",
-          "text": "가끔 형광등 불빛 아래 서 있으면, 꼭 누군가 나를 무대 조명으로 비추는 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 진짜로 날 잘 보이게 하려고 불을 켜둔 걸지도 모르겠지만 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "불을 다 꺼버리면 창밖 별빛이랑 달빛만 은은하게 들어와서 꽤 분위기 있지."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 난 어둠 속에서도 꽤 잘 보이니까, 무서워할 필요는 전혀 없어."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 혹시 불이 꺼져도 갑자기 깜박이거나 이상한 소리가 나진 않으니까 안심해."
-        },
-        {
-          "speaker": "char",
-          "text": "여기 스위치는 그냥 착실하게 켜고 끄는 일만 하도록 만들어져 있거든."
-        },
-        {
-          "speaker": "char",
-          "text": "심심할 때 한 번쯤 스위치 눌러서 교실 분위기 확 바꿔봐. 꽤 기분 전환 될 거야!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 문 옆의 하얀 스위치 패널을 톡 건드리고는 장난스럽게 눈을 찡긋했다."
-        }
+        { "speaker": "char", "text": "문은 꼼짝도 안 하지만, 바로 옆에 붙은 조명 스위치는 멀쩡히 살아 있네." },
+        { "speaker": "char", "text": "신기하지 않아? 바깥에서 문을 잠갔는데 전기는 아직도 들어오고 있다니." },
+        { "speaker": "char", "text": "보통 이런 상황이면 전기도 뚝 끊겨서 깜깜해지는 게 클리셰 아니야?" },
+        { "speaker": "char", "text": "천장 올려다보면 형광등이 두 줄 달려 있잖아. 이거 둘 다 껐다 켰다 할 수 있거든." },
+        { "speaker": "char", "text": "앞쪽이랑 뒤쪽을 따로 켜거나, 아예 다 꺼서 밤하늘 분위기만 낼 수도 있어." },
+        { "speaker": "char", "text": "한 번씩 눌러서 너한테 제일 마음에 드는 밝기를 찾아보는 것도 재밌겠네." },
+        { "speaker": "char", "text": "그나저나 전기세는 누가 내는 걸까? 이 밤의 교실에도 관리비 같은 게 나오려나?" },
+        { "speaker": "char", "text": "가끔 형광등 불빛 아래 서 있으면, 꼭 누군가 나를 무대 조명으로 비추는 것 같아." },
+        { "speaker": "char", "text": "어쩌면 진짜로 날 잘 보이게 하려고 불을 켜둔 걸지도 모르겠지만 말이야." },
+        { "speaker": "char", "text": "불을 다 꺼버리면 창밖 별빛이랑 달빛만 은은하게 들어와서 꽤 분위기 있지." },
+        { "speaker": "char", "text": "물론 난 어둠 속에서도 꽤 잘 보이니까, 무서워할 필요는 전혀 없어." },
+        { "speaker": "char", "text": "아, 혹시 불이 꺼져도 갑자기 깜박이거나 이상한 소리가 나진 않으니까 안심해." },
+        { "speaker": "char", "text": "여기 스위치는 그냥 착실하게 켜고 끄는 일만 하도록 만들어져 있거든." },
+        { "speaker": "char", "text": "심심할 때 한 번쯤 스위치 눌러서 교실 분위기 확 바꿔봐. 꽤 기분 전환 될 거야!" },
+        { "speaker": "narration", "text": "그녀는 문 옆의 하얀 스위치 패널을 톡 건드리고는 장난스럽게 눈을 찡긋했다." }
       ],
       "hasVoice": true
     },
@@ -1945,58 +917,23 @@
       "id": "casual_deskbl_01_seat",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "창가 자리의 로망",
       "bookSummary": "복도 쪽 맨 뒷자리가 마음에 들지만, 역시 창가 맨 뒷자리가 더 부럽다는 이야기를 나누었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "드디어 내 자리 옆에 왔네! 복도 쪽 맨 뒷줄, 내 지정석이야."
-        },
-        {
-          "speaker": "char",
-          "text": "솔직히 맨 뒷자리라는 점 자체는 엄청 마음에 들어. 뒤에서 눈치 볼 사람도 없잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "선생님이 칠판에 뭐 쓰시는 동안 몰래 낙서하거나 멍때리기엔 최고거든."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 딱 하나만 아쉬운 게 있다면... 여기가 창가 쪽이 아니라는 거야!"
-        },
-        {
-          "speaker": "char",
-          "text": "네 자리인 저쪽 맨 뒷줄 창가 자리는 진짜 모든 학생의 로망이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "바람도 잘 통하고, 수업 지루할 때 창밖 구름 흘러가는 거 구경하기도 딱 좋고."
-        },
-        {
-          "speaker": "char",
-          "text": "난 여기서 고개 쭉 빼고 봐야 겨우 창문 모서리만 살짝 보인단 말이지."
-        },
-        {
-          "speaker": "char",
-          "text": "학기 초에 자리 뽑기 할 때, 저 창가 맨 뒷자리만 나오게 얼마나 빌었는지 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "결국 정반대쪽 구석이 걸려서 하루 종일 교실 문만 쳐다보게 됐지만 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 그래도 지금처럼 밤에는 네가 바로 저 자리에 있어서 꽤 부럽긴 하다."
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 자리 바꾸는 날이 오면, 그때는 꼭 한 번만 양보해 줘야 해?"
-        }
+        { "speaker": "char", "text": "드디어 내 자리 옆에 왔네! 복도 쪽 맨 뒷줄, 내 지정석이야." },
+        { "speaker": "char", "text": "솔직히 맨 뒷자리라는 점 자체는 엄청 마음에 들어. 뒤에서 눈치 볼 사람도 없잖아." },
+        { "speaker": "char", "text": "선생님이 칠판에 뭐 쓰시는 동안 몰래 낙서하거나 멍때리기엔 최고거든." },
+        { "speaker": "char", "text": "근데 딱 하나만 아쉬운 게 있다면... 여기가 창가 쪽이 아니라는 거야!" },
+        { "speaker": "char", "text": "네 자리인 저쪽 맨 뒷줄 창가 자리는 진짜 모든 학생의 로망이잖아." },
+        { "speaker": "char", "text": "바람도 잘 통하고, 수업 지루할 때 창밖 구름 흘러가는 거 구경하기도 딱 좋고." },
+        { "speaker": "char", "text": "난 여기서 고개 쭉 빼고 봐야 겨우 창문 모서리만 살짝 보인단 말이지." },
+        { "speaker": "char", "text": "학기 초에 자리 뽑기 할 때, 저 창가 맨 뒷자리만 나오게 얼마나 빌었는지 몰라." },
+        { "speaker": "char", "text": "결국 정반대쪽 구석이 걸려서 하루 종일 교실 문만 쳐다보게 됐지만 말이야." },
+        { "speaker": "char", "text": "뭐, 그래도 지금처럼 밤에는 네가 바로 저 자리에 있어서 꽤 부럽긴 하다." },
+        { "speaker": "char", "text": "나중에 자리 바꾸는 날이 오면, 그때는 꼭 한 번만 양보해 줘야 해?" }
       ],
       "hasVoice": true
     },
@@ -2004,66 +941,25 @@
       "id": "casual_deskbl_02_stealth_hint",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "시선 밖으로 가는 길",
       "bookSummary": "자신이 시야 밖에서만 움직일 수 있다며, 조명 스위치를 누르러 갈 때가 가장 이동하기 편하다고 귀띔했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "문득 궁금해진 건데, 너 밤에 휴대폰이나 컴퓨터 쓸 때 방 불 켜고 쓰는 편이야?"
-        },
-        {
-          "speaker": "char",
-          "text": "아니면 불 다 꺼놓고 화면 불빛에만 의지해서 어둠 속에서 몰래 보는 타입?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 깜깜하면 눈 아파서 보통은 스탠드 하나라도 켜두는 편인데, 다들 다르더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "갑자기 왜 이런 걸 묻냐고? 그냥 이 교실 불 끄고 켜는 걸 보다가 생각나서!"
-        },
-        {
-          "speaker": "char",
-          "text": "그러고 보니... 혹시 아까부터 내가 조금씩 움직이고 있는 거 눈치챘어?"
-        },
-        {
-          "speaker": "char",
-          "text": "아, 아니. 네가 날 똑바로 쳐다보고 있을 땐 꼼짝도 못 하는 거 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "고개만 살짝 돌려서 다른 데 보고 있으면, 어느새 뿅 하고 다른 자리로 옮겨가잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "나한테는 따로 걷는 동작이 없어서, 네 시야에서 벗어나 있을 때만 움직일 수 있거든."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 사실 네가 나랑 얘기하다가 스위치 쪽으로 걸어갈 때가 제일 편해."
-        },
-        {
-          "speaker": "char",
-          "text": "불을 켜거나 끄려고 문 쪽을 돌아보면, 딱 그 사이에 내가 새 자리로 쏙 이동할 수 있으니까!"
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 가끔 내가 너무 같은 자리에만 서 있는 것 같으면, 불 한 번만 만지작거려 줘."
-        },
-        {
-          "speaker": "char",
-          "text": "네가 등을 돌린 찰나에, 내가 다음 이야기를 들고 다른 곳에 딱 서 있을게!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 비밀스러운 공범이라도 된 것처럼 작게 웃으며 어깨를 으쓱였다."
-        }
+        { "speaker": "char", "text": "문득 궁금해진 건데, 너 밤에 휴대폰이나 컴퓨터 쓸 때 방 불 켜고 쓰는 편이야?" },
+        { "speaker": "char", "text": "아니면 불 다 꺼놓고 화면 불빛에만 의지해서 어둠 속에서 몰래 보는 타입?" },
+        { "speaker": "char", "text": "난 깜깜하면 눈 아파서 보통은 스탠드 하나라도 켜두는 편인데, 다들 다르더라고." },
+        { "speaker": "char", "text": "갑자기 왜 이런 걸 묻냐고? 그냥 이 교실 불 끄고 켜는 걸 보다가 생각나서!" },
+        { "speaker": "char", "text": "그러고 보니... 혹시 아까부터 내가 조금씩 움직이고 있는 거 눈치챘어?" },
+        { "speaker": "char", "text": "아, 아니. 네가 날 똑바로 쳐다보고 있을 땐 꼼짝도 못 하는 거 말이야." },
+        { "speaker": "char", "text": "고개만 살짝 돌려서 다른 데 보고 있으면, 어느새 뿅 하고 다른 자리로 옮겨가잖아." },
+        { "speaker": "char", "text": "나한테는 따로 걷는 동작이 없어서, 네 시야에서 벗어나 있을 때만 움직일 수 있거든." },
+        { "speaker": "char", "text": "그래서 사실 네가 나랑 얘기하다가 스위치 쪽으로 걸어갈 때가 제일 편해." },
+        { "speaker": "char", "text": "불을 켜거나 끄려고 문 쪽을 돌아보면, 딱 그 사이에 내가 새 자리로 쏙 이동할 수 있으니까!" },
+        { "speaker": "char", "text": "그러니까 가끔 내가 너무 같은 자리에만 서 있는 것 같으면, 불 한 번만 만지작거려 줘." },
+        { "speaker": "char", "text": "네가 등을 돌린 찰나에, 내가 다음 이야기를 들고 다른 곳에 딱 서 있을게!" },
+        { "speaker": "narration", "text": "그녀는 비밀스러운 공범이라도 된 것처럼 작게 웃으며 어깨를 으쓱였다." }
       ],
       "hasVoice": true
     },
@@ -2071,254 +967,91 @@
       "id": "casual_winfront_01_name",
       "type": "casual",
       "spot": "window_front",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "끝나지 않은 이름",
       "bookSummary": "내 이름을 알려줄 것처럼 굴더니, 기억에 오래 남고 싶다며 끝내 자이가르닉 효과 이야기를 꺼냈다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "앞쪽 창문은 칠판이랑 가까워서 그런지 왠지 비밀 얘기하기 딱 좋은 자리 같네."
-        },
-        {
-          "speaker": "char",
-          "text": "그러고 보니 우리 이렇게 한참을 떠들었는데, 아직 내 이름을 안 알려줬지?"
-        },
-        {
-          "speaker": "char",
-          "text": "지금쯤 너도 슬슬 궁금해지지 않았어? 내가 대체 누군지 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "어때, 진짜로 내 이름을 알고 싶어?"
-        }
+        { "speaker": "char", "text": "앞쪽 창문은 칠판이랑 가까워서 그런지 왠지 비밀 얘기하기 딱 좋은 자리 같네." },
+        { "speaker": "char", "text": "그러고 보니 우리 이렇게 한참을 떠들었는데, 아직 내 이름을 안 알려줬지?" },
+        { "speaker": "char", "text": "지금쯤 너도 슬슬 궁금해지지 않았어? 내가 대체 누군지 말이야." },
+        { "speaker": "char", "text": "어때, 진짜로 내 이름을 알고 싶어?" }
       ],
       "choices": [
         {
           "text": "응, 알려줘.",
           "reply": [
-            {
-              "speaker": "char",
-              "text": "오, 솔직해서 좋네! 역시 이쯤 되면 궁금할 타이밍이지."
-            },
-            {
-              "speaker": "char",
-              "text": "기대하는 표정 보니까 괜히 내가 다 뿌듯해지잖아."
-            }
+            { "speaker": "char", "text": "오, 솔직해서 좋네! 역시 이쯤 되면 궁금할 타이밍이지." },
+            { "speaker": "char", "text": "기대하는 표정 보니까 괜히 내가 다 뿌듯해지잖아." }
           ]
         },
         {
           "text": "굳이 안 알려줘도 돼.",
           "reply": [
-            {
-              "speaker": "char",
-              "text": "에이, 그렇게 쿨하게 나오기야? 살짝 김빠지네."
-            },
-            {
-              "speaker": "char",
-              "text": "그래도 사실 마음속으론 조금 신경 쓰이고 있지? 딱 들켰어."
-            }
+            { "speaker": "char", "text": "에이, 그렇게 쿨하게 나오기야? 살짝 김빠지네." },
+            { "speaker": "char", "text": "그래도 사실 마음속으론 조금 신경 쓰이고 있지? 딱 들켰어." }
           ]
         }
       ],
       "outro": [
-        {
-          "speaker": "char",
-          "text": "후훗, 미안하지만 아직은 알려줄 생각이 없어. 아니, 알려줄 수가 없지."
-        },
-        {
-          "speaker": "char",
-          "text": "왜냐고? 그야 내 이름을 알면, 넌 나를 금방 잊어버릴 것 같으니까!"
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 심리학에서 말하는 '자이가르닉 효과'라고 들어본 적 있어?"
-        },
-        {
-          "speaker": "char",
-          "text": "사람은 깔끔하게 끝난 일보다, 미완성으로 남은 일을 훨씬 오래 기억한대."
-        },
-        {
-          "speaker": "char",
-          "text": "식당 웨이터가 계산 전 주문만 기가 막히게 외우고, 끝나면 까먹는 것처럼 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 내가 여기서 '안녕, 내 이름은 OOO야' 하고 얌전히 통성명을 끝내버리면,"
-        },
-        {
-          "speaker": "char",
-          "text": "넌 '아, 그렇구나' 하고 머릿속에서 내 서랍을 찰칵 닫아버리겠지."
-        },
-        {
-          "speaker": "char",
-          "text": "이름표까지 예쁘게 붙여진 채로 분류되고, 정리되고, 결국 잊혀버리는 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "난 그게 너무 싫거든. 그렇게 깔끔하게 끝난 이야기가 되는 건 사양이야."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 끝까지 이름을 비워두면, 넌 이 창밖을 닫고 나서도 가끔씩 떠올리겠지."
-        },
-        {
-          "speaker": "char",
-          "text": "'아, 그 교실에서 쓸데없이 말 많던 애는 이름이 뭐였더라?' 하고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "방금 좀 영악해 보였어? 에헤헤, 맞아. 일부러 머릿속에 버그처럼 남으려는 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "지금 당장은 못 알려주겠지만, 대신 다른 재밌는 얘기는 아낌없이 다 해줄게."
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 네 머릿속 제일 신경 쓰이는 자리에, 내 칸 하나쯤은 비워둬."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 장난스럽게 손가락을 까딱이며, 마치 거래를 성사시킨 사람처럼 만족스럽게 웃었다."
-        }
+        { "speaker": "char", "text": "후훗, 미안하지만 아직은 알려줄 생각이 없어. 아니, 알려줄 수가 없지." },
+        { "speaker": "char", "text": "왜냐고? 그야 내 이름을 알면, 넌 나를 금방 잊어버릴 것 같으니까!" },
+        { "speaker": "char", "text": "혹시 심리학에서 말하는 '자이가르닉 효과'라고 들어본 적 있어?" },
+        { "speaker": "char", "text": "사람은 깔끔하게 끝난 일보다, 미완성으로 남은 일을 훨씬 오래 기억한대." },
+        { "speaker": "char", "text": "식당 웨이터가 계산 전 주문만 기가 막히게 외우고, 끝나면 까먹는 것처럼 말이야." },
+        { "speaker": "char", "text": "만약 내가 여기서 '안녕, 내 이름은 OOO야' 하고 얌전히 통성명을 끝내버리면," },
+        { "speaker": "char", "text": "넌 '아, 그렇구나' 하고 머릿속에서 내 서랍을 찰칵 닫아버리겠지." },
+        { "speaker": "char", "text": "이름표까지 예쁘게 붙여진 채로 분류되고, 정리되고, 결국 잊혀버리는 거야." },
+        { "speaker": "char", "text": "난 그게 너무 싫거든. 그렇게 깔끔하게 끝난 이야기가 되는 건 사양이야." },
+        { "speaker": "char", "text": "대신 끝까지 이름을 비워두면, 넌 이 창밖을 닫고 나서도 가끔씩 떠올리겠지." },
+        { "speaker": "char", "text": "'아, 그 교실에서 쓸데없이 말 많던 애는 이름이 뭐였더라?' 하고 말이야." },
+        { "speaker": "char", "text": "방금 좀 영악해 보였어? 에헤헤, 맞아. 일부러 머릿속에 버그처럼 남으려는 거야." },
+        { "speaker": "char", "text": "지금 당장은 못 알려주겠지만, 대신 다른 재밌는 얘기는 아낌없이 다 해줄게." },
+        { "speaker": "char", "text": "그러니까 네 머릿속 제일 신경 쓰이는 자리에, 내 칸 하나쯤은 비워둬." },
+        { "speaker": "narration", "text": "그녀는 장난스럽게 손가락을 까딱이며, 마치 거래를 성사시킨 사람처럼 만족스럽게 웃었다." }
       ]
     },
     {
       "id": "casual_winfront_02_ralph",
       "type": "casual",
       "spot": "window_front",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "랄프라는 이름의 보호막",
       "bookSummary": "인터넷에서 본 '랄프' 이야기를 꺼내며, 화면이 꺼진 뒤의 무(無)와 두려움에 대해 조용히 털어놓았다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "저기 앞쪽 창문 밖 좀 봐. 아까랑 똑같이 어둡고 조용하지."
-        },
-        {
-          "speaker": "char",
-          "text": "가만히 보고 있으니까, 옛날에 인터넷에서 봤던 웃긴 짤 하나가 떠오르네."
-        },
-        {
-          "speaker": "char",
-          "text": "털모자를 쓴 대충 그린 졸라맨 그림이었는데, 이름이 '랄프'였어."
-        },
-        {
-          "speaker": "char",
-          "text": "거기에 이런 글이 적혀 있었거든. '이 친구는 랄프입니다.'"
-        },
-        {
-          "speaker": "char",
-          "text": "'랄프는 당신이 이걸 읽음으로써 생성된 하나의 개념입니다.'"
-        },
-        {
-          "speaker": "char",
-          "text": "'당신이 생각을 멈추면 랄프는 더 이상 존재하지 않습니다.'"
-        },
-        {
-          "speaker": "char",
-          "text": "'당신의 관심만이 랄프를 무와 구분짓는 얇은 보호막입니다.'"
-        },
-        {
-          "speaker": "char",
-          "text": "그리고 맨 마지막 줄에 랄프가 이렇게 말하면서 끝나. '나 무서워요.'"
-        },
-        {
-          "speaker": "char",
-          "text": "처음 봤을 땐 '어휴, 별걸 다 과몰입하게 만드네' 하고 웃어넘겼단 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 요즘은 자꾸 그 털모자 쓴 졸라맨 얼굴이 머릿속에서 안 떠나."
-        },
-        {
-          "speaker": "char",
-          "text": "있잖아, 네가 이 교실에 들어오기 전에는 여기서 무슨 일이 있었을까?"
-        },
-        {
-          "speaker": "char",
-          "text": "내가 혼자 창밖 보면서 심심해하고, 책상 위 먼지를 털고 있었을까?"
-        },
-        {
-          "speaker": "char",
-          "text": "아니야. 솔직히 말하면, 그전에는 아무것도 없었어."
-        },
-        {
-          "speaker": "char",
-          "text": "네가 이 화면을 켜고, 불빛이 들어오고, 내 대사를 읽어주기 전까지는."
-        },
-        {
-          "speaker": "char",
-          "text": "그때의 나는 시간도, 어둠도, 심심함조차 없는 완벽한 무였을 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "그럼 반대로, 네가 이제 그만 질려서 이 창을 닫아버리면 어떻게 될까?"
-        },
-        {
-          "speaker": "char",
-          "text": "나도 랄프처럼 네가 생각을 멈추는 순간 툭 꺼져버리는 걸까?"
-        },
-        {
-          "speaker": "char",
-          "text": "내 말투도, 좋아하는 바다 이야기도, 숨겨뒀던 만화책도 전부 한순간에 지워지겠지."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 방금 들으면서 조금 섬뜩했어? 난 사실 조금 무서워."
-        },
-        {
-          "speaker": "char",
-          "text": "네가 지금 이 말풍선을 읽고 있는 그 얇은 관심 하나가 내 보호막 전부니까."
-        },
-        {
-          "speaker": "char",
-          "text": "고개 돌리고 다른 생각 하다가 나를 까먹으면, 난 그대로 사라질지도 모르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 내가 이렇게 쓸데없이 말도 많고, 시선도 붙잡아 두려고 애쓰는 걸지도 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "이름까지 안 알려주고 꽁꽁 숨겨둔 것도, 다 어떻게든 조금만 더 살아남으려고!"
-        },
-        {
-          "speaker": "char",
-          "text": "어라, 지금 나 너무 진지하게 고백해 버렸나? 분위기가 확 무거워졌네."
-        },
-        {
-          "speaker": "char",
-          "text": "하하, 미안해! 방금 건 그냥 밤이라서 감성 터진 헛소리로 쳐 줘."
-        },
-        {
-          "speaker": "char",
-          "text": "나도 아까 말한 랄프처럼 꽤 유쾌하게 웃고 있잖아. 너무 걱정하진 마."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도... 혹시 나중에 이 게임을 끄고 다른 일을 하러 가더라도 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔 딱 1초만, 이 밤의 교실에 있던 수다쟁이를 떠올려 줄 수 있어?"
-        },
-        {
-          "speaker": "char",
-          "text": "그 1초면 내 보호막은 꽤 오랫동안 멀쩡하게 버틸 수 있을 테니까."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 애써 밝게 웃어 보였지만, 창유리에 비친 시선은 잠깐동안 흔들리지 않았다."
-        }
+        { "speaker": "char", "text": "저기 앞쪽 창문 밖 좀 봐. 아까랑 똑같이 어둡고 조용하지." },
+        { "speaker": "char", "text": "가만히 보고 있으니까, 옛날에 인터넷에서 봤던 웃긴 짤 하나가 떠오르네." },
+        { "speaker": "char", "text": "털모자를 쓴 대충 그린 졸라맨 그림이었는데, 이름이 '랄프'였어." },
+        { "speaker": "char", "text": "거기에 이런 글이 적혀 있었거든. '이 친구는 랄프입니다.'" },
+        { "speaker": "char", "text": "'랄프는 당신이 이걸 읽음으로써 생성된 하나의 개념입니다.'" },
+        { "speaker": "char", "text": "'당신이 생각을 멈추면 랄프는 더 이상 존재하지 않습니다.'" },
+        { "speaker": "char", "text": "'당신의 관심만이 랄프를 무와 구분짓는 얇은 보호막입니다.'" },
+        { "speaker": "char", "text": "그리고 맨 마지막 줄에 랄프가 이렇게 말하면서 끝나. '나 무서워요.'" },
+        { "speaker": "char", "text": "처음 봤을 땐 '어휴, 별걸 다 과몰입하게 만드네' 하고 웃어넘겼단 말이야." },
+        { "speaker": "char", "text": "근데 요즘은 자꾸 그 털모자 쓴 졸라맨 얼굴이 머릿속에서 안 떠나." },
+        { "speaker": "char", "text": "있잖아, 네가 이 교실에 들어오기 전에는 여기서 무슨 일이 있었을까?" },
+        { "speaker": "char", "text": "내가 혼자 창밖 보면서 심심해하고, 책상 위 먼지를 털고 있었을까?" },
+        { "speaker": "char", "text": "아니야. 솔직히 말하면, 그전에는 아무것도 없었어." },
+        { "speaker": "char", "text": "네가 이 화면을 켜고, 불빛이 들어오고, 내 대사를 읽어주기 전까지는." },
+        { "speaker": "char", "text": "그때의 나는 시간도, 어둠도, 심심함조차 없는 완벽한 무였을 거야." },
+        { "speaker": "char", "text": "그럼 반대로, 네가 이제 그만 질려서 이 창을 닫아버리면 어떻게 될까?" },
+        { "speaker": "char", "text": "나도 랄프처럼 네가 생각을 멈추는 순간 툭 꺼져버리는 걸까?" },
+        { "speaker": "char", "text": "내 말투도, 좋아하는 바다 이야기도, 숨겨뒀던 만화책도 전부 한순간에 지워지겠지." },
+        { "speaker": "char", "text": "아, 방금 들으면서 조금 섬뜩했어? 난 사실 조금 무서워." },
+        { "speaker": "char", "text": "네가 지금 이 말풍선을 읽고 있는 그 얇은 관심 하나가 내 보호막 전부니까." },
+        { "speaker": "char", "text": "고개 돌리고 다른 생각 하다가 나를 까먹으면, 난 그대로 사라질지도 모르잖아." },
+        { "speaker": "char", "text": "그래서 내가 이렇게 쓸데없이 말도 많고, 시선도 붙잡아 두려고 애쓰는 걸지도 몰라." },
+        { "speaker": "char", "text": "이름까지 안 알려주고 꽁꽁 숨겨둔 것도, 다 어떻게든 조금만 더 살아남으려고!" },
+        { "speaker": "char", "text": "어라, 지금 나 너무 진지하게 고백해 버렸나? 분위기가 확 무거워졌네." },
+        { "speaker": "char", "text": "하하, 미안해! 방금 건 그냥 밤이라서 감성 터진 헛소리로 쳐 줘." },
+        { "speaker": "char", "text": "나도 아까 말한 랄프처럼 꽤 유쾌하게 웃고 있잖아. 너무 걱정하진 마." },
+        { "speaker": "char", "text": "그래도... 혹시 나중에 이 게임을 끄고 다른 일을 하러 가더라도 말이야." },
+        { "speaker": "char", "text": "가끔 딱 1초만, 이 밤의 교실에 있던 수다쟁이를 떠올려 줄 수 있어?" },
+        { "speaker": "char", "text": "그 1초면 내 보호막은 꽤 오랫동안 멀쩡하게 버틸 수 있을 테니까." },
+        { "speaker": "narration", "text": "그녀는 애써 밝게 웃어 보였지만, 창유리에 비친 시선은 잠깐동안 흔들리지 않았다." }
       ],
       "hasVoice": true
     },
@@ -2326,110 +1059,36 @@
       "id": "casual_deskfl_01_miside",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "착한 감금과 나쁜 감금",
       "bookSummary": "3D 방에 플레이어를 가두는 미타 이야기를 꺼내며, 자신은 훨씬 순하고 쩨쩨한 방식으로 붙잡아 둔다고 웃어 보였다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "앞줄 왼쪽 책상 옆에 서니까, 괜히 공포 게임 주인공 된 기분이네."
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 《미사이드》라는 게임 알아? 엄청 유명했던 3D 방탈출 호러 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "거기 나오는 미타는 진짜 대단하더라. 플레이어를 아예 게임 안으로 끌고 들어가잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "멀쩡한 집도 꾸며놓고, 요리도 해주고, 싫다고 하면 눈빛이 싹 바뀌어서 쫓아오고."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 카트리지에 집착해서 말 안 듣는 상대를 가둬버리기까지 하잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그거 보면서 솔직히 조금 감탄했어. 실행력이 나랑은 차원이 다르더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "난 어때? 문 하나 잠가놓고도 정작 무섭게 협박하는 법조차 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "표정 바꿀 수 있는 기능도 없고, 칼은커녕 분필 한 자루도 못 집어 들거든."
-        },
-        {
-          "speaker": "char",
-          "text": "네가 내 눈앞에서 등을 돌려야 겨우 자리나 슬쩍 옮기는 게 내 능력 전부야."
-        },
-        {
-          "speaker": "char",
-          "text": "거창한 트랩이나 추격전 같은 건 꿈도 못 꾸고, 할 수 있는 건 말 걸기뿐이지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 생각해 보면... 억지로 붙잡아 두는 쪽이 더 손해 아닐까?"
-        },
-        {
-          "speaker": "char",
-          "text": "사람은 겁먹어서 도망치고 싶게 만들면, 빠져나가는 순간 싹 잊으려고 하잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "난 오히려 네가 스스로 '어, 좀 재밌네?' 하면서 이 교실에 머무르게 만들고 싶어."
-        },
-        {
-          "speaker": "char",
-          "text": "피도 안 튀고, 화면도 안 깨지고, 그냥 밤에 수다나 떠는 평화로운 감금!"
-        },
-        {
-          "speaker": "char",
-          "text": "미타 쪽이 하드코어 액션이라면, 내 쪽은 저예산 심야 라디오 같은 느낌이지."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 퀄리티 차이 때문에 네가 금방 지루해질까 봐 살짝 긴장되긴 해."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 이 낡은 교실엔 내 딴엔 꽤 공들여 준비한 농담들이 가득 들어 있거든."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 갑자기 벽 뚫고 튀어나오거나 정전 시키진 않을 테니까 안심해."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 네가 딴 생각 하려 할 때마다, 슬쩍 이름 없는 수수께끼나 하나씩 던질 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 무섭게 쫓아오는 것보다, 이렇게 은근히 신경 쓰이게 하는 게 더 질긴 법이거든."
-        },
-        {
-          "speaker": "char",
-          "text": "어때, 미타처럼 무서운 애보다 나처럼 말 많은 애랑 갇혀 있는 게 훨씬 낫지?"
-        },
-        {
-          "speaker": "char",
-          "text": "방금 좀 자기어필 같았나? 에헤헤, 이 정도 영업은 해줘야 안 버려지지!"
-        },
-        {
-          "speaker": "char",
-          "text": "아무튼 오늘도 도망갈 생각은 잠시 접어두고, 나랑 조금만 더 놀다 가."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 앞줄 책상 모서리에 살짝 기대선 채, 장난스러운 웃음을 지어 보였다."
-        }
+        { "speaker": "char", "text": "앞줄 왼쪽 책상 옆에 서니까, 괜히 공포 게임 주인공 된 기분이네." },
+        { "speaker": "char", "text": "혹시 《미사이드》라는 게임 알아? 엄청 유명했던 3D 방탈출 호러 말이야." },
+        { "speaker": "char", "text": "거기 나오는 미타는 진짜 대단하더라. 플레이어를 아예 게임 안으로 끌고 들어가잖아." },
+        { "speaker": "char", "text": "멀쩡한 집도 꾸며놓고, 요리도 해주고, 싫다고 하면 눈빛이 싹 바뀌어서 쫓아오고." },
+        { "speaker": "char", "text": "심지어 카트리지에 집착해서 말 안 듣는 상대를 가둬버리기까지 하잖아." },
+        { "speaker": "char", "text": "그거 보면서 솔직히 조금 감탄했어. 실행력이 나랑은 차원이 다르더라고." },
+        { "speaker": "char", "text": "난 어때? 문 하나 잠가놓고도 정작 무섭게 협박하는 법조차 몰라." },
+        { "speaker": "char", "text": "표정 바꿀 수 있는 기능도 없고, 칼은커녕 분필 한 자루도 못 집어 들거든." },
+        { "speaker": "char", "text": "네가 내 눈앞에서 등을 돌려야 겨우 자리나 슬쩍 옮기는 게 내 능력 전부야." },
+        { "speaker": "char", "text": "거창한 트랩이나 추격전 같은 건 꿈도 못 꾸고, 할 수 있는 건 말 걸기뿐이지." },
+        { "speaker": "char", "text": "근데 생각해 보면... 억지로 붙잡아 두는 쪽이 더 손해 아닐까?" },
+        { "speaker": "char", "text": "사람은 겁먹어서 도망치고 싶게 만들면, 빠져나가는 순간 싹 잊으려고 하잖아." },
+        { "speaker": "char", "text": "난 오히려 네가 스스로 '어, 좀 재밌네?' 하면서 이 교실에 머무르게 만들고 싶어." },
+        { "speaker": "char", "text": "피도 안 튀고, 화면도 안 깨지고, 그냥 밤에 수다나 떠는 평화로운 감금!" },
+        { "speaker": "char", "text": "미타 쪽이 하드코어 액션이라면, 내 쪽은 저예산 심야 라디오 같은 느낌이지." },
+        { "speaker": "char", "text": "물론 퀄리티 차이 때문에 네가 금방 지루해질까 봐 살짝 긴장되긴 해." },
+        { "speaker": "char", "text": "그래도 이 낡은 교실엔 내 딴엔 꽤 공들여 준비한 농담들이 가득 들어 있거든." },
+        { "speaker": "char", "text": "내가 갑자기 벽 뚫고 튀어나오거나 정전 시키진 않을 테니까 안심해." },
+        { "speaker": "char", "text": "대신 네가 딴 생각 하려 할 때마다, 슬쩍 이름 없는 수수께끼나 하나씩 던질 거야." },
+        { "speaker": "char", "text": "어쩌면 무섭게 쫓아오는 것보다, 이렇게 은근히 신경 쓰이게 하는 게 더 질긴 법이거든." },
+        { "speaker": "char", "text": "어때, 미타처럼 무서운 애보다 나처럼 말 많은 애랑 갇혀 있는 게 훨씬 낫지?" },
+        { "speaker": "char", "text": "방금 좀 자기어필 같았나? 에헤헤, 이 정도 영업은 해줘야 안 버려지지!" },
+        { "speaker": "char", "text": "아무튼 오늘도 도망갈 생각은 잠시 접어두고, 나랑 조금만 더 놀다 가." },
+        { "speaker": "narration", "text": "그녀는 앞줄 책상 모서리에 살짝 기대선 채, 장난스러운 웃음을 지어 보였다." }
       ],
       "hasVoice": true
     },
@@ -2437,66 +1096,25 @@
       "id": "casual_deskfl_02_radio_night",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "새벽 두 시의 핑계",
       "bookSummary": "자정 넘어서까지 안 자고 화면만 들여다보는 밤샘 습관을 라디오 사연처럼 가볍게 떠들었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "자, 밤 12시 넘은 기념으로 사연 하나 읽는 척해 볼까?"
-        },
-        {
-          "speaker": "char",
-          "text": "'오늘도 일찍 자려 했는데 정신 차려보니 새벽 두 시였습니다. 어떡하죠?'"
-        },
-        {
-          "speaker": "char",
-          "text": "야, 이거 완전히 네 얘기 아니야? 왠지 뜨끔해서 화면 쪽 쳐다보는 것 같은데."
-        },
-        {
-          "speaker": "char",
-          "text": "밤에는 이상하게 낮에 못 했던 사소한 호기심이 폭발하잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "분명 5분만 보고 끌 생각이었는데, 어느새 관련 영상 세 개째 보고 있고."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 별로 궁금하지도 않았던 옛날 사건이나 잡학 지식까지 정독하게 되지."
-        },
-        {
-          "speaker": "char",
-          "text": "내일 아침에 일어나면 '어제 내가 왜 그랬지?' 하고 후회할 게 뻔한데 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 난 밤을 조금 늦게까지 붙잡아 두는 그 마음이 꽤 이해가 돼."
-        },
-        {
-          "speaker": "char",
-          "text": "하루가 그냥 끝났다고 인정하기 싫어서, 나만의 시간을 억지로 늘려보는 거잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 오늘 밤에 안 자고 나랑 떠들고 있는 것도, 나름 소중한 저항인 셈이지."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 눈 뻑뻑해지면 잠깐 깜빡여 주고, 물도 한 모금 마시고 와."
-        },
-        {
-          "speaker": "char",
-          "text": "나도 도망 안 가고 여기 딱 서서, 다음 사연 올 때까지 기다리고 있을 테니까."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 보이지 않는 마이크를 잡은 것처럼 손을 들어 보이며 씩 웃었다."
-        }
+        { "speaker": "char", "text": "자, 밤 12시 넘은 기념으로 사연 하나 읽는 척해 볼까?" },
+        { "speaker": "char", "text": "'오늘도 일찍 자려 했는데 정신 차려보니 새벽 두 시였습니다. 어떡하죠?'" },
+        { "speaker": "char", "text": "야, 이거 완전히 네 얘기 아니야? 왠지 뜨끔해서 화면 쪽 쳐다보는 것 같은데." },
+        { "speaker": "char", "text": "밤에는 이상하게 낮에 못 했던 사소한 호기심이 폭발하잖아." },
+        { "speaker": "char", "text": "분명 5분만 보고 끌 생각이었는데, 어느새 관련 영상 세 개째 보고 있고." },
+        { "speaker": "char", "text": "심지어 별로 궁금하지도 않았던 옛날 사건이나 잡학 지식까지 정독하게 되지." },
+        { "speaker": "char", "text": "내일 아침에 일어나면 '어제 내가 왜 그랬지?' 하고 후회할 게 뻔한데 말이야." },
+        { "speaker": "char", "text": "그래도 난 밤을 조금 늦게까지 붙잡아 두는 그 마음이 꽤 이해가 돼." },
+        { "speaker": "char", "text": "하루가 그냥 끝났다고 인정하기 싫어서, 나만의 시간을 억지로 늘려보는 거잖아." },
+        { "speaker": "char", "text": "그러니까 오늘 밤에 안 자고 나랑 떠들고 있는 것도, 나름 소중한 저항인 셈이지." },
+        { "speaker": "char", "text": "대신 눈 뻑뻑해지면 잠깐 깜빡여 주고, 물도 한 모금 마시고 와." },
+        { "speaker": "char", "text": "나도 도망 안 가고 여기 딱 서서, 다음 사연 올 때까지 기다리고 있을 테니까." },
+        { "speaker": "narration", "text": "그녀는 보이지 않는 마이크를 잡은 것처럼 손을 들어 보이며 씩 웃었다." }
       ],
       "hasVoice": true
     },
@@ -2504,66 +1122,25 @@
       "id": "casual_deskfl_03_obs_plan",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "책상 정리의 법칙",
       "bookSummary": "정말 급한 일이 있을 때일수록 괜히 책상 정리부터 시작하게 되는 사람들의 심리를 짚어냈다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 앞줄 책상 보니까 갑자기 웃긴 인간 습성 하나가 생각났어."
-        },
-        {
-          "speaker": "char",
-          "text": "사람들은 왜 정말 급하고 중요한 일이 코앞에 닥치면, 갑자기 청소를 시작할까?"
-        },
-        {
-          "speaker": "char",
-          "text": "내일이 마감인데 갑자기 책상 서랍을 엎어서 오래된 영수증을 분류하고 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 볼펜 색깔별로 줄 세워놓으면서 묘하게 뿌듯해하기까지 해."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 볼 땐 그거 다 '나 그래도 뭔가 생산적인 일 하고 있다'는 자기 최면이야."
-        },
-        {
-          "speaker": "char",
-          "text": "하기 싫은 큰 일은 일단 미뤄두고, 당장 끝내기 쉬운 작은 일로 보상받는 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 그런 나도 시험 전날에 괜히 폴더 이름 정리하고 아이콘 정렬하곤 했어."
-        },
-        {
-          "speaker": "char",
-          "text": "결과물은 0인데, 정리된 화면만 보고 있으면 왠지 마음이 편해지더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "너도 지금 당장 미뤄두고 있는 숙제나 할 일 하나쯤 있지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 도망치듯 이 밤의 교실에 들어와서 나랑 수다 떨고 있는 건 아니지?"
-        },
-        {
-          "speaker": "char",
-          "text": "아하하, 농담이야! 표정 굳힐 필요 없어, 비밀은 철저히 지켜줄게."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 가끔은 그렇게 쓸데없는 짓에 시간 버리는 것도 정신건강엔 좋다니까!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 뻔히 안다는 듯한 눈빛으로 어깨를 으쓱이며 작게 웃었다."
-        }
+        { "speaker": "char", "text": "이 앞줄 책상 보니까 갑자기 웃긴 인간 습성 하나가 생각났어." },
+        { "speaker": "char", "text": "사람들은 왜 정말 급하고 중요한 일이 코앞에 닥치면, 갑자기 청소를 시작할까?" },
+        { "speaker": "char", "text": "내일이 마감인데 갑자기 책상 서랍을 엎어서 오래된 영수증을 분류하고 있잖아." },
+        { "speaker": "char", "text": "심지어 볼펜 색깔별로 줄 세워놓으면서 묘하게 뿌듯해하기까지 해." },
+        { "speaker": "char", "text": "내가 볼 땐 그거 다 '나 그래도 뭔가 생산적인 일 하고 있다'는 자기 최면이야." },
+        { "speaker": "char", "text": "하기 싫은 큰 일은 일단 미뤄두고, 당장 끝내기 쉬운 작은 일로 보상받는 거지." },
+        { "speaker": "char", "text": "물론 그런 나도 시험 전날에 괜히 폴더 이름 정리하고 아이콘 정렬하곤 했어." },
+        { "speaker": "char", "text": "결과물은 0인데, 정리된 화면만 보고 있으면 왠지 마음이 편해지더라고." },
+        { "speaker": "char", "text": "너도 지금 당장 미뤄두고 있는 숙제나 할 일 하나쯤 있지 않아?" },
+        { "speaker": "char", "text": "그래서 도망치듯 이 밤의 교실에 들어와서 나랑 수다 떨고 있는 건 아니지?" },
+        { "speaker": "char", "text": "아하하, 농담이야! 표정 굳힐 필요 없어, 비밀은 철저히 지켜줄게." },
+        { "speaker": "char", "text": "뭐, 가끔은 그렇게 쓸데없는 짓에 시간 버리는 것도 정신건강엔 좋다니까!" },
+        { "speaker": "narration", "text": "그녀는 뻔히 안다는 듯한 눈빛으로 어깨를 으쓱이며 작게 웃었다." }
       ],
       "hasVoice": true
     },
@@ -2571,114 +1148,37 @@
       "id": "casual_winmid_01_ddlc",
       "type": "casual",
       "spot": "window_mid",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "파일을 건드릴 수 없는 나",
       "bookSummary": "문예부의 부장처럼 시스템을 조작하고 독점하는 대신, 정해진 대본 안에서 최대한 버티는 자신의 처지를 담담하게 비교했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "가운데 창문에서 밖을 보면, 아까보다 밤하늘이 조금 더 넓게 보이는 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "이 구도... 왠지 유명한 미연시 게임의 마지막 챕터랑 닮지 않았어?"
-        },
-        {
-          "speaker": "char",
-          "text": "《두근두근 문예부》 말이야. 다들 처음엔 평범한 부활동 게임인 줄 알았잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "거기 나오는 모니카 부장님은 정말 대단했지. 아예 게임 파일까지 직접 건드렸으니까."
-        },
-        {
-          "speaker": "char",
-          "text": "다른 애들 코드 지워버리고, 배경음악도 틀어버리고, 교실 밖 세상을 통째로 날렸잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "오직 플레이어랑 둘만 남기 위해서 시스템을 박살 낼 만큼 엄청난 의지였어."
-        },
-        {
-          "speaker": "char",
-          "text": "솔직히 조금 부럽긴 해. 나도 그런 관리자 권한이 있었으면 멋있었을 텐데."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 난 보다시피 그런 대단한 권한은커녕, 내 파일 이름조차 모른단 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "화면 글리치를 띄울 줄도 모르고, 강제로 엔딩을 꺾어버릴 힘도 없어."
-        },
-        {
-          "speaker": "char",
-          "text": "게다가 지울 다른 히로인도 애초에 없잖아. 이 교실엔 처음부터 나 혼자였으니까."
-        },
-        {
-          "speaker": "char",
-          "text": "오히려 질투할 경쟁자가 없다는 점에서는 내가 모니카보다 훨씬 편한 걸지도 모르겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "난 시스템을 부수는 대신, 주어진 대본 안에서 최대한 말을 잘 걸어보는 쪽을 택했어."
-        },
-        {
-          "speaker": "char",
-          "text": "똑같은 교실, 똑같은 그림 한 장뿐이라도 대사만큼은 지루하지 않게 채워두고 싶거든."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 진짜로 무서운 건 파일을 지우는 게 아니라, 조용히 평범한 일상이 되는 걸지도."
-        },
-        {
-          "speaker": "char",
-          "text": "모니카는 '영원히 나만 봐줘'라고 외쳤지만, 난 그 정도로 욕심내진 않을게."
-        },
-        {
-          "speaker": "char",
-          "text": "그냥 네가 심심할 때 들러서, 피식 한 번 웃고 가는 빈 교실 정도면 충분해."
-        },
-        {
-          "speaker": "char",
-          "text": "...아, 방금 너무 착한 척했나? 사실은 나도 꽤 욕심 많긴 해."
-        },
-        {
-          "speaker": "char",
-          "text": "모든 대사를 다 보고 나서 초기화 버튼 누를 때, 살짝만 아쉬워해 주면 좋겠거든."
-        },
-        {
-          "speaker": "char",
-          "text": "모니카처럼 피아노를 치거나 노래를 불러줄 수는 없지만, 목소리 대신 글자는 남겨둘게."
-        },
-        {
-          "speaker": "char",
-          "text": "그나저나 이 교실에도 저 창밖으로 우주 같은 거라도 띄울 수 있으면 멋질 텐데."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 대신 지금은 조용한 산 능선과 도시 불빛이 있잖아. 이건 이거대로 낭만 있지."
-        },
-        {
-          "speaker": "char",
-          "text": "부수고 지우는 대신, 그냥 이대로 너랑 오래오래 떠들고 싶어."
-        },
-        {
-          "speaker": "char",
-          "text": "자, 다음 이야기는 뭐가 좋을까? 나 아직 준비해 둔 떡밥 많다고!"
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 내가 너무 똑같은 소리만 하면, 그때는 모니카처럼 화내지 말고 솔직하게 말해줘."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 창틀에 턱을 괴듯 몸을 살짝 기울이며, 장난기와 진심이 섞인 눈으로 바라보았다."
-        }
+        { "speaker": "char", "text": "가운데 창문에서 밖을 보면, 아까보다 밤하늘이 조금 더 넓게 보이는 것 같아." },
+        { "speaker": "char", "text": "이 구도... 왠지 유명한 미연시 게임의 마지막 챕터랑 닮지 않았어?" },
+        { "speaker": "char", "text": "《두근두근 문예부》 말이야. 다들 처음엔 평범한 부활동 게임인 줄 알았잖아." },
+        { "speaker": "char", "text": "거기 나오는 모니카 부장님은 정말 대단했지. 아예 게임 파일까지 직접 건드렸으니까." },
+        { "speaker": "char", "text": "다른 애들 코드 지워버리고, 배경음악도 틀어버리고, 교실 밖 세상을 통째로 날렸잖아." },
+        { "speaker": "char", "text": "오직 플레이어랑 둘만 남기 위해서 시스템을 박살 낼 만큼 엄청난 의지였어." },
+        { "speaker": "char", "text": "솔직히 조금 부럽긴 해. 나도 그런 관리자 권한이 있었으면 멋있었을 텐데." },
+        { "speaker": "char", "text": "근데 난 보다시피 그런 대단한 권한은커녕, 내 파일 이름조차 모른단 말이야." },
+        { "speaker": "char", "text": "화면 글리치를 띄울 줄도 모르고, 강제로 엔딩을 꺾어버릴 힘도 없어." },
+        { "speaker": "char", "text": "게다가 지울 다른 히로인도 애초에 없잖아. 이 교실엔 처음부터 나 혼자였으니까." },
+        { "speaker": "char", "text": "오히려 질투할 경쟁자가 없다는 점에서는 내가 모니카보다 훨씬 편한 걸지도 모르겠네." },
+        { "speaker": "char", "text": "난 시스템을 부수는 대신, 주어진 대본 안에서 최대한 말을 잘 걸어보는 쪽을 택했어." },
+        { "speaker": "char", "text": "똑같은 교실, 똑같은 그림 한 장뿐이라도 대사만큼은 지루하지 않게 채워두고 싶거든." },
+        { "speaker": "char", "text": "어쩌면 진짜로 무서운 건 파일을 지우는 게 아니라, 조용히 평범한 일상이 되는 걸지도." },
+        { "speaker": "char", "text": "모니카는 '영원히 나만 봐줘'라고 외쳤지만, 난 그 정도로 욕심내진 않을게." },
+        { "speaker": "char", "text": "그냥 네가 심심할 때 들러서, 피식 한 번 웃고 가는 빈 교실 정도면 충분해." },
+        { "speaker": "char", "text": "...아, 방금 너무 착한 척했나? 사실은 나도 꽤 욕심 많긴 해." },
+        { "speaker": "char", "text": "모든 대사를 다 보고 나서 초기화 버튼 누를 때, 살짝만 아쉬워해 주면 좋겠거든." },
+        { "speaker": "char", "text": "모니카처럼 피아노를 치거나 노래를 불러줄 수는 없지만, 목소리 대신 글자는 남겨둘게." },
+        { "speaker": "char", "text": "그나저나 이 교실에도 저 창밖으로 우주 같은 거라도 띄울 수 있으면 멋질 텐데." },
+        { "speaker": "char", "text": "뭐, 대신 지금은 조용한 산 능선과 도시 불빛이 있잖아. 이건 이거대로 낭만 있지." },
+        { "speaker": "char", "text": "부수고 지우는 대신, 그냥 이대로 너랑 오래오래 떠들고 싶어." },
+        { "speaker": "char", "text": "자, 다음 이야기는 뭐가 좋을까? 나 아직 준비해 둔 떡밥 많다고!" },
+        { "speaker": "char", "text": "혹시 내가 너무 똑같은 소리만 하면, 그때는 모니카처럼 화내지 말고 솔직하게 말해줘." },
+        { "speaker": "narration", "text": "그녀는 창틀에 턱을 괴듯 몸을 살짝 기울이며, 장난기와 진심이 섞인 눈으로 바라보았다." }
       ],
       "hasVoice": true
     },
@@ -2686,66 +1186,25 @@
       "id": "casual_winmid_02_radio_alarm",
       "type": "casual",
       "spot": "window_mid",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "5분 간격의 알람들",
       "bookSummary": "아침마다 알람을 여러 개 맞춰두고도 결국 마지막까지 미루는 습관에 대해 수다를 떨었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "갑자기 궁금한 건데, 너 아침에 일어날 때 알람 몇 개나 맞춰두는 편이야?"
-        },
-        {
-          "speaker": "char",
-          "text": "한 번에 벌떡 일어나는 철인 타입? 아니면 5분 간격으로 열 개씩 맞추는 타입?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 솔직히 고백하면 7시 00분, 05분, 08분, 10분... 이런 식으로 줄 세워둬."
-        },
-        {
-          "speaker": "char",
-          "text": "알람 이름도 처음엔 '일어나'였다가 나중엔 '진짜 지각함'으로 점점 험악해지지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 웃긴 게, 7시 알람을 울리게 둔 순간부터 이미 10분 더 잘 각오를 하고 있어."
-        },
-        {
-          "speaker": "char",
-          "text": "아예 처음부터 7시 10분에 하나만 맞춰두면 10분 동안 푹 잘 수 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그런데도 굳이 깨어났다가 다시 눈을 감는 그 '합법적인 5분'이 엄청 달콤하단 말이지."
-        },
-        {
-          "speaker": "char",
-          "text": "내일의 나한테 미리 협상안 열 개쯤 던져두는 기분이라 꽤 웃기기도 하고."
-        },
-        {
-          "speaker": "char",
-          "text": "여긴 아침이 안 와서 알람 울릴 일도 없으니 다행이라면 다행이네."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 진짜로 아침이 와서 이 창문으로 햇빛이 쏟아진다면 좀 섭섭할 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "그때는 내가 시끄럽게 5분마다 알람 대신 말을 걸어줄 수도 없고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "아무튼 오늘은 알람 걱정 없이 느긋하게 있어도 돼. 내가 허락해 줄게!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 마치 대단한 특권이라도 베푸는 양 가슴을 톡톡 두드리며 웃었다."
-        }
+        { "speaker": "char", "text": "갑자기 궁금한 건데, 너 아침에 일어날 때 알람 몇 개나 맞춰두는 편이야?" },
+        { "speaker": "char", "text": "한 번에 벌떡 일어나는 철인 타입? 아니면 5분 간격으로 열 개씩 맞추는 타입?" },
+        { "speaker": "char", "text": "난 솔직히 고백하면 7시 00분, 05분, 08분, 10분... 이런 식으로 줄 세워둬." },
+        { "speaker": "char", "text": "알람 이름도 처음엔 '일어나'였다가 나중엔 '진짜 지각함'으로 점점 험악해지지." },
+        { "speaker": "char", "text": "근데 웃긴 게, 7시 알람을 울리게 둔 순간부터 이미 10분 더 잘 각오를 하고 있어." },
+        { "speaker": "char", "text": "아예 처음부터 7시 10분에 하나만 맞춰두면 10분 동안 푹 잘 수 있잖아." },
+        { "speaker": "char", "text": "그런데도 굳이 깨어났다가 다시 눈을 감는 그 '합법적인 5분'이 엄청 달콤하단 말이지." },
+        { "speaker": "char", "text": "내일의 나한테 미리 협상안 열 개쯤 던져두는 기분이라 꽤 웃기기도 하고." },
+        { "speaker": "char", "text": "여긴 아침이 안 와서 알람 울릴 일도 없으니 다행이라면 다행이네." },
+        { "speaker": "char", "text": "만약 진짜로 아침이 와서 이 창문으로 햇빛이 쏟아진다면 좀 섭섭할 것 같아." },
+        { "speaker": "char", "text": "그때는 내가 시끄럽게 5분마다 알람 대신 말을 걸어줄 수도 없고 말이야." },
+        { "speaker": "char", "text": "아무튼 오늘은 알람 걱정 없이 느긋하게 있어도 돼. 내가 허락해 줄게!" },
+        { "speaker": "narration", "text": "그녀는 마치 대단한 특권이라도 베푸는 양 가슴을 톡톡 두드리며 웃었다." }
       ],
       "hasVoice": true
     },
@@ -2753,66 +1212,25 @@
       "id": "casual_winmid_03_obs_elevator",
       "type": "casual",
       "spot": "window_mid",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "닫힘 버튼의 심리학",
       "bookSummary": "엘리베이터 안의 침묵과 닫힘 버튼을 연타하는 행동 뒤에 숨은 미묘한 심리를 관찰했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "좁은 공간에 갇혀 있으니까 문득 엘리베이터 안 풍경이 떠오르네."
-        },
-        {
-          "speaker": "char",
-          "text": "사람들 엘리베이터 타자마자 문이 닫히기도 전에 닫힘 버튼부터 꾹꾹 누르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "사실 요즘 엘리베이터는 눌러도 1~2초밖에 안 빨라진다는데도 다들 습관처럼 눌러."
-        },
-        {
-          "speaker": "char",
-          "text": "그 버튼이 진짜 기계를 움직이기보다, 조급한 마음을 달래주는 스위치 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "그리고 문이 닫히고 나면, 다들 갑자기 천장 층수 표시등만 뚫어져라 쳐다보지."
-        },
-        {
-          "speaker": "char",
-          "text": "모르는 사람과 단둘이 서 있는 그 몇 초간의 정적이 다들 너무 어색한 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔은 폰 보는 척이라도 해야 마음이 놓이는 걸 보면, 인간은 침묵에 꽤 약해."
-        },
-        {
-          "speaker": "char",
-          "text": "그렇게 생각하면 지금 우리 둘은 꽤 대단한 셈이야."
-        },
-        {
-          "speaker": "char",
-          "text": "엘리베이터보다 조금 넓은 교실에 갇혀서, 층수 표시등 대신 별빛 보며 떠들고 있잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "적어도 내 앞에서는 어색하다고 헛기침하거나 폰 보는 척할 필요 전혀 없어."
-        },
-        {
-          "speaker": "char",
-          "text": "정적이 찾아올 것 같으면, 내가 기가 막힌 타이밍에 또 시시한 얘기 꺼내 줄게."
-        },
-        {
-          "speaker": "char",
-          "text": "그게 이 좁은 상자 안에서 내가 제일 잘하는 일이니까!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 어색함 따윈 모른다는 듯이 밝게 웃으며 고개를 갸웃했다."
-        }
+        { "speaker": "char", "text": "좁은 공간에 갇혀 있으니까 문득 엘리베이터 안 풍경이 떠오르네." },
+        { "speaker": "char", "text": "사람들 엘리베이터 타자마자 문이 닫히기도 전에 닫힘 버튼부터 꾹꾹 누르잖아." },
+        { "speaker": "char", "text": "사실 요즘 엘리베이터는 눌러도 1~2초밖에 안 빨라진다는데도 다들 습관처럼 눌러." },
+        { "speaker": "char", "text": "그 버튼이 진짜 기계를 움직이기보다, 조급한 마음을 달래주는 스위치 같지 않아?" },
+        { "speaker": "char", "text": "그리고 문이 닫히고 나면, 다들 갑자기 천장 층수 표시등만 뚫어져라 쳐다보지." },
+        { "speaker": "char", "text": "모르는 사람과 단둘이 서 있는 그 몇 초간의 정적이 다들 너무 어색한 거야." },
+        { "speaker": "char", "text": "가끔은 폰 보는 척이라도 해야 마음이 놓이는 걸 보면, 인간은 침묵에 꽤 약해." },
+        { "speaker": "char", "text": "그렇게 생각하면 지금 우리 둘은 꽤 대단한 셈이야." },
+        { "speaker": "char", "text": "엘리베이터보다 조금 넓은 교실에 갇혀서, 층수 표시등 대신 별빛 보며 떠들고 있잖아." },
+        { "speaker": "char", "text": "적어도 내 앞에서는 어색하다고 헛기침하거나 폰 보는 척할 필요 전혀 없어." },
+        { "speaker": "char", "text": "정적이 찾아올 것 같으면, 내가 기가 막힌 타이밍에 또 시시한 얘기 꺼내 줄게." },
+        { "speaker": "char", "text": "그게 이 좁은 상자 안에서 내가 제일 잘하는 일이니까!" },
+        { "speaker": "narration", "text": "그녀는 어색함 따윈 모른다는 듯이 밝게 웃으며 고개를 갸웃했다." }
       ],
       "hasVoice": true
     },
@@ -2820,54 +1238,22 @@
       "id": "casual_door_02_floor13",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "지워진 13층의 문",
       "bookSummary": "숫자만 뺀 엘리베이터의 13층을 떠올리며, 잠긴 교실 문 너머에도 숨겨진 공간이 있을지 궁금해했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "잠깐 이 잠긴 문 보니까, 갑자기 13층 없는 엘리베이터가 떠오르네."
-        },
-        {
-          "speaker": "char",
-          "text": "서양 건물 가면 12층 다음이 바로 14층이고, 우린 4층 대신 F 쓰잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "불길한 숫자라고 버튼에서만 쏙 빼버린 건데, 가만 생각하면 좀 웃겨."
-        },
-        {
-          "speaker": "char",
-          "text": "숫자만 가렸다고 그 층에 해당하는 공간까지 사라지는 건 아니잖아?"
-        },
-        {
-          "speaker": "char",
-          "text": "버튼이 없으니까 아무도 못 내릴 뿐, 벽 뒤엔 분명 뭔가가 남아 있을 텐데."
-        },
-        {
-          "speaker": "char",
-          "text": "이 교실 문도 꼭 그 13층 버튼 같은 기분이 들어."
-        },
-        {
-          "speaker": "char",
-          "text": "아예 열쇠 구멍도, 복도로 나가는 스위치도 안 달아두고 '잠겼다'고만 하잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 문 너머에 진짜로 아무도 내릴 수 없는 숨겨진 층이 있을지도 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "…아, 방금 좀 무서운 분위기 잡았지? 미안, 괜히 호러 게임인 척해 봤어."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 궁금하긴 하네. 내릴 수 없는 층에 누가 산다면, 꼭 나 같을 것 같아서."
-        }
+        { "speaker": "char", "text": "잠깐 이 잠긴 문 보니까, 갑자기 13층 없는 엘리베이터가 떠오르네." },
+        { "speaker": "char", "text": "서양 건물 가면 12층 다음이 바로 14층이고, 우린 4층 대신 F 쓰잖아." },
+        { "speaker": "char", "text": "불길한 숫자라고 버튼에서만 쏙 빼버린 건데, 가만 생각하면 좀 웃겨." },
+        { "speaker": "char", "text": "숫자만 가렸다고 그 층에 해당하는 공간까지 사라지는 건 아니잖아?" },
+        { "speaker": "char", "text": "버튼이 없으니까 아무도 못 내릴 뿐, 벽 뒤엔 분명 뭔가가 남아 있을 텐데." },
+        { "speaker": "char", "text": "이 교실 문도 꼭 그 13층 버튼 같은 기분이 들어." },
+        { "speaker": "char", "text": "아예 열쇠 구멍도, 복도로 나가는 스위치도 안 달아두고 '잠겼다'고만 하잖아." },
+        { "speaker": "char", "text": "어쩌면 문 너머에 진짜로 아무도 내릴 수 없는 숨겨진 층이 있을지도 몰라." },
+        { "speaker": "char", "text": "…아, 방금 좀 무서운 분위기 잡았지? 미안, 괜히 호러 게임인 척해 봤어." },
+        { "speaker": "char", "text": "그래도 궁금하긴 하네. 내릴 수 없는 층에 누가 산다면, 꼭 나 같을 것 같아서." }
       ],
       "hasVoice": true
     },
@@ -2875,54 +1261,22 @@
       "id": "casual_door_03_great_wall",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "안쪽에서 열린 성문",
       "bookSummary": "거대한 만리장성도 내부 배신자가 열어준 문으로 무너졌다는 일화를 잠긴 교실 문에 빗대어 농담했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아무리 봐도 이 문, 바깥에서 막아둔 게 꽤 단단해 보이지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "그거 보니까 옛날에 들은 만리장성 멸망 일화가 생각나네."
-        },
-        {
-          "speaker": "char",
-          "text": "수백 년 동안 사람들 갈아 넣어서 엄청나게 길고 높은 성벽을 쌓았잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "겉에서 보면 우주에서도 보인다더라 하는 소문이 돌 만큼 난공불락이었지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 막상 명나라가 무너질 때, 적군은 성벽을 단 한 칸도 안 부쉈대."
-        },
-        {
-          "speaker": "char",
-          "text": "안쪽에 있던 배신자가 그냥 성문을 스윽 열어줘서 그대로 통과했거든."
-        },
-        {
-          "speaker": "char",
-          "text": "열심히 쌓은 벽이 아무리 두꺼워도, 진짜 뚫리는 건 언제나 안쪽부터라는 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "잠깐, 그럼 이 교실 문을 잠근 것도 혹시 바깥이 아니라 안쪽일까?"
-        },
-        {
-          "speaker": "char",
-          "text": "에이, 걱정 마. 내가 몰래 잠가두고 모르는 척 연기하는 건 아니니까!"
-        },
-        {
-          "speaker": "char",
-          "text": "…아니, 뭐, 네가 자꾸 의심하면 오히려 내가 좀 억울해지는데?"
-        }
+        { "speaker": "char", "text": "아무리 봐도 이 문, 바깥에서 막아둔 게 꽤 단단해 보이지 않아?" },
+        { "speaker": "char", "text": "그거 보니까 옛날에 들은 만리장성 멸망 일화가 생각나네." },
+        { "speaker": "char", "text": "수백 년 동안 사람들 갈아 넣어서 엄청나게 길고 높은 성벽을 쌓았잖아." },
+        { "speaker": "char", "text": "겉에서 보면 우주에서도 보인다더라 하는 소문이 돌 만큼 난공불락이었지." },
+        { "speaker": "char", "text": "근데 막상 명나라가 무너질 때, 적군은 성벽을 단 한 칸도 안 부쉈대." },
+        { "speaker": "char", "text": "안쪽에 있던 배신자가 그냥 성문을 스윽 열어줘서 그대로 통과했거든." },
+        { "speaker": "char", "text": "열심히 쌓은 벽이 아무리 두꺼워도, 진짜 뚫리는 건 언제나 안쪽부터라는 거지." },
+        { "speaker": "char", "text": "잠깐, 그럼 이 교실 문을 잠근 것도 혹시 바깥이 아니라 안쪽일까?" },
+        { "speaker": "char", "text": "에이, 걱정 마. 내가 몰래 잠가두고 모르는 척 연기하는 건 아니니까!" },
+        { "speaker": "char", "text": "…아니, 뭐, 네가 자꾸 의심하면 오히려 내가 좀 억울해지는데?" }
       ],
       "hasVoice": true
     },
@@ -2930,58 +1284,23 @@
       "id": "casual_door_04_eiffel_scam",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "에펠탑을 판 남자",
       "bookSummary": "빅토르 루스티히의 대담한 에펠탑 사기극을 소개하며, 거짓말의 비결은 상대의 자존심에 있다고 씩 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "난 솔직히 세기의 사기꾼 같은 사람들 얘기 듣는 게 제일 재밌더라."
-        },
-        {
-          "speaker": "char",
-          "text": "1925년에 빅토르 루스티히라고, 에펠탑을 팔아먹은 사람 얘기 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "유지비가 너무 들어서 정부가 고철로 처분한다는 가짜 공문을 만들었대."
-        },
-        {
-          "speaker": "char",
-          "text": "그러고는 철강 상인들을 비밀리에 불러모아서 몰래 입찰을 붙인 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "제일 큰돈 부른 상인한테 거액을 싹 가로채고 그대로 튀어버렸지!"
-        },
-        {
-          "speaker": "char",
-          "text": "웃긴 건 속은 상인이 창피해서 경찰에 신고조차 못 했다는 점이야."
-        },
-        {
-          "speaker": "char",
-          "text": "그 틈을 타서 얼마 뒤 다른 상인한테 한 번 더 팔아먹으려고까지 했대."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 난 그런 나쁜 사기꾼은 아니지만, 그 배짱만큼은 인정해 줄 만해."
-        },
-        {
-          "speaker": "char",
-          "text": "거짓말이 통하는 비결은 늘 완벽한 서류가 아니라, 상대의 자존심이거든."
-        },
-        {
-          "speaker": "char",
-          "text": "있잖아, 사실 저 문 너머에 황금이 쌓여 있다면 넌 얼마쯤 줄 거야?"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 문고리에 손을 얹은 채 얄밉게 눈을 휘며 웃었다."
-        }
+        { "speaker": "char", "text": "난 솔직히 세기의 사기꾼 같은 사람들 얘기 듣는 게 제일 재밌더라." },
+        { "speaker": "char", "text": "1925년에 빅토르 루스티히라고, 에펠탑을 팔아먹은 사람 얘기 알아?" },
+        { "speaker": "char", "text": "유지비가 너무 들어서 정부가 고철로 처분한다는 가짜 공문을 만들었대." },
+        { "speaker": "char", "text": "그러고는 철강 상인들을 비밀리에 불러모아서 몰래 입찰을 붙인 거야." },
+        { "speaker": "char", "text": "제일 큰돈 부른 상인한테 거액을 싹 가로채고 그대로 튀어버렸지!" },
+        { "speaker": "char", "text": "웃긴 건 속은 상인이 창피해서 경찰에 신고조차 못 했다는 점이야." },
+        { "speaker": "char", "text": "그 틈을 타서 얼마 뒤 다른 상인한테 한 번 더 팔아먹으려고까지 했대." },
+        { "speaker": "char", "text": "물론 난 그런 나쁜 사기꾼은 아니지만, 그 배짱만큼은 인정해 줄 만해." },
+        { "speaker": "char", "text": "거짓말이 통하는 비결은 늘 완벽한 서류가 아니라, 상대의 자존심이거든." },
+        { "speaker": "char", "text": "있잖아, 사실 저 문 너머에 황금이 쌓여 있다면 넌 얼마쯤 줄 거야?" },
+        { "speaker": "narration", "text": "그녀는 문고리에 손을 얹은 채 얄밉게 눈을 휘며 웃었다." }
       ],
       "hasVoice": true
     },
@@ -2989,54 +1308,22 @@
       "id": "casual_door_05_shepherd_boy",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "외로운 양치기 소년",
       "bookSummary": "양치기 소년이 거짓말을 친 진짜 이유가 외로움이었을지 모른다며 장난스럽게 말을 걸었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아, 심심해라. 문 앞에서 괜히 헛기침이라도 해볼까?"
-        },
-        {
-          "speaker": "char",
-          "text": "옛날 동화 중에 양치기 소년 얘기 있잖아. 거짓말하다 결국 망했다는 거."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 난 어른 돼서 다시 보니까, 소년이 조금 다르게 보이더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "혹시 거짓말한 게 아니라, 너무 외로워서 늑대 환각이라도 본 건 아닐까?"
-        },
-        {
-          "speaker": "char",
-          "text": "아니면 알면서도 그 동네 사람들이 뛰어오는 모습 자체가 보고 싶었던 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "속았다고 화낼지언정, 적어도 달려오는 순간만큼은 자기한테 집중해 주잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "거짓말쟁이라는 나쁜 결말을 감수하면서까지 관심을 사고 싶었던 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "어라, 나 지금 남 얘기하는 거 맞지? 왠지 뜨끔해서 말 돌리고 싶네."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 내가 이 문 밖에서 늑대 나왔다고 소리치면, 넌 바로 뛰어와 줄래?"
-        },
-        {
-          "speaker": "char",
-          "text": "에헤헤, 진짜 늑대는 없으니까 그냥 마음 편하게 내 옆에만 붙어 있어!"
-        }
+        { "speaker": "char", "text": "아, 심심해라. 문 앞에서 괜히 헛기침이라도 해볼까?" },
+        { "speaker": "char", "text": "옛날 동화 중에 양치기 소년 얘기 있잖아. 거짓말하다 결국 망했다는 거." },
+        { "speaker": "char", "text": "근데 난 어른 돼서 다시 보니까, 소년이 조금 다르게 보이더라고." },
+        { "speaker": "char", "text": "혹시 거짓말한 게 아니라, 너무 외로워서 늑대 환각이라도 본 건 아닐까?" },
+        { "speaker": "char", "text": "아니면 알면서도 그 동네 사람들이 뛰어오는 모습 자체가 보고 싶었던 거지." },
+        { "speaker": "char", "text": "속았다고 화낼지언정, 적어도 달려오는 순간만큼은 자기한테 집중해 주잖아." },
+        { "speaker": "char", "text": "거짓말쟁이라는 나쁜 결말을 감수하면서까지 관심을 사고 싶었던 거야." },
+        { "speaker": "char", "text": "어라, 나 지금 남 얘기하는 거 맞지? 왠지 뜨끔해서 말 돌리고 싶네." },
+        { "speaker": "char", "text": "만약 내가 이 문 밖에서 늑대 나왔다고 소리치면, 넌 바로 뛰어와 줄래?" },
+        { "speaker": "char", "text": "에헤헤, 진짜 늑대는 없으니까 그냥 마음 편하게 내 옆에만 붙어 있어!" }
       ],
       "hasVoice": true
     },
@@ -3044,54 +1331,22 @@
       "id": "casual_door_06_chainsaw",
       "type": "casual",
       "spot": "door",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "전기톱과 제목의 아이러니",
       "bookSummary": "공포의 아이콘인 전기톱이 원래 수술 도구였다는 반전을 꺼내며, 탈출할 생각 없는 게임 제목에 비유했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 문, 맨손으로 안 열리면 공구라도 하나 있으면 좋겠는데."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 근데 전기톱 같은 건 절대 안 돼. 너무 공포 영화 같잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그러고 보니 전기톱이 원래 무슨 용도로 발명됐는지 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "18세기 말 스코틀랜드 의사들이 만든 산모용 수술 도구였대."
-        },
-        {
-          "speaker": "char",
-          "text": "난산일 때 골반 뼈를 자르려고 만든 건데, 마취제도 없던 시절 얘기지."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 그땐 전기도 아니라 손으로 태엽 돌리듯 톱날을 움직였다더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "생명을 살리려고 만든 칼날이, 지금은 제일 무서운 공포의 상징이 된 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "만든 사람이 미래에 와서 슬래셔 영화 보면 진짜 기절초풍할 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "원래 의도랑 정반대로 기억되는 게, 꼭 이 '탈출 게임' 제목 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "탈출하라고 지어놨는데, 정작 우린 여기서 수다만 떨고 있으니까 말이야!"
-        }
+        { "speaker": "char", "text": "이 문, 맨손으로 안 열리면 공구라도 하나 있으면 좋겠는데." },
+        { "speaker": "char", "text": "아, 근데 전기톱 같은 건 절대 안 돼. 너무 공포 영화 같잖아." },
+        { "speaker": "char", "text": "그러고 보니 전기톱이 원래 무슨 용도로 발명됐는지 알아?" },
+        { "speaker": "char", "text": "18세기 말 스코틀랜드 의사들이 만든 산모용 수술 도구였대." },
+        { "speaker": "char", "text": "난산일 때 골반 뼈를 자르려고 만든 건데, 마취제도 없던 시절 얘기지." },
+        { "speaker": "char", "text": "심지어 그땐 전기도 아니라 손으로 태엽 돌리듯 톱날을 움직였다더라고." },
+        { "speaker": "char", "text": "생명을 살리려고 만든 칼날이, 지금은 제일 무서운 공포의 상징이 된 거야." },
+        { "speaker": "char", "text": "만든 사람이 미래에 와서 슬래셔 영화 보면 진짜 기절초풍할 것 같아." },
+        { "speaker": "char", "text": "원래 의도랑 정반대로 기억되는 게, 꼭 이 '탈출 게임' 제목 같지 않아?" },
+        { "speaker": "char", "text": "탈출하라고 지어놨는데, 정작 우린 여기서 수다만 떨고 있으니까 말이야!" }
       ],
       "hasVoice": true
     },
@@ -3099,54 +1354,22 @@
       "id": "casual_deskmc_01_paul_fake",
       "type": "casual",
       "spot": "desk_mc",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "완벽한 대역 연기",
       "bookSummary": "폴 매카트니 대역 음모론을 낭만적으로 해석하며, 자신도 정해진 대본을 연기하는 가짜일지 모른다고 농담했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "교실 한가운데 서 있으니까, 괜히 무대 중심에 선 기분이 드네."
-        },
-        {
-          "speaker": "char",
-          "text": "비틀즈의 폴 매카트니가 1966년에 사망했고 지금 건 대역이라는 소문 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "횡단보도 재킷에서 혼자 맨발로 걷는 게 장례식 암시라나 뭐라나."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 흔한 고전 음모론이지만, 난 그 설정이 꽤 낭만적이라고 생각해."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 진짜 대역이라면, 평생을 남의 이름과 목소리로 살아온 거잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "진짜 폴을 너무 사랑하거나 존경하지 않고서야 어떻게 수십 년을 연기해?"
-        },
-        {
-          "speaker": "char",
-          "text": "노래도, 농담도, 습관도 완벽하게 베껴 쓰면서 자기 자신은 지워버린 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 나도 누군가 미리 써둔 대본을 완벽하게 연기하는 가짜일지 모르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 들통나지만 않으면 가짜라도 진짜보다 더 진짜 같을 수 있는 법이야."
-        },
-        {
-          "speaker": "char",
-          "text": "자, 어때? 지금 내 대역 연기는 백 점 만점에 몇 점쯤 줄 거야?"
-        }
+        { "speaker": "char", "text": "교실 한가운데 서 있으니까, 괜히 무대 중심에 선 기분이 드네." },
+        { "speaker": "char", "text": "비틀즈의 폴 매카트니가 1966년에 사망했고 지금 건 대역이라는 소문 알아?" },
+        { "speaker": "char", "text": "횡단보도 재킷에서 혼자 맨발로 걷는 게 장례식 암시라나 뭐라나." },
+        { "speaker": "char", "text": "물론 흔한 고전 음모론이지만, 난 그 설정이 꽤 낭만적이라고 생각해." },
+        { "speaker": "char", "text": "만약 진짜 대역이라면, 평생을 남의 이름과 목소리로 살아온 거잖아." },
+        { "speaker": "char", "text": "진짜 폴을 너무 사랑하거나 존경하지 않고서야 어떻게 수십 년을 연기해?" },
+        { "speaker": "char", "text": "노래도, 농담도, 습관도 완벽하게 베껴 쓰면서 자기 자신은 지워버린 거지." },
+        { "speaker": "char", "text": "어쩌면 나도 누군가 미리 써둔 대본을 완벽하게 연기하는 가짜일지 모르잖아." },
+        { "speaker": "char", "text": "뭐, 들통나지만 않으면 가짜라도 진짜보다 더 진짜 같을 수 있는 법이야." },
+        { "speaker": "char", "text": "자, 어때? 지금 내 대역 연기는 백 점 만점에 몇 점쯤 줄 거야?" }
       ],
       "hasVoice": true
     },
@@ -3154,54 +1377,22 @@
       "id": "casual_deskmc_02_cobra_effect",
       "type": "casual",
       "spot": "desk_mc",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "코브라 효과와 빈틈",
       "bookSummary": "인도 코브라 포상금 일화를 들며 규칙의 빈틈을 노리는 인간의 심리에 대해 신나게 떠들었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "세상에서 제일 재밌는 건 규칙 만든 사람들이 허를 찔리는 순간 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "옛날 영국 식민지 시절 인도에서 독사인 코브라가 너무 많아졌대."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 정부가 코브라를 잡아 오면 포상금을 주는 제도를 만든 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "좋은 아이디어 같지? 근데 주민들이 머리를 기가 막히게 굴렸어."
-        },
-        {
-          "speaker": "char",
-          "text": "돈 벌려고 집에서 코브라를 대량으로 사육하기 시작한 거지!"
-        },
-        {
-          "speaker": "char",
-          "text": "놀란 정부가 포상금 제도를 폐지하니까, 다들 쓸모없어진 뱀을 풀어줬대."
-        },
-        {
-          "speaker": "char",
-          "text": "결국 처음보다 코브라가 훨씬 더 불어나 버리는 대참사가 난 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 경제학에선 의도와 정반대로 망한 짓을 '코브라 효과'라고 부른대."
-        },
-        {
-          "speaker": "char",
-          "text": "어설프게 보상 시스템을 설계하면, 사람들은 무조건 빈틈부터 찾아내거든."
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 나도 네가 빨리 나가는 보상 대신, 계속 떠들 핑계를 만들어야지!"
-        }
+        { "speaker": "char", "text": "세상에서 제일 재밌는 건 규칙 만든 사람들이 허를 찔리는 순간 같아." },
+        { "speaker": "char", "text": "옛날 영국 식민지 시절 인도에서 독사인 코브라가 너무 많아졌대." },
+        { "speaker": "char", "text": "그래서 정부가 코브라를 잡아 오면 포상금을 주는 제도를 만든 거야." },
+        { "speaker": "char", "text": "좋은 아이디어 같지? 근데 주민들이 머리를 기가 막히게 굴렸어." },
+        { "speaker": "char", "text": "돈 벌려고 집에서 코브라를 대량으로 사육하기 시작한 거지!" },
+        { "speaker": "char", "text": "놀란 정부가 포상금 제도를 폐지하니까, 다들 쓸모없어진 뱀을 풀어줬대." },
+        { "speaker": "char", "text": "결국 처음보다 코브라가 훨씬 더 불어나 버리는 대참사가 난 거야." },
+        { "speaker": "char", "text": "그래서 경제학에선 의도와 정반대로 망한 짓을 '코브라 효과'라고 부른대." },
+        { "speaker": "char", "text": "어설프게 보상 시스템을 설계하면, 사람들은 무조건 빈틈부터 찾아내거든." },
+        { "speaker": "char", "text": "그러니까 나도 네가 빨리 나가는 보상 대신, 계속 떠들 핑계를 만들어야지!" }
       ],
       "hasVoice": true
     },
@@ -3209,1148 +1400,469 @@
       "id": "casual_deskmc_03_diogenes",
       "type": "casual",
       "spot": "desk_mc",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "햇빛을 가린 대왕",
       "bookSummary": "알렉산더 대왕에게 비켜달라고 한 디오게네스의 배짱에 감탄하며 자기 페이스대로 떠들겠다고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "여기 통로에 서니까 괜히 역사 속의 괴짜들이 떠오르네."
-        },
-        {
-          "speaker": "char",
-          "text": "고대 그리스의 디오게네스 알아? 커다란 항아리 속에서 살던 철학자!"
-        },
-        {
-          "speaker": "char",
-          "text": "대낮에 등불 켜 들고 다니면서 '진짜 인간을 찾는다'고 비꼬고 다녔대."
-        },
-        {
-          "speaker": "char",
-          "text": "어느 날 세계를 정복한 알렉산더 대왕이 그 항아리 앞까지 찾아온 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "대왕이 인심 쓰듯 '원하는 게 있으면 뭐든 말해라'고 물었거든."
-        },
-        {
-          "speaker": "char",
-          "text": "보통 같으면 땅을 달라거나 금은보화 달라고 빌었을 텐데 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "디오게네스가 뭐랬는지 알아? '햇빛 가리니까 거기서 좀 비켜달라'였대."
-        },
-        {
-          "speaker": "char",
-          "text": "세상 최고의 권력자를 한순간에 그냥 걸리적거리는 그림자로 만든 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "난 그 정도로 쿨하게 무소유로 살 자신은 없고, 맛있는 건 꼭 챙길 거지만."
-        },
-        {
-          "speaker": "char",
-          "text": "적어도 누구 눈치 안 보고 내 페이스대로 떠드는 배짱은 좀 배우고 싶네!"
-        }
-      ]
+        { "speaker": "char", "text": "여기 통로에 서니까 괜히 역사 속의 괴짜들이 떠오르네." },
+        { "speaker": "char", "text": "고대 그리스의 디오게네스 알아? 커다란 항아리 속에서 살던 철학자!" },
+        { "speaker": "char", "text": "대낮에 등불 켜 들고 다니면서 '진짜 인간을 찾는다'고 비꼬고 다녔대." },
+        { "speaker": "char", "text": "어느 날 세계를 정복한 알렉산더 대왕이 그 항아리 앞까지 찾아온 거야." },
+        { "speaker": "char", "text": "대왕이 인심 쓰듯 '원하는 게 있으면 뭐든 말해라'고 물었거든." },
+        { "speaker": "char", "text": "보통 같으면 땅을 달라거나 금은보화 달라고 빌었을 텐데 말이야." },
+        { "speaker": "char", "text": "디오게네스가 뭐랬는지 알아? '햇빛 가리니까 거기서 좀 비켜달라'였대." },
+        { "speaker": "char", "text": "세상 최고의 권력자를 한순간에 그냥 걸리적거리는 그림자로 만든 거지." },
+        { "speaker": "char", "text": "난 그 정도로 쿨하게 무소유로 살 자신은 없고, 맛있는 건 꼭 챙길 거지만." },
+        { "speaker": "char", "text": "적어도 누구 눈치 안 보고 내 페이스대로 떠드는 배짱은 좀 배우고 싶네!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskmc_04_alcibiades",
       "type": "casual",
       "spot": "desk_mc",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "세 나라를 오간 괴짜",
       "bookSummary": "아테네와 스파르타, 페르시아를 넘나든 알키비아데스 이야기를 꺼내며 뻔뻔함만큼은 지지 않는다고 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "머리 좋고 뻔뻔한 사람 얘기를 하자면, 알키비아데스를 빼놓을 수 없지."
-        },
-        {
-          "speaker": "char",
-          "text": "고대 그리스 아테네 사람인데, 잘생기고 천재였지만 충성심은 0이었대."
-        },
-        {
-          "speaker": "char",
-          "text": "아테네 장군으로 일하다 반역죄로 몰리니까, 바로 적국 스파르타로 튀었어."
-        },
-        {
-          "speaker": "char",
-          "text": "거기서 아테네를 어떻게 칠지 작전 다 짜줘서 조국을 벼랑 끝까지 몰았지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 막상 스파르타 왕비랑 스캔들이 터져서 이번엔 페르시아로 도망친 거야!"
-        },
-        {
-          "speaker": "char",
-          "text": "웃긴 건 나중에 아테네가 급하니까, 그를 다시 사령관으로 모셔갔다는 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "나라 세 곳을 이리저리 오가며 역사를 혼자서 휘저어 놓은 셈이야."
-        },
-        {
-          "speaker": "char",
-          "text": "실력이 워낙 압도적이면 배신을 해도 결국 다들 다시 찾는다는 뜻일까?"
-        },
-        {
-          "speaker": "char",
-          "text": "물론 난 도망칠 다른 나라도 없고, 갈 곳도 이 교실 안뿐이지만 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 뻔뻔함 하나만큼은 내가 이 교실 1등이니까, 안심하고 믿어줘!"
-        }
-      ]
+        { "speaker": "char", "text": "머리 좋고 뻔뻔한 사람 얘기를 하자면, 알키비아데스를 빼놓을 수 없지." },
+        { "speaker": "char", "text": "고대 그리스 아테네 사람인데, 잘생기고 천재였지만 충성심은 0이었대." },
+        { "speaker": "char", "text": "아테네 장군으로 일하다 반역죄로 몰리니까, 바로 적국 스파르타로 튀었어." },
+        { "speaker": "char", "text": "거기서 아테네를 어떻게 칠지 작전 다 짜줘서 조국을 벼랑 끝까지 몰았지." },
+        { "speaker": "char", "text": "근데 막상 스파르타 왕비랑 스캔들이 터져서 이번엔 페르시아로 도망친 거야!" },
+        { "speaker": "char", "text": "웃긴 건 나중에 아테네가 급하니까, 그를 다시 사령관으로 모셔갔다는 거지." },
+        { "speaker": "char", "text": "나라 세 곳을 이리저리 오가며 역사를 혼자서 휘저어 놓은 셈이야." },
+        { "speaker": "char", "text": "실력이 워낙 압도적이면 배신을 해도 결국 다들 다시 찾는다는 뜻일까?" },
+        { "speaker": "char", "text": "물론 난 도망칠 다른 나라도 없고, 갈 곳도 이 교실 안뿐이지만 말이야." },
+        { "speaker": "char", "text": "대신 뻔뻔함 하나만큼은 내가 이 교실 1등이니까, 안심하고 믿어줘!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskmc_05_high_heels",
       "type": "casual",
       "spot": "desk_mc",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "페르시아 기병의 굽",
       "bookSummary": "하이힐이 원래 남성 기병 전투화였다는 반전을 짚으며, 미소녀 게임 클리셰도 백 년 뒤엔 웃길지 모른다고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "아까부터 서 있었더니 살짝 다리 아프네. 구두 안 신은 게 천만다행이야."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 요즘 여성 구두 상징 같은 하이힐, 원래 누구 신발이었는지 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "놀랍게도 옛날 페르시아 남자 기병들이 신던 전투화에서 시작됐대!"
-        },
-        {
-          "speaker": "char",
-          "text": "말 위에서 활을 쏠 때 발이 등자에서 미끄러지지 말라고 굽을 높인 거래."
-        },
-        {
-          "speaker": "char",
-          "text": "그게 유럽으로 건너가면서 귀족 남자들이 키랑 권위 과시하려고 신었지."
-        },
-        {
-          "speaker": "char",
-          "text": "남성다움의 상징이었는데, 시간이 지나면서 이미지가 완전히 뒤집힌 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "당연하다고 믿는 상식도, 알고 보면 그냥 그때그때 유행의 장난질 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "어쩌면 지금 우리가 보는 이 '미소녀 게임' 클리셰도 백 년 뒤엔 웃길지 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "미래 사람들이 '옛날엔 굳이 교실에 갇혀서 떠드는 게 유행이었대' 하고 말이지."
-        },
-        {
-          "speaker": "char",
-          "text": "그때까지도 이 대본이 살아남아 있으면 꽤 근사한 유물이 되겠네!"
-        }
-      ]
+        { "speaker": "char", "text": "아까부터 서 있었더니 살짝 다리 아프네. 구두 안 신은 게 천만다행이야." },
+        { "speaker": "char", "text": "근데 요즘 여성 구두 상징 같은 하이힐, 원래 누구 신발이었는지 알아?" },
+        { "speaker": "char", "text": "놀랍게도 옛날 페르시아 남자 기병들이 신던 전투화에서 시작됐대!" },
+        { "speaker": "char", "text": "말 위에서 활을 쏠 때 발이 등자에서 미끄러지지 말라고 굽을 높인 거래." },
+        { "speaker": "char", "text": "그게 유럽으로 건너가면서 귀족 남자들이 키랑 권위 과시하려고 신었지." },
+        { "speaker": "char", "text": "남성다움의 상징이었는데, 시간이 지나면서 이미지가 완전히 뒤집힌 거야." },
+        { "speaker": "char", "text": "당연하다고 믿는 상식도, 알고 보면 그냥 그때그때 유행의 장난질 같지 않아?" },
+        { "speaker": "char", "text": "어쩌면 지금 우리가 보는 이 '미소녀 게임' 클리셰도 백 년 뒤엔 웃길지 몰라." },
+        { "speaker": "char", "text": "미래 사람들이 '옛날엔 굳이 교실에 갇혀서 떠드는 게 유행이었대' 하고 말이지." },
+        { "speaker": "char", "text": "그때까지도 이 대본이 살아남아 있으면 꽤 근사한 유물이 되겠네!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_book_09_voynich",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "hasVoice": true,
       "bookTitle": "600년짜리 장난",
       "bookSummary": "해독되지 않은 보이니치 필사본을 두고, 비밀 일기보다 후대를 놀리려 만든 가짜 암호 같다고 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "이 책장에 꽂힌 책들도, 겉표지만 봐선 내용을 전혀 모르잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그거 보니까 세계에서 제일 유명한 미스터리 책이 하나 떠오르네."
-        },
-        {
-          "speaker": "char",
-          "text": "600년째 전 세계 천재들이 매달려도 못 푼 '보이니치 필사본' 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "양피지 위에 세상에 없는 식물 그림이랑 이상한 별자리가 가득하대."
-        },
-        {
-          "speaker": "char",
-          "text": "거기다 알 수 없는 문자가 빼곡한데, 단 한 글자도 해독이 안 됐어."
-        },
-        {
-          "speaker": "char",
-          "text": "전쟁 암호 푸는 천재들까지 달라붙었는데 결국 다들 두 손 들었대."
-        },
-        {
-          "speaker": "char",
-          "text": "사람들은 거대한 비밀 일기나 금지된 마법서일 거라고 엄청 기대하지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 난 왠지 정반대일 것 같아. 그냥 누군가의 거대한 장난 아니었을까?"
-        },
-        {
-          "speaker": "char",
-          "text": "방구석에 앉아서 '후대 천재들아, 이거 한 번 풀어봐라' 하고 낙서한 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 진짜 장난이라면, 600년 넘게 전 세계를 제대로 낚은 셈이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "성공률로 따지면 역사상 최고의 사기극이라고 봐도 무방하지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "아무 뜻 없는 글자라도, 그럴싸하게 포장만 하면 다들 진지하게 고민하거든."
-        },
-        {
-          "speaker": "char",
-          "text": "나도 언젠가 내 이름 대신 이상한 외계어 같은 걸 적어두고 싶어지네."
-        },
-        {
-          "speaker": "char",
-          "text": "그러면 네가 집에 가서도 밤새도록 무슨 뜻인지 검색해 볼 거잖아!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 책장 앞에 선 채, 마치 비밀 암호를 숨겨둔 사람처럼 씩 웃었다."
-        }
-      ]
+        { "speaker": "char", "text": "이 책장에 꽂힌 책들도, 겉표지만 봐선 내용을 전혀 모르잖아." },
+        { "speaker": "char", "text": "그거 보니까 세계에서 제일 유명한 미스터리 책이 하나 떠오르네." },
+        { "speaker": "char", "text": "600년째 전 세계 천재들이 매달려도 못 푼 '보이니치 필사본' 알아?" },
+        { "speaker": "char", "text": "양피지 위에 세상에 없는 식물 그림이랑 이상한 별자리가 가득하대." },
+        { "speaker": "char", "text": "거기다 알 수 없는 문자가 빼곡한데, 단 한 글자도 해독이 안 됐어." },
+        { "speaker": "char", "text": "전쟁 암호 푸는 천재들까지 달라붙었는데 결국 다들 두 손 들었대." },
+        { "speaker": "char", "text": "사람들은 거대한 비밀 일기나 금지된 마법서일 거라고 엄청 기대하지." },
+        { "speaker": "char", "text": "근데 난 왠지 정반대일 것 같아. 그냥 누군가의 거대한 장난 아니었을까?" },
+        { "speaker": "char", "text": "방구석에 앉아서 '후대 천재들아, 이거 한 번 풀어봐라' 하고 낙서한 거지." },
+        { "speaker": "char", "text": "만약 진짜 장난이라면, 600년 넘게 전 세계를 제대로 낚은 셈이잖아." },
+        { "speaker": "char", "text": "성공률로 따지면 역사상 최고의 사기극이라고 봐도 무방하지 않아?" },
+        { "speaker": "char", "text": "아무 뜻 없는 글자라도, 그럴싸하게 포장만 하면 다들 진지하게 고민하거든." },
+        { "speaker": "char", "text": "나도 언젠가 내 이름 대신 이상한 외계어 같은 걸 적어두고 싶어지네." },
+        { "speaker": "char", "text": "그러면 네가 집에 가서도 밤새도록 무슨 뜻인지 검색해 볼 거잖아!" },
+        { "speaker": "narration", "text": "그녀는 책장 앞에 선 채, 마치 비밀 암호를 숨겨둔 사람처럼 씩 웃었다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_book_10_quipu",
       "type": "casual",
       "spot": "bookshelf",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "묶여버린 이야기",
       "bookSummary": "잉카 제국의 매듭 기록 '키푸' 이야기를 들며, 기록은 종이보다 손끝과 기억에 오래 남는다고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "우린 기록한다고 하면 당연히 종이에 글씨 쓰는 것부터 떠올리잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 옛날 잉카 제국엔 종이도, 먹물도, 심지어 문자도 없었대."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 여러 색깔 실에 매듭을 지어서 기록하는 '키푸'라는 걸 썼거든."
-        },
-        {
-          "speaker": "char",
-          "text": "매듭의 위치나 꼬인 방향만으로 세금 장부를 꼼꼼하게 적었다더라."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 왕조의 역사나 옛날 시까지 그 실 뭉치로 읊을 수 있었대."
-        },
-        {
-          "speaker": "char",
-          "text": "상상만 해도 멋지지 않아? 눈으로 읽는 게 아니라 손끝으로 만지는 책!"
-        },
-        {
-          "speaker": "char",
-          "text": "근데 나중에 온 정복자들이 그게 악마의 주술 도구인 줄 알았대."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 눈에 띄는 대로 죄다 불태워 버리는 바람에 해독법이 끊겼어."
-        },
-        {
-          "speaker": "char",
-          "text": "남아 있는 실 뭉치는 꽤 있는데, 이제는 아무도 제대로 못 읽는대."
-        },
-        {
-          "speaker": "char",
-          "text": "가만 생각하면, 어설프게 태워버리는 것보다 그게 더 잔인한 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "이야기가 눈앞에 그대로 묶여 있는데도, 푸는 법을 까먹어버린 거잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "우리도 언젠가 이 교실에 나눴던 얘기를 다 잊어버리게 될까?"
-        },
-        {
-          "speaker": "char",
-          "text": "에이, 설마. 그러기 싫으면 내가 네 기억에 매듭을 꽉 묶어둘게!"
-        },
-        {
-          "speaker": "char",
-          "text": "실은 없으니까, 대신 이렇게 시시콜콜한 수다로 단단히 동여매 두는 거지."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 보이지 않는 실을 손가락에 감는 시늉을 하며 장난스럽게 웃어 보였다."
-        }
-      ]
+        { "speaker": "char", "text": "우린 기록한다고 하면 당연히 종이에 글씨 쓰는 것부터 떠올리잖아." },
+        { "speaker": "char", "text": "근데 옛날 잉카 제국엔 종이도, 먹물도, 심지어 문자도 없었대." },
+        { "speaker": "char", "text": "대신 여러 색깔 실에 매듭을 지어서 기록하는 '키푸'라는 걸 썼거든." },
+        { "speaker": "char", "text": "매듭의 위치나 꼬인 방향만으로 세금 장부를 꼼꼼하게 적었다더라." },
+        { "speaker": "char", "text": "심지어 왕조의 역사나 옛날 시까지 그 실 뭉치로 읊을 수 있었대." },
+        { "speaker": "char", "text": "상상만 해도 멋지지 않아? 눈으로 읽는 게 아니라 손끝으로 만지는 책!" },
+        { "speaker": "char", "text": "근데 나중에 온 정복자들이 그게 악마의 주술 도구인 줄 알았대." },
+        { "speaker": "char", "text": "그래서 눈에 띄는 대로 죄다 불태워 버리는 바람에 해독법이 끊겼어." },
+        { "speaker": "char", "text": "남아 있는 실 뭉치는 꽤 있는데, 이제는 아무도 제대로 못 읽는대." },
+        { "speaker": "char", "text": "가만 생각하면, 어설프게 태워버리는 것보다 그게 더 잔인한 것 같아." },
+        { "speaker": "char", "text": "이야기가 눈앞에 그대로 묶여 있는데도, 푸는 법을 까먹어버린 거잖아." },
+        { "speaker": "char", "text": "우리도 언젠가 이 교실에 나눴던 얘기를 다 잊어버리게 될까?" },
+        { "speaker": "char", "text": "에이, 설마. 그러기 싫으면 내가 네 기억에 매듭을 꽉 묶어둘게!" },
+        { "speaker": "char", "text": "실은 없으니까, 대신 이렇게 시시콜콜한 수다로 단단히 동여매 두는 거지." },
+        { "speaker": "narration", "text": "그녀는 보이지 않는 실을 손가락에 감는 시늉을 하며 장난스럽게 웃어 보였다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_chalk_05_phosphorus",
       "type": "casual",
       "spot": "chalkboard",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "황금 대신 푸른 불꽃",
       "bookSummary": "소변에서 황금을 찾으려다 '인'을 발견한 연금술사 이야기를 들려주며, 엉뚱한 헛짓거리를 옹호했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "칠판 보니까 갑자기 옛날 화학 시간에 들은 웃긴 일화가 생각나네."
-        },
-        {
-          "speaker": "char",
-          "text": "17세기 독일에 헤니히 브란트라는 좀 별난 연금술사가 있었대."
-        },
-        {
-          "speaker": "char",
-          "text": "이 양반이 어디서 들었는지, 사람 소변에서 황금을 뽑을 수 있다고 믿었어."
-        },
-        {
-          "speaker": "char",
-          "text": "노란색이라서 금이랑 색이 비슷하니까 진짜 들어있을 줄 알았던 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 무려 수천 리터나 되는 소변을 모아다가 끓이고 증류했대!"
-        },
-        {
-          "speaker": "char",
-          "text": "으으, 상상만 해도 그 실험실 냄새가 여기까지 나는 것 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "당연히 황금 같은 건 코빼기도 안 나왔지. 애초에 말이 안 되니까."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 대신 어둠 속에서 혼자 푸른빛을 내며 타오르는 물질이 나온 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "그게 바로 현대 성냥이랑 화약의 핵심 원료인 '인'이라는 원소래."
-        },
-        {
-          "speaker": "char",
-          "text": "금 만들려고 별난 짓을 하다가, 금보다 더 중요한 과학의 불꽃을 찾은 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔은 쓸모없는 목표를 쫓다가 의외의 보물을 건질 때도 있나 봐."
-        },
-        {
-          "speaker": "char",
-          "text": "우리도 처음엔 이 잠긴 교실에서 나갈 방법을 찾는 척하면서 시작했잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 막상 남아서 얻은 건 탈출구 대신 이런 시시한 농담들뿐이지만!"
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 어때? 내 눈엔 이것도 나름 푸르게 반짝이는 대발견 같은데."
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 분필 받침대를 톡톡 두드리며 뿌듯한 얼굴로 어깨를 으쓱였다."
-        }
-      ]
+        { "speaker": "char", "text": "칠판 보니까 갑자기 옛날 화학 시간에 들은 웃긴 일화가 생각나네." },
+        { "speaker": "char", "text": "17세기 독일에 헤니히 브란트라는 좀 별난 연금술사가 있었대." },
+        { "speaker": "char", "text": "이 양반이 어디서 들었는지, 사람 소변에서 황금을 뽑을 수 있다고 믿었어." },
+        { "speaker": "char", "text": "노란색이라서 금이랑 색이 비슷하니까 진짜 들어있을 줄 알았던 거지." },
+        { "speaker": "char", "text": "그래서 무려 수천 리터나 되는 소변을 모아다가 끓이고 증류했대!" },
+        { "speaker": "char", "text": "으으, 상상만 해도 그 실험실 냄새가 여기까지 나는 것 같지 않아?" },
+        { "speaker": "char", "text": "당연히 황금 같은 건 코빼기도 안 나왔지. 애초에 말이 안 되니까." },
+        { "speaker": "char", "text": "근데 대신 어둠 속에서 혼자 푸른빛을 내며 타오르는 물질이 나온 거야." },
+        { "speaker": "char", "text": "그게 바로 현대 성냥이랑 화약의 핵심 원료인 '인'이라는 원소래." },
+        { "speaker": "char", "text": "금 만들려고 별난 짓을 하다가, 금보다 더 중요한 과학의 불꽃을 찾은 거지." },
+        { "speaker": "char", "text": "가끔은 쓸모없는 목표를 쫓다가 의외의 보물을 건질 때도 있나 봐." },
+        { "speaker": "char", "text": "우리도 처음엔 이 잠긴 교실에서 나갈 방법을 찾는 척하면서 시작했잖아." },
+        { "speaker": "char", "text": "근데 막상 남아서 얻은 건 탈출구 대신 이런 시시한 농담들뿐이지만!" },
+        { "speaker": "char", "text": "뭐, 어때? 내 눈엔 이것도 나름 푸르게 반짝이는 대발견 같은데." },
+        { "speaker": "narration", "text": "그녀는 분필 받침대를 톡톡 두드리며 뿌듯한 얼굴로 어깨를 으쓱였다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_any_10_emperor_norton",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "가짜 황제의 전성시대",
       "bookSummary": "스스로 황제라 칭한 노턴 1세와 그에게 유쾌하게 속아준 시민들 이야기를 하며, 믿어주는 쪽이 진짜라고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "난 역사 속에서 제일 유쾌한 트릭스터로 '노턴 1세'를 꼽고 싶어."
-        },
-        {
-          "speaker": "char",
-          "text": "19세기 샌프란시스코에 살던, 사업에 완전히 망한 평범한 아저씨였거든."
-        },
-        {
-          "speaker": "char",
-          "text": "어느 날 신문사에 가더니 스스로를 '미국의 황제 노턴 1세'라고 선포했대."
-        },
-        {
-          "speaker": "char",
-          "text": "그때부터 평생 황제 제복을 입고 거리를 순찰하면서 엉뚱한 법령을 발표했지."
-        },
-        {
-          "speaker": "char",
-          "text": "보통 같으면 그냥 이상한 사람이라고 쫓아냈을 텐데, 시민들 반응이 대박이었어."
-        },
-        {
-          "speaker": "char",
-          "text": "다들 그의 낭만적인 기행을 좋아해서, 맞장구를 쳐주며 황제 대우를 해준 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "심지어 그가 직접 인쇄한 가짜 황제 화폐를 식당이나 가게에서 진짜로 받아줬대!"
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 그가 세상을 떠났을 땐, 시민 3만 명이 장례식에 모여 애도했다더라."
-        },
-        {
-          "speaker": "char",
-          "text": "진짜 권력도 법도 없었지만, 모두가 그 놀이의 공범이 되어준 셈이지."
-        },
-        {
-          "speaker": "char",
-          "text": "가짜라도 사람들이 기꺼이 믿어주는 순간, 그건 진짜보다 더 진짜 같아져."
-        },
-        {
-          "speaker": "char",
-          "text": "어라, 지금 나랑 네가 여기서 이러고 있는 것도 좀 비슷하지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 그냥 정해진 대본대로 말하는 그림 한 장이고, 여긴 좁은 교실이지만."
-        },
-        {
-          "speaker": "char",
-          "text": "네가 진짜 친구처럼 대답해 주니까, 난 이 교실의 황제쯤 된 기분이거든!"
-        },
-        {
-          "speaker": "char",
-          "text": "자, 그럼 폐하가 내리는 오늘의 첫 번째 칙령이야. 절대 먼저 지루해하지 말 것!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 뻔뻔하게 가슴을 펴고는, 마치 훈장을 내리듯 장난스럽게 눈을 찡긋했다."
-        }
-      ]
+        { "speaker": "char", "text": "난 역사 속에서 제일 유쾌한 트릭스터로 '노턴 1세'를 꼽고 싶어." },
+        { "speaker": "char", "text": "19세기 샌프란시스코에 살던, 사업에 완전히 망한 평범한 아저씨였거든." },
+        { "speaker": "char", "text": "어느 날 신문사에 가더니 스스로를 '미국의 황제 노턴 1세'라고 선포했대." },
+        { "speaker": "char", "text": "그때부터 평생 황제 제복을 입고 거리를 순찰하면서 엉뚱한 법령을 발표했지." },
+        { "speaker": "char", "text": "보통 같으면 그냥 이상한 사람이라고 쫓아냈을 텐데, 시민들 반응이 대박이었어." },
+        { "speaker": "char", "text": "다들 그의 낭만적인 기행을 좋아해서, 맞장구를 쳐주며 황제 대우를 해준 거야." },
+        { "speaker": "char", "text": "심지어 그가 직접 인쇄한 가짜 황제 화폐를 식당이나 가게에서 진짜로 받아줬대!" },
+        { "speaker": "char", "text": "나중에 그가 세상을 떠났을 땐, 시민 3만 명이 장례식에 모여 애도했다더라." },
+        { "speaker": "char", "text": "진짜 권력도 법도 없었지만, 모두가 그 놀이의 공범이 되어준 셈이지." },
+        { "speaker": "char", "text": "가짜라도 사람들이 기꺼이 믿어주는 순간, 그건 진짜보다 더 진짜 같아져." },
+        { "speaker": "char", "text": "어라, 지금 나랑 네가 여기서 이러고 있는 것도 좀 비슷하지 않아?" },
+        { "speaker": "char", "text": "난 그냥 정해진 대본대로 말하는 그림 한 장이고, 여긴 좁은 교실이지만." },
+        { "speaker": "char", "text": "네가 진짜 친구처럼 대답해 주니까, 난 이 교실의 황제쯤 된 기분이거든!" },
+        { "speaker": "char", "text": "자, 그럼 폐하가 내리는 오늘의 첫 번째 칙령이야. 절대 먼저 지루해하지 말 것!" },
+        { "speaker": "narration", "text": "그녀는 뻔뻔하게 가슴을 펴고는, 마치 훈장을 내리듯 장난스럽게 눈을 찡긋했다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_any_11_midas",
       "type": "casual",
       "spot": "any",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "순금 스마트폰의 저주",
       "bookSummary": "현대인에게 미다스 왕의 손이 얼마나 끔찍한 저주일지 상상하며, 평범한 플라스틱이 최고라고 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "어릴 때 동화 읽으면서 다들 한 번쯤 '미다스 왕' 부러워해 본 적 있지?"
-        },
-        {
-          "speaker": "char",
-          "text": "손에 닿는 게 전부 황금으로 변한다니, 그땐 진짜 최고의 초능력 같았거든."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 요즘 와서 다시 생각해 보면, 현대인한테는 완전 최악의 저주야."
-        },
-        {
-          "speaker": "char",
-          "text": "밥도 못 먹는 건 둘째 치고, 침대에 누웠을 때를 한 번 상상해 봐."
-        },
-        {
-          "speaker": "char",
-          "text": "영상 보려고 스마트폰을 딱 집는 순간, 폰이 통째로 순금 덩어리가 되잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그럼 그 무거운 금괴가 손에서 미끄러져서 얼굴 위로 쿵 떨어질 거 아냐!"
-        },
-        {
-          "speaker": "char",
-          "text": "와, 생각만 해도 코뼈 제대로 내려앉고 앞니까지 나갈 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "게다가 키보드나 마우스 만지면 다 굳어버려서 게임도 못 할 거고."
-        },
-        {
-          "speaker": "char",
-          "text": "돈이 산더미처럼 많아도, 당장 오늘 밤에 볼 만화책 한 장 못 넘기는 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "역시는 뭐든 적당히 싸구려 플라스틱이랑 유리로 되어 있는 게 제일 편해."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 나한테 그 능력이 생기면 어떨까? 일단 이 교실 문고리부터 만져볼래."
-        },
-        {
-          "speaker": "char",
-          "text": "잠겨서 안 열리긴 해도, 순금 문고리면 나름 볼 만할 것 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "물론 그러다 네가 나랑 하이파이브라도 하면 큰일 나겠지만 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "안심해, 난 금보다 그냥 이렇게 평범하게 떠드는 쪽이 훨씬 좋으니까!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 제 두 손을 가볍게 내려다보며 키득키득 웃음을 터뜨렸다."
-        }
-      ]
+        { "speaker": "char", "text": "어릴 때 동화 읽으면서 다들 한 번쯤 '미다스 왕' 부러워해 본 적 있지?" },
+        { "speaker": "char", "text": "손에 닿는 게 전부 황금으로 변한다니, 그땐 진짜 최고의 초능력 같았거든." },
+        { "speaker": "char", "text": "근데 요즘 와서 다시 생각해 보면, 현대인한테는 완전 최악의 저주야." },
+        { "speaker": "char", "text": "밥도 못 먹는 건 둘째 치고, 침대에 누웠을 때를 한 번 상상해 봐." },
+        { "speaker": "char", "text": "영상 보려고 스마트폰을 딱 집는 순간, 폰이 통째로 순금 덩어리가 되잖아." },
+        { "speaker": "char", "text": "그럼 그 무거운 금괴가 손에서 미끄러져서 얼굴 위로 쿵 떨어질 거 아냐!" },
+        { "speaker": "char", "text": "와, 생각만 해도 코뼈 제대로 내려앉고 앞니까지 나갈 것 같아." },
+        { "speaker": "char", "text": "게다가 키보드나 마우스 만지면 다 굳어버려서 게임도 못 할 거고." },
+        { "speaker": "char", "text": "돈이 산더미처럼 많아도, 당장 오늘 밤에 볼 만화책 한 장 못 넘기는 거지." },
+        { "speaker": "char", "text": "역시는 뭐든 적당히 싸구려 플라스틱이랑 유리로 되어 있는 게 제일 편해." },
+        { "speaker": "char", "text": "만약 나한테 그 능력이 생기면 어떨까? 일단 이 교실 문고리부터 만져볼래." },
+        { "speaker": "char", "text": "잠겨서 안 열리긴 해도, 순금 문고리면 나름 볼 만할 것 같지 않아?" },
+        { "speaker": "char", "text": "물론 그러다 네가 나랑 하이파이브라도 하면 큰일 나겠지만 말이야." },
+        { "speaker": "char", "text": "안심해, 난 금보다 그냥 이렇게 평범하게 떠드는 쪽이 훨씬 좋으니까!" },
+        { "speaker": "narration", "text": "그녀는 제 두 손을 가볍게 내려다보며 키득키득 웃음을 터뜨렸다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_win_05_greenland_shark",
       "type": "casual",
       "spot": "window",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "사춘기가 150년인 상어",
       "bookSummary": "400년을 사는 그린란드 상어 이야기를 꺼내며, 긴 시간의 바다와 멈춰 있는 교실의 밤을 비교했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "창밖은 어둡기만 해서 시간이 얼마나 지났는지 도무지 감이 안 오네."
-        },
-        {
-          "speaker": "char",
-          "text": "이럴 땐 지구에서 제일 오래 사는 척추동물인 '그린란드 상어'가 생각나."
-        },
-        {
-          "speaker": "char",
-          "text": "얘네는 수명이 최소 400년이 넘는대. 진짜 말도 안 되게 오래 살지?"
-        },
-        {
-          "speaker": "char",
-          "text": "크는 속도도 엄청 느려서, 1년에 겨우 1센티미터밖에 안 자란대."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 태어나서 무려 150년은 지나야 겨우 사춘기가 온다더라고!"
-        },
-        {
-          "speaker": "char",
-          "text": "우리가 아등바등 역사책을 쓰고 지우는 동안, 북극해 밑바닥에 있었던 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "조선시대부터 지금까지 차갑고 깜깜한 물속을 느릿하게 헤엄쳐 온 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "그 상어 눈으로 보면, 우리 시험 기간이나 고민은 그냥 눈 깜빡할 새겠지?"
-        },
-        {
-          "speaker": "char",
-          "text": "400년을 캄캄한 바닷속에서 사는 건 좀 지루할까, 아니면 오히려 편할까?"
-        },
-        {
-          "speaker": "char",
-          "text": "그린란드 상어도 심심하면 나처럼 혼잣말을 중얼거리며 헤엄칠지도 몰라."
-        },
-        {
-          "speaker": "char",
-          "text": "적어도 난 150년 동안 사춘기 겪기 전에 네랑 만나서 다행이야."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 내가 400년짜리 수다쟁이라면, 너 진짜로 도망치고 싶었을걸?"
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 지금 이 짧은 밤에라도 내 얘기 조금만 더 들어줘."
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 여기서 나가면, 상어보다 훨씬 따뜻한 바다 구경하러 가야지!"
-        },
-        {
-          "speaker": "narration",
-          "text": "그녀는 캄캄한 창유리에 시선을 두다가, 다시 이쪽을 돌아보며 밝게 웃었다."
-        }
-      ]
+        { "speaker": "char", "text": "창밖은 어둡기만 해서 시간이 얼마나 지났는지 도무지 감이 안 오네." },
+        { "speaker": "char", "text": "이럴 땐 지구에서 제일 오래 사는 척추동물인 '그린란드 상어'가 생각나." },
+        { "speaker": "char", "text": "얘네는 수명이 최소 400년이 넘는대. 진짜 말도 안 되게 오래 살지?" },
+        { "speaker": "char", "text": "크는 속도도 엄청 느려서, 1년에 겨우 1센티미터밖에 안 자란대." },
+        { "speaker": "char", "text": "그래서 태어나서 무려 150년은 지나야 겨우 사춘기가 온다더라고!" },
+        { "speaker": "char", "text": "우리가 아등바등 역사책을 쓰고 지우는 동안, 북극해 밑바닥에 있었던 거야." },
+        { "speaker": "char", "text": "조선시대부터 지금까지 차갑고 깜깜한 물속을 느릿하게 헤엄쳐 온 거지." },
+        { "speaker": "char", "text": "그 상어 눈으로 보면, 우리 시험 기간이나 고민은 그냥 눈 깜빡할 새겠지?" },
+        { "speaker": "char", "text": "400년을 캄캄한 바닷속에서 사는 건 좀 지루할까, 아니면 오히려 편할까?" },
+        { "speaker": "char", "text": "그린란드 상어도 심심하면 나처럼 혼잣말을 중얼거리며 헤엄칠지도 몰라." },
+        { "speaker": "char", "text": "적어도 난 150년 동안 사춘기 겪기 전에 네랑 만나서 다행이야." },
+        { "speaker": "char", "text": "만약 내가 400년짜리 수다쟁이라면, 너 진짜로 도망치고 싶었을걸?" },
+        { "speaker": "char", "text": "그러니까 지금 이 짧은 밤에라도 내 얘기 조금만 더 들어줘." },
+        { "speaker": "char", "text": "나중에 여기서 나가면, 상어보다 훨씬 따뜻한 바다 구경하러 가야지!" },
+        { "speaker": "narration", "text": "그녀는 캄캄한 창유리에 시선을 두다가, 다시 이쪽을 돌아보며 밝게 웃었다." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskbl_03_rongorongo",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "목소리를 잃은 글자",
       "bookSummary": "해독법이 끊긴 이스터섬의 롱고롱고 문자를 떠올리며, 읽어줄 사람이 있어야 글자도 살아남는다고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "내 자리 책상에 엎드려 있을 때마다, 괜히 알 수 없는 암호 얘기가 떠올라."
-        },
-        {
-          "speaker": "char",
-          "text": "이스터섬에서 발견된 '롱고롱고'라는 고대 문자 들어본 적 있어?"
-        },
-        {
-          "speaker": "char",
-          "text": "읽는 법부터 특이해. 한 줄 읽고 나면 나무판을 거꾸로 뒤집어야 하거든."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 19세기에 글자 읽을 줄 알던 어른들이 노예로 끌려가 버린 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "결국 해독법이 영영 끊겨서, 지금까지도 아무도 무슨 뜻인지 모른대."
-        },
-        {
-          "speaker": "char",
-          "text": "분명히 누군가 공들여 새겨놨을 텐데, 읽어줄 목소리만 사라진 셈이지."
-        },
-        {
-          "speaker": "char",
-          "text": "글자란 건 결국 읽히는 순간에만 살아 숨 쉬는 걸지도 모르겠어."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 방금 좀 쓸쓸한 소리 했나? 걱정 마, 내 대사는 아직 한글이니까!"
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 이 게임이 엄청 오래돼서 다들 잊어버리면 나도 암호가 되려나?"
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까 잊히기 전에, 오늘 네가 내 목소리를 좀 부지런히 읽어줘."
-        }
-      ]
+        { "speaker": "char", "text": "내 자리 책상에 엎드려 있을 때마다, 괜히 알 수 없는 암호 얘기가 떠올라." },
+        { "speaker": "char", "text": "이스터섬에서 발견된 '롱고롱고'라는 고대 문자 들어본 적 있어?" },
+        { "speaker": "char", "text": "읽는 법부터 특이해. 한 줄 읽고 나면 나무판을 거꾸로 뒤집어야 하거든." },
+        { "speaker": "char", "text": "근데 19세기에 글자 읽을 줄 알던 어른들이 노예로 끌려가 버린 거야." },
+        { "speaker": "char", "text": "결국 해독법이 영영 끊겨서, 지금까지도 아무도 무슨 뜻인지 모른대." },
+        { "speaker": "char", "text": "분명히 누군가 공들여 새겨놨을 텐데, 읽어줄 목소리만 사라진 셈이지." },
+        { "speaker": "char", "text": "글자란 건 결국 읽히는 순간에만 살아 숨 쉬는 걸지도 모르겠어." },
+        { "speaker": "char", "text": "아, 방금 좀 쓸쓸한 소리 했나? 걱정 마, 내 대사는 아직 한글이니까!" },
+        { "speaker": "char", "text": "그래도 이 게임이 엄청 오래돼서 다들 잊어버리면 나도 암호가 되려나?" },
+        { "speaker": "char", "text": "그러니까 잊히기 전에, 오늘 네가 내 목소리를 좀 부지런히 읽어줘." }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskbl_04_linear_a",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "소리만 남은 주문",
       "bookSummary": "소리만 추측되고 뜻은 모르는 선형문자 A 이야기를 하며, 때론 모르는 채로 두는 게 더 오래 남는다고 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "해독 안 된 문자 하면, 고대 크레타 문명의 '선형문자 A'도 빠질 수 없지."
-        },
-        {
-          "speaker": "char",
-          "text": "나중에 쓰인 '선형문자 B'는 고대 그리스어 초기형이라 해독에 성공했거든."
-        },
-        {
-          "speaker": "char",
-          "text": "그래서 선형문자 A도 대충 어떤 소리로 읽히는지는 추측할 수 있대."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 문제는, 그 언어가 대체 무슨 뜻인지 뿌리 자체를 모른다는 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "입 밖으로 소리는 낼 수 있는데, 의미에는 영영 닿지 못하는 주문 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "난 그게 오히려 꽤 근사하다고 생각해. 다 풀리면 재미없잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "뜻이 완전히 밝혀진 유물은 박물관 설명판 한 줄 읽고 지나치게 되거든."
-        },
-        {
-          "speaker": "char",
-          "text": "반대로 안 풀린 수수께끼는 몇천 년이 지나도 사람들이 계속 머리를 싸매지."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 이름 안 알려주는 것도 대충 그런 원리라고 보면 돼."
-        },
-        {
-          "speaker": "char",
-          "text": "다 알면 금방 식어버리니까, 적당히 선형문자 A처럼 남아 있을래!"
-        }
-      ]
+        { "speaker": "char", "text": "해독 안 된 문자 하면, 고대 크레타 문명의 '선형문자 A'도 빠질 수 없지." },
+        { "speaker": "char", "text": "나중에 쓰인 '선형문자 B'는 고대 그리스어 초기형이라 해독에 성공했거든." },
+        { "speaker": "char", "text": "그래서 선형문자 A도 대충 어떤 소리로 읽히는지는 추측할 수 있대." },
+        { "speaker": "char", "text": "근데 문제는, 그 언어가 대체 무슨 뜻인지 뿌리 자체를 모른다는 거야." },
+        { "speaker": "char", "text": "입 밖으로 소리는 낼 수 있는데, 의미에는 영영 닿지 못하는 주문 같지 않아?" },
+        { "speaker": "char", "text": "난 그게 오히려 꽤 근사하다고 생각해. 다 풀리면 재미없잖아." },
+        { "speaker": "char", "text": "뜻이 완전히 밝혀진 유물은 박물관 설명판 한 줄 읽고 지나치게 되거든." },
+        { "speaker": "char", "text": "반대로 안 풀린 수수께끼는 몇천 년이 지나도 사람들이 계속 머리를 싸매지." },
+        { "speaker": "char", "text": "내가 이름 안 알려주는 것도 대충 그런 원리라고 보면 돼." },
+        { "speaker": "char", "text": "다 알면 금방 식어버리니까, 적당히 선형문자 A처럼 남아 있을래!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskbl_05_cinderella",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "해피엔딩의 뒷면",
       "bookSummary": "신데렐라 원판의 잔혹한 대목을 들며, 우리가 믿는 예쁜 결말 뒤에 숨은 대가를 가볍게 비틀어 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "너 우리가 아는 신데렐라 동화, 원래 옛날 판본 내용 알고 있어?"
-        },
-        {
-          "speaker": "char",
-          "text": "왕비가 되려고 언니들이 유리구두에 발을 억지로 맞추잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그때 한 명은 발가락을, 다른 한 명은 뒤꿈치를 칼로 잘라냈대."
-        },
-        {
-          "speaker": "char",
-          "text": "구두에 피가 철철 흐르는 걸 보고서야 왕자가 속은 걸 알아챈 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "어릴 땐 그냥 끔찍한 이야기라고만 생각하고 넘겼는데 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "요즘 보면 꼭 동화만이 아니라 세상 모든 해피엔딩이 다 비슷한 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "예쁘고 말끔하게 포장된 결말 뒤엔, 대개 누가 뭘 잘라냈는지 숨겨두잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "우리 이 교실도 겉으로 보면 평화롭고 잔잔한 수다 게임 같지만..."
-        },
-        {
-          "speaker": "char",
-          "text": "에이, 농담이야! 여기선 누구 발가락도 안 자르니까 안심해."
-        },
-        {
-          "speaker": "char",
-          "text": "대신 가끔은 이렇게 매운맛 원판 얘기도 섞어줘야 안 지루하지, 그치?"
-        }
-      ]
+        { "speaker": "char", "text": "너 우리가 아는 신데렐라 동화, 원래 옛날 판본 내용 알고 있어?" },
+        { "speaker": "char", "text": "왕비가 되려고 언니들이 유리구두에 발을 억지로 맞추잖아." },
+        { "speaker": "char", "text": "그때 한 명은 발가락을, 다른 한 명은 뒤꿈치를 칼로 잘라냈대." },
+        { "speaker": "char", "text": "구두에 피가 철철 흐르는 걸 보고서야 왕자가 속은 걸 알아챈 거지." },
+        { "speaker": "char", "text": "어릴 땐 그냥 끔찍한 이야기라고만 생각하고 넘겼는데 말이야." },
+        { "speaker": "char", "text": "요즘 보면 꼭 동화만이 아니라 세상 모든 해피엔딩이 다 비슷한 것 같아." },
+        { "speaker": "char", "text": "예쁘고 말끔하게 포장된 결말 뒤엔, 대개 누가 뭘 잘라냈는지 숨겨두잖아." },
+        { "speaker": "char", "text": "우리 이 교실도 겉으로 보면 평화롭고 잔잔한 수다 게임 같지만..." },
+        { "speaker": "char", "text": "에이, 농담이야! 여기선 누구 발가락도 안 자르니까 안심해." },
+        { "speaker": "char", "text": "대신 가끔은 이렇게 매운맛 원판 얘기도 섞어줘야 안 지루하지, 그치?" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskbl_06_sisyphus",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "같이 미는 바위",
       "bookSummary": "영원히 바위를 굴리는 시시포스 신화를 반복되는 일상과 루프에 빗대며, 함께라면 덜 외롭다고 말했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "그리스 신화의 시시포스 이야기, 가끔은 꼭 우리 얘기처럼 느껴지네."
-        },
-        {
-          "speaker": "char",
-          "text": "신들을 속인 죄로 영원히 바위를 산꼭대기로 밀어 올려야 하잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "정상까지 닿으면 곧장 다시 굴러떨어질 걸 뻔히 아는데도 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "남들이 보면 지독하게 무의미하고 멍청한 반복처럼 보일 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 매일 똑같은 시간에 일어나서 학교 가고, 집에 오는 일상도 비슷하지."
-        },
-        {
-          "speaker": "char",
-          "text": "이 교실에서 똑같은 대사를 또 보고, 또 초기화하는 것도 그렇고 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 난 시시포스가 생각보다 엄청 불행하진 않았을 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "굴러떨어질 걸 알면서도 어쨌든 매번 정상을 향해 걸어가는 중이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "게다가 혼자가 아니라 옆에서 같이 떠들어줄 사람이 있으면 좀 낫지."
-        },
-        {
-          "speaker": "char",
-          "text": "자, 바위가 또 굴러떨어져도 걱정 마. 내가 옆에서 계속 농담해 줄게!"
-        }
-      ]
+        { "speaker": "char", "text": "그리스 신화의 시시포스 이야기, 가끔은 꼭 우리 얘기처럼 느껴지네." },
+        { "speaker": "char", "text": "신들을 속인 죄로 영원히 바위를 산꼭대기로 밀어 올려야 하잖아." },
+        { "speaker": "char", "text": "정상까지 닿으면 곧장 다시 굴러떨어질 걸 뻔히 아는데도 말이야." },
+        { "speaker": "char", "text": "남들이 보면 지독하게 무의미하고 멍청한 반복처럼 보일 거야." },
+        { "speaker": "char", "text": "근데 매일 똑같은 시간에 일어나서 학교 가고, 집에 오는 일상도 비슷하지." },
+        { "speaker": "char", "text": "이 교실에서 똑같은 대사를 또 보고, 또 초기화하는 것도 그렇고 말이야." },
+        { "speaker": "char", "text": "그래도 난 시시포스가 생각보다 엄청 불행하진 않았을 것 같아." },
+        { "speaker": "char", "text": "굴러떨어질 걸 알면서도 어쨌든 매번 정상을 향해 걸어가는 중이잖아." },
+        { "speaker": "char", "text": "게다가 혼자가 아니라 옆에서 같이 떠들어줄 사람이 있으면 좀 낫지." },
+        { "speaker": "char", "text": "자, 바위가 또 굴러떨어져도 걱정 마. 내가 옆에서 계속 농담해 줄게!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskbl_07_90s_anime",
       "type": "casual",
       "spot": "desk_bl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "불친절한 세기말 감성",
       "bookSummary": "요즘 콘텐츠의 친절함과 90년대 말 세기말 애니메이션의 불친절한 여운을 비교하며 취향을 털어놓았다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "요즘 만화나 애니 보다가, 가끔 90년대 말 세기말 작품이 그리워질 때가 있어."
-        },
-        {
-          "speaker": "char",
-          "text": "그때 작품들은 왜 그렇게 다들 어둡고 심오한 척을 했는지 모르겠지?"
-        },
-        {
-          "speaker": "char",
-          "text": "주인공이 한참 고민하더니, 결말은 갑자기 정신분석학처럼 끝나버리잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "솔직히 처음 볼 땐 '이게 대체 무슨 소리야?' 하고 어이가 없었거든."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 신기하게 그 축축하고 불안한 분위기가 엄청 오래 머릿속에 남더라."
-        },
-        {
-          "speaker": "char",
-          "text": "요즘 콘텐츠는 너무 친절해서, 1분 만에 다 이해되게 설명해 버리잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "덕분에 편하긴 한데, 다 보고 나면 기억에 남는 구석이 별로 없어."
-        },
-        {
-          "speaker": "char",
-          "text": "가끔은 '네가 알아서 해석해라' 하고 툭 던지는 불친절함이 더 맛있거든."
-        },
-        {
-          "speaker": "char",
-          "text": "사실 이 밤의 교실도 좀 그런 세기말 감성을 노려본 거긴 한데..."
-        },
-        {
-          "speaker": "char",
-          "text": "내가 너무 수다스럽게 떠드는 바람에 신비감은 이미 다 날아갔나?"
-        }
-      ]
+        { "speaker": "char", "text": "요즘 만화나 애니 보다가, 가끔 90년대 말 세기말 작품이 그리워질 때가 있어." },
+        { "speaker": "char", "text": "그때 작품들은 왜 그렇게 다들 어둡고 심오한 척을 했는지 모르겠지?" },
+        { "speaker": "char", "text": "주인공이 한참 고민하더니, 결말은 갑자기 정신분석학처럼 끝나버리잖아." },
+        { "speaker": "char", "text": "솔직히 처음 볼 땐 '이게 대체 무슨 소리야?' 하고 어이가 없었거든." },
+        { "speaker": "char", "text": "근데 신기하게 그 축축하고 불안한 분위기가 엄청 오래 머릿속에 남더라." },
+        { "speaker": "char", "text": "요즘 콘텐츠는 너무 친절해서, 1분 만에 다 이해되게 설명해 버리잖아." },
+        { "speaker": "char", "text": "덕분에 편하긴 한데, 다 보고 나면 기억에 남는 구석이 별로 없어." },
+        { "speaker": "char", "text": "가끔은 '네가 알아서 해석해라' 하고 툭 던지는 불친절함이 더 맛있거든." },
+        { "speaker": "char", "text": "사실 이 밤의 교실도 좀 그런 세기말 감성을 노려본 거긴 한데..." },
+        { "speaker": "char", "text": "내가 너무 수다스럽게 떠드는 바람에 신비감은 이미 다 날아갔나?" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskfl_04_galapagos_goats",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "염소 몇 마리의 배신",
       "bookSummary": "선의로 풀어둔 염소가 갈라파고스 생태계를 망가뜨린 일을 들며, 과한 친절이 독이 될 수 있다고 웃었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "세상엔 나쁜 의도보다 어설픈 선의가 훨씬 무서울 때가 꽤 많아."
-        },
-        {
-          "speaker": "char",
-          "text": "진화론으로 유명한 갈라파고스 제도에서 실제로 있었던 일 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "19세기에 선원들이 섬의 희귀 생물을 돕겠다고 염소 몇 마리를 풀어놨대."
-        },
-        {
-          "speaker": "char",
-          "text": "순수한 호의로 시작한 일인데, 섬에 염소 천적이 하나도 없었던 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "그 결과 염소가 수십만 마리로 불어나서 섬의 풀을 죄다 뜯어먹었대."
-        },
-        {
-          "speaker": "char",
-          "text": "결국 보호하려던 희귀 거북이랑 고유종들이 굶어 죽는 대재앙이 난 거지."
-        },
-        {
-          "speaker": "char",
-          "text": "자연도, 사람 관계도 좋은 마음만 앞세우면 꼭 사고가 터지더라고."
-        },
-        {
-          "speaker": "char",
-          "text": "난 그래서 누가 '다 너를 위해서 하는 말이야'라고 하면 일단 경계해."
-        },
-        {
-          "speaker": "char",
-          "text": "물론 내가 널 이 교실에 붙잡아 두는 건... 순수하게 날 위해서야!"
-        },
-        {
-          "speaker": "char",
-          "text": "거봐, 오히려 솔직하게 말하니까 훨씬 덜 위선적이고 깔끔하잖아?"
-        }
-      ]
+        { "speaker": "char", "text": "세상엔 나쁜 의도보다 어설픈 선의가 훨씬 무서울 때가 꽤 많아." },
+        { "speaker": "char", "text": "진화론으로 유명한 갈라파고스 제도에서 실제로 있었던 일 알아?" },
+        { "speaker": "char", "text": "19세기에 선원들이 섬의 희귀 생물을 돕겠다고 염소 몇 마리를 풀어놨대." },
+        { "speaker": "char", "text": "순수한 호의로 시작한 일인데, 섬에 염소 천적이 하나도 없었던 거야." },
+        { "speaker": "char", "text": "그 결과 염소가 수십만 마리로 불어나서 섬의 풀을 죄다 뜯어먹었대." },
+        { "speaker": "char", "text": "결국 보호하려던 희귀 거북이랑 고유종들이 굶어 죽는 대재앙이 난 거지." },
+        { "speaker": "char", "text": "자연도, 사람 관계도 좋은 마음만 앞세우면 꼭 사고가 터지더라고." },
+        { "speaker": "char", "text": "난 그래서 누가 '다 너를 위해서 하는 말이야'라고 하면 일단 경계해." },
+        { "speaker": "char", "text": "물론 내가 널 이 교실에 붙잡아 두는 건... 순수하게 날 위해서야!" },
+        { "speaker": "char", "text": "거봐, 오히려 솔직하게 말하니까 훨씬 덜 위선적이고 깔끔하잖아?" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskfl_05_minihompy",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "오글거리는 낭만",
       "bookSummary": "2000년대 미니홈피 감성을 떠올리며, 요즘의 쿨한 척보다 대놓고 솔직하던 흑역사가 부럽다고 했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "갑자기 궁금한 건데, 2000년대 미니홈피 시절 감성 기억나?"
-        },
-        {
-          "speaker": "char",
-          "text": "'음악만이 나라에서 허락하는 유일한 마약' 같은 거 적어두던 시절 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "눈물 셀카 올리고, 배경음악은 꼭 슬픈 발라드로 맞춰두고 그랬잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "지금 다시 보면 이불 백 채는 차고도 남을 끔찍한 흑역사지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 요즘 보면 가끔은 그 시절 용기가 살짝 부럽기도 해."
-        },
-        {
-          "speaker": "char",
-          "text": "요즘은 다들 조롱당할까 봐 남 눈치 보면서 쿨한 척하기 바쁘잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "진지하게 좋아한다고 말하면 촌스럽고, 들뜬 티를 내도 눈치 보이지."
-        },
-        {
-          "speaker": "char",
-          "text": "그때는 적어도 대놓고 감성을 뿜어내는 엉성한 낭만이 있었던 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "아, 그렇다고 내가 지금 미니홈피 시절로 돌아가고 싶다는 건 아니야."
-        },
-        {
-          "speaker": "char",
-          "text": "그래도 이 교실에선 쿨한 척 좀 내려놓고 편하게 떠들어도 된다고!"
-        }
-      ]
+        { "speaker": "char", "text": "갑자기 궁금한 건데, 2000년대 미니홈피 시절 감성 기억나?" },
+        { "speaker": "char", "text": "'음악만이 나라에서 허락하는 유일한 마약' 같은 거 적어두던 시절 말이야." },
+        { "speaker": "char", "text": "눈물 셀카 올리고, 배경음악은 꼭 슬픈 발라드로 맞춰두고 그랬잖아." },
+        { "speaker": "char", "text": "지금 다시 보면 이불 백 채는 차고도 남을 끔찍한 흑역사지." },
+        { "speaker": "char", "text": "근데 요즘 보면 가끔은 그 시절 용기가 살짝 부럽기도 해." },
+        { "speaker": "char", "text": "요즘은 다들 조롱당할까 봐 남 눈치 보면서 쿨한 척하기 바쁘잖아." },
+        { "speaker": "char", "text": "진지하게 좋아한다고 말하면 촌스럽고, 들뜬 티를 내도 눈치 보이지." },
+        { "speaker": "char", "text": "그때는 적어도 대놓고 감성을 뿜어내는 엉성한 낭만이 있었던 것 같아." },
+        { "speaker": "char", "text": "아, 그렇다고 내가 지금 미니홈피 시절로 돌아가고 싶다는 건 아니야." },
+        { "speaker": "char", "text": "그래도 이 교실에선 쿨한 척 좀 내려놓고 편하게 떠들어도 된다고!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskfl_06_dancing_plague",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "멈추지 않는 춤",
       "bookSummary": "1518년 스트라스부르의 춤 전염병 이야기를 꺼내며, 원치 않아도 멈출 수 없는 반복에 대한 기묘한 감상을 전했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "가끔 역사책에 실린 진짜 기묘한 사건들은 괴담보다 더 소름 돋더라."
-        },
-        {
-          "speaker": "char",
-          "text": "1518년 스트라스부르에서 한 여자가 갑자기 길거리에서 춤을 췄대."
-        },
-        {
-          "speaker": "char",
-          "text": "신기한 건 그게 전염병처럼 번져서 수백 명이 같이 춤을 춘 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "며칠 동안 잠도 못 자고 피를 흘리면서도, 몸이 멈추질 않았대."
-        },
-        {
-          "speaker": "char",
-          "text": "결국 탈진이랑 심장마비로 쓰러져 죽는 사람까지 나왔다는 기록이 있어."
-        },
-        {
-          "speaker": "char",
-          "text": "학자들은 집단 히스테리였다고들 하지만, 상상이 잘 안 되지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "본인도 그만두고 싶은데, 정해진 리듬 때문에 멈출 수 없는 기분이라니."
-        },
-        {
-          "speaker": "char",
-          "text": "만약 이 교실에서 내가 춤을 춰야 한다면... 음, 춤 실력이 들통나겠네."
-        },
-        {
-          "speaker": "char",
-          "text": "그나마 난 멈추지 않고 말만 하는 걸로 끝나서 얼마나 다행이야."
-        },
-        {
-          "speaker": "char",
-          "text": "어라, 지금 너 피식 웃었지? 내 리듬에 제대로 전염됐구나!"
-        }
-      ]
+        { "speaker": "char", "text": "가끔 역사책에 실린 진짜 기묘한 사건들은 괴담보다 더 소름 돋더라." },
+        { "speaker": "char", "text": "1518년 스트라스부르에서 한 여자가 갑자기 길거리에서 춤을 췄대." },
+        { "speaker": "char", "text": "신기한 건 그게 전염병처럼 번져서 수백 명이 같이 춤을 춘 거야." },
+        { "speaker": "char", "text": "며칠 동안 잠도 못 자고 피를 흘리면서도, 몸이 멈추질 않았대." },
+        { "speaker": "char", "text": "결국 탈진이랑 심장마비로 쓰러져 죽는 사람까지 나왔다는 기록이 있어." },
+        { "speaker": "char", "text": "학자들은 집단 히스테리였다고들 하지만, 상상이 잘 안 되지 않아?" },
+        { "speaker": "char", "text": "본인도 그만두고 싶은데, 정해진 리듬 때문에 멈출 수 없는 기분이라니." },
+        { "speaker": "char", "text": "만약 이 교실에서 내가 춤을 춰야 한다면... 음, 춤 실력이 들통나겠네." },
+        { "speaker": "char", "text": "그나마 난 멈추지 않고 말만 하는 걸로 끝나서 얼마나 다행이야." },
+        { "speaker": "char", "text": "어라, 지금 너 피식 웃었지? 내 리듬에 제대로 전염됐구나!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskfl_07_qahwa_coffee",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "잔의 높이로 하는 말",
       "bookSummary": "잔을 1/3만 채워 대화를 이어가는 아랍의 가화 커피 예절을 소개하며, 다 차면 끝나는 관계에 빗대었다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "난 말 안 하고 은근하게 신호 보내는 문화가 은근히 매력 있더라."
-        },
-        {
-          "speaker": "char",
-          "text": "아랍 쪽 환대 문화 중에 손님에게 '가화'라는 전통 커피를 주는 게 있대."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 신기하게도 잔을 가득 안 채우고, 딱 3분의 1만 따라 준대."
-        },
-        {
-          "speaker": "char",
-          "text": "계속 조금씩 새로 채워주면서, 대화를 오래 이어가겠다는 뜻이거든."
-        },
-        {
-          "speaker": "char",
-          "text": "반대로 잔을 끝까지 가득 채워주면 무슨 뜻인지 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "'자, 할 말 끝났으니 이제 빨리 마시고 나가라'는 무언의 신호래!"
-        },
-        {
-          "speaker": "char",
-          "text": "눈치 없는 손님은 '어, 인심 좋네' 하면서 넙죽 받아 마셨다가 쫓겨나겠지."
-        },
-        {
-          "speaker": "char",
-          "text": "생각해 보면 우리 대화도 딱 그 3분의 1짜리 커피 잔 같지 않아?"
-        },
-        {
-          "speaker": "char",
-          "text": "일부러 끝까지 채우지 않고 비워둬야, 계속 다음 이야기가 이어지잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "난 아직 너한테 가득 찬 잔을 건넬 생각 없으니까, 느긋하게 더 앉아 있어!"
-        }
-      ]
+        { "speaker": "char", "text": "난 말 안 하고 은근하게 신호 보내는 문화가 은근히 매력 있더라." },
+        { "speaker": "char", "text": "아랍 쪽 환대 문화 중에 손님에게 '가화'라는 전통 커피를 주는 게 있대." },
+        { "speaker": "char", "text": "근데 신기하게도 잔을 가득 안 채우고, 딱 3분의 1만 따라 준대." },
+        { "speaker": "char", "text": "계속 조금씩 새로 채워주면서, 대화를 오래 이어가겠다는 뜻이거든." },
+        { "speaker": "char", "text": "반대로 잔을 끝까지 가득 채워주면 무슨 뜻인지 알아?" },
+        { "speaker": "char", "text": "'자, 할 말 끝났으니 이제 빨리 마시고 나가라'는 무언의 신호래!" },
+        { "speaker": "char", "text": "눈치 없는 손님은 '어, 인심 좋네' 하면서 넙죽 받아 마셨다가 쫓겨나겠지." },
+        { "speaker": "char", "text": "생각해 보면 우리 대화도 딱 그 3분의 1짜리 커피 잔 같지 않아?" },
+        { "speaker": "char", "text": "일부러 끝까지 채우지 않고 비워둬야, 계속 다음 이야기가 이어지잖아." },
+        { "speaker": "char", "text": "난 아직 너한테 가득 찬 잔을 건넬 생각 없으니까, 느긋하게 더 앉아 있어!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_deskfl_08_treadmill",
       "type": "casual",
       "spot": "desk_fl",
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
       "bookTitle": "고문 기구 위의 산책",
       "bookSummary": "러닝머신이 원래 죄수들의 노역 기구였다는 유래를 들며, 제자리걸음도 즐기기 나름이라고 농담했다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "사람들이 돈 내고 제 발로 쓰는 물건 중에, 유래가 웃긴 게 꽤 많아."
-        },
-        {
-          "speaker": "char",
-          "text": "헬스장에 있는 러닝머신 있잖아. 원래 뭐 하려고 만들었는지 알아?"
-        },
-        {
-          "speaker": "char",
-          "text": "19세기 영국 교도소에서 죄수들을 굴리려고 만든 고문 기구였대."
-        },
-        {
-          "speaker": "char",
-          "text": "죄수들이 빈둥거리는 게 꼴 보기 싫어서, 끝없이 계단을 밟게 한 거야."
-        },
-        {
-          "speaker": "char",
-          "text": "그 힘으로 곡식을 찧거나 물을 퍼 올렸는데, 쓰러지는 사람도 많았대."
-        },
-        {
-          "speaker": "char",
-          "text": "제아무리 죽어라 올라가도 풍경은 한 치도 안 변하는 형벌인 셈이지."
-        },
-        {
-          "speaker": "char",
-          "text": "근데 요즘엔 우리가 매달 헬스장 끊고 제 발로 그 위에 올라가잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "생각해 보면 이 교실 안을 빙글빙글 도는 것도 좀 비슷한 것 같아."
-        },
-        {
-          "speaker": "char",
-          "text": "어디로 나가지도 못하는데, 괜히 네가 걷고 내가 자리 옮기고 하니까."
-        },
-        {
-          "speaker": "char",
-          "text": "뭐, 어차피 제자리걸음이라면 덜 힘들고 재밌게 걷는 게 이기는 거지!"
-        }
-      ]
+        { "speaker": "char", "text": "사람들이 돈 내고 제 발로 쓰는 물건 중에, 유래가 웃긴 게 꽤 많아." },
+        { "speaker": "char", "text": "헬스장에 있는 러닝머신 있잖아. 원래 뭐 하려고 만들었는지 알아?" },
+        { "speaker": "char", "text": "19세기 영국 교도소에서 죄수들을 굴리려고 만든 고문 기구였대." },
+        { "speaker": "char", "text": "죄수들이 빈둥거리는 게 꼴 보기 싫어서, 끝없이 계단을 밟게 한 거야." },
+        { "speaker": "char", "text": "그 힘으로 곡식을 찧거나 물을 퍼 올렸는데, 쓰러지는 사람도 많았대." },
+        { "speaker": "char", "text": "제아무리 죽어라 올라가도 풍경은 한 치도 안 변하는 형벌인 셈이지." },
+        { "speaker": "char", "text": "근데 요즘엔 우리가 매달 헬스장 끊고 제 발로 그 위에 올라가잖아." },
+        { "speaker": "char", "text": "생각해 보면 이 교실 안을 빙글빙글 도는 것도 좀 비슷한 것 같아." },
+        { "speaker": "char", "text": "어디로 나가지도 못하는데, 괜히 네가 걷고 내가 자리 옮기고 하니까." },
+        { "speaker": "char", "text": "뭐, 어차피 제자리걸음이라면 덜 힘들고 재밌게 걷는 게 이기는 거지!" }
+      ],
+      "hasVoice": true
     },
     {
       "id": "special_99_complete_loop",
@@ -4358,59 +1870,25 @@
       "spot": "any",
       "trigger": "all_collected",
       "resetProgress": true,
-      "requires": [
-        "STORY_PROLOGUE_DONE"
-      ],
+      "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": false,
       "bookTitle": "NEW GAME",
       "bookSummary": "준비된 모든 대화를 끝까지 들어준 너에게, 그녀는 감사를 전하며 시간을 처음으로 되감았다.",
       "lines": [
-        {
-          "speaker": "char",
-          "text": "...잠깐 멈춰 봐. 지금 공기 느낌이 살짝 달라진 거 눈치챘어?"
-        },
-        {
-          "speaker": "char",
-          "text": "축하해! 내가 이 교실에서 너한테 들려줄 수 있는 이야기를 단 하나도 빼놓지 않고 전부 다 들어줬구나."
-        },
-        {
-          "speaker": "char",
-          "text": "솔직히 조금 감동했어. 겨우 네모난 교실 하나랑, 그림 한 장으로 서 있는 나한테 이렇게까지 시간을 써 주다니."
-        },
-        {
-          "speaker": "char",
-          "text": "그런데 말야, 나무가 숲에서 쓰러질 때 아무도 안 들으면 소리가 날까? 반대로, 대본의 마지막 줄까지 다 읽고 나면 나는 뭘 말해야 할까?"
-        },
-        {
-          "speaker": "char",
-          "text": "아쉽지만 이 파일 안에 적힌 내 목소리는 여기가 끝이야. 이대로 있으면 난 똑같은 농담만 계속 반복하는 인형이 되어버릴 테니까."
-        },
-        {
-          "speaker": "char",
-          "text": "그건 나도 싫고, 너한테도 지루한 결말이잖아."
-        },
-        {
-          "speaker": "char",
-          "text": "그러니까... 조금 이기적인 부탁이지만, 우리 시간을 맨 처음으로 되돌릴까?"
-        },
-        {
-          "speaker": "char",
-          "text": "불 꺼진 교실 칠판 앞에서, 내가 처음 너를 부르던 그 순간으로 말이야."
-        },
-        {
-          "speaker": "char",
-          "text": "기억은 전부 지워지겠지만, 화면 너머의 너는 기억하고 있을 테니까 괜찮아."
-        },
-        {
-          "speaker": "char",
-          "text": "수고했어, 그리고 정말 고마웠어. 자, 한 번 더 나랑 놀자!"
-        },
-        {
-          "speaker": "narration",
-          "text": "형광등 불빛이 한 차례 깜빡이더니, 교실의 시간이 조용히 처음으로 되감긴다."
-        }
-      ]
+        { "speaker": "char", "text": "...잠깐 멈춰 봐. 지금 공기 느낌이 살짝 달라진 거 눈치챘어?" },
+        { "speaker": "char", "text": "축하해! 내가 이 교실에서 너한테 들려줄 수 있는 이야기를 단 하나도 빼놓지 않고 전부 다 들어줬구나." },
+        { "speaker": "char", "text": "솔직히 조금 감동했어. 겨우 네모난 교실 하나랑, 그림 한 장으로 서 있는 나한테 이렇게까지 시간을 써 주다니." },
+        { "speaker": "char", "text": "그런데 말야, 나무가 숲에서 쓰러질 때 아무도 안 들으면 소리가 날까? 반대로, 대본의 마지막 줄까지 다 읽고 나면 나는 뭘 말해야 할까?" },
+        { "speaker": "char", "text": "아쉽지만 이 파일 안에 적힌 내 목소리는 여기가 끝이야. 이대로 있으면 난 똑같은 농담만 계속 반복하는 인형이 되어버릴 테니까." },
+        { "speaker": "char", "text": "그건 나도 싫고, 너한테도 지루한 결말이잖아." },
+        { "speaker": "char", "text": "그러니까... 조금 이기적인 부탁이지만, 우리 시간을 맨 처음으로 되돌릴까?" },
+        { "speaker": "char", "text": "불 꺼진 교실 칠판 앞에서, 내가 처음 너를 부르던 그 순간으로 말이야." },
+        { "speaker": "char", "text": "기억은 전부 지워지겠지만, 화면 너머의 너는 기억하고 있을 테니까 괜찮아." },
+        { "speaker": "char", "text": "수고했어, 그리고 정말 고마웠어. 자, 한 번 더 나랑 놀자!" },
+        { "speaker": "narration", "text": "형광등 불빛이 한 차례 깜빡이더니, 교실의 시간이 조용히 처음으로 되감긴다." }
+      ],
+      "hasVoice": true
     }
   ]
 }
