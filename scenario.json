@@ -79,7 +79,8 @@
             { "speaker": "char", "text": "역시 부탁하길 잘했네! 난 창가 쪽에서 밖을 좀 보고 있을게. 다녀와!" }
           ]
         }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "story_01_remind",
@@ -143,7 +144,8 @@
             { "speaker": "char", "text": "공기는 좋겠지만 벌레가 너무 많잖아! 풀숲에서 뭐가 튀어나올지도 모르고." }
           ]
         }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_any_02_game",
@@ -207,7 +209,8 @@
       "outro": [
         { "speaker": "char", "text": "헤에, 의외네? 역시 사람마다 집중이 잘되는 타이밍이 따로 있는 법이지." },
         { "speaker": "char", "text": "그래도 오늘 밤은 시험 걱정도 없고, 시간도 멈춘 것 같으니까 마음 편히 쉬어도 되겠다." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_win_01_sea",
@@ -274,7 +277,8 @@
         { "speaker": "char", "text": "아, 그거 최고지! 밤에는 괜히 낮보다 생각이 깊어져서 혼자만의 시간이 더 소중해지잖아." },
         { "speaker": "char", "text": "지금 이 순간도 저 아래 누군가가 우리 교실 불빛을 올려다보고 있을지 모르겠네." },
         { "speaker": "char", "text": "물론 우리 형광등이 켜져 있을 때 얘기지만!" }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_win_04_skybox",
@@ -302,7 +306,8 @@
       "outro": [
         { "speaker": "char", "text": "후훗, 어느 쪽이든 꽤 근사한 대답이네." },
         { "speaker": "char", "text": "진짜든 가짜든 지금 우리 눈앞에 펼쳐져 있다는 사실만큼은 변하지 않으니까, 즐기면 그만이지!" }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_chalk_01_study",
@@ -364,7 +369,8 @@
       "outro": [
         { "speaker": "char", "text": "오, 센스 좋은데? 바로 천문학 교과서에 실려도 손색없겠어!" },
         { "speaker": "char", "text": "아쉽게도 지금은 칠판에 직접 그림을 그릴 수는 없지만, 머릿속으로 그 별자리는 확실히 기억해 둘게." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_chalk_04_teacher",
@@ -391,7 +397,8 @@
       "outro": [
         { "speaker": "char", "text": "음~ 그건 안타깝게도 오늘 진도 범위 밖입니다, 학생!" },
         { "speaker": "char", "text": "대신 출석 점수는 만점 줄게. 여기까지 꾸준히 걸어와서 말 걸어줬으니까 말이야." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_book_01_sea",
@@ -457,7 +464,8 @@
       "outro": [
         { "speaker": "char", "text": "아하하, 역시 그럴 줄 알았어!" },
         { "speaker": "char", "text": "근데 막상 펼쳐봤는데 거기에 지금 우리가 나눈 대화가 한 글자도 안 틀리고 적혀 있다면... 좀 소름 돋겠다, 그치?" }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_book_04_reading",
@@ -484,7 +492,8 @@
       "outro": [
         { "speaker": "char", "text": "응, 그 느낌 뭔지 알 것 같아. 어떤 결말이든 읽고 나서 누군가랑 같이 떠들 수 있으면 그게 제일 재밌지." },
         { "speaker": "char", "text": "우리 이야기도 나중에 어떤 결말을 맞게 될지 슬슬 기대되네!" }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_clue_lectern_start",
@@ -507,7 +516,8 @@
             { "speaker": "char", "text": "응! 혹시 열쇠 꾸러미라도 나오면 대박인데, 기대하고 있을게!" }
           ]
         }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_clue_lectern_end",
@@ -620,7 +630,8 @@
         { "speaker": "char", "text": "그래도 왜 사람들이 단순한 네모 하나에 열광했는지 조금은 이해가 되더라고." },
         { "speaker": "char", "text": "어때, 이 정도면 나 꽤 성실한 학생이지? 다큐 내용 거의 다 외웠잖아!" },
         { "speaker": "narration", "text": "그녀는 뿌듯하다는 듯이 액자를 한 번 툭 건드리고는 생긋 웃어 보였다." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_frame_03_view",
@@ -790,7 +801,8 @@
       "outro": [
         { "speaker": "char", "text": "나중에 여기서 진짜로 나가게 되면, 야식은 네가 고른 걸로 먹으러 가자." },
         { "speaker": "char", "text": "그때까지 난 머릿속으로만 100번째 주문 연습하고 있을게!" }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_any_06_loop_bgm",
@@ -861,7 +873,8 @@
         { "speaker": "char", "text": "아하하, 역시! 우린 절대 영웅이나 명탐정 주인공 체질은 아닌가 봐." },
         { "speaker": "char", "text": "차라리 꼬깃꼬깃한 사탕이라도 하나 숨겨둘 걸 그랬네. 입 심심할 때 나눠 먹게!" },
         { "speaker": "char", "text": "대신 말로 하는 농담이라면 내 주머니에 아직 한가득 남아 있으니까 걱정 마." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_any_09_dream",
@@ -1010,7 +1023,8 @@
         { "speaker": "char", "text": "지금 당장은 못 알려주겠지만, 대신 다른 재밌는 얘기는 아낌없이 다 해줄게." },
         { "speaker": "char", "text": "그러니까 네 머릿속 제일 신경 쓰이는 자리에, 내 칸 하나쯤은 비워둬." },
         { "speaker": "narration", "text": "그녀는 장난스럽게 손가락을 까딱이며, 마치 거래를 성사시킨 사람처럼 만족스럽게 웃었다." }
-      ]
+      ],
+      "hasVoice": true
     },
     {
       "id": "casual_winfront_02_ralph",
@@ -1472,7 +1486,6 @@
       "requires": ["STORY_PROLOGUE_DONE"],
       "excludes": [],
       "repeatable": true,
-      "hasVoice": true,
       "bookTitle": "600년짜리 장난",
       "bookSummary": "해독되지 않은 보이니치 필사본을 두고, 비밀 일기보다 후대를 놀리려 만든 가짜 암호 같다고 웃었다.",
       "lines": [
